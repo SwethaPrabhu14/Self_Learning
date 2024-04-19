@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>BUS TICKET BOOKING</title>
+        <link rel="stylesheet" type="text/css" href="../assets/css/BTB_main.css" />
+    </head> 
+    <body>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                font-family: 'Poppins',sans-serif;
+                box-sizing: border-box;
+            }
+        </style>
+        <center>
+        <div class="container">
+            <div class="form-box">
+                <h1 id="title">SELECT ROUTE</h1>
+                <form>
+                    <div class="input-group">
+                        <div class="input-field" id="nameField">
+                            <input type="text" placeholder="Source">
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-field" id="nameField">
+                                <input type="text" placeholder="Destination">
+                            </div>
+                        <div class="btn-field">
+                            <button type="button" id="submitbtn">Submit</button>
+                        </div>
+                </form>
+            </div>
+        </div>
+        </center>
+        <script>
+            var submitbtn = document.getElementById("submitbtn");
+            var nameField = document.getElementById("nameField");
+            var title = document.getElementById("title");
+        </script>
+    </body>
+</html>
