@@ -21,24 +21,49 @@
                 <form>
                     <div class="input-group">
                         <div class="input-field" id="nameField">
-                            <input type="text" placeholder="Source">
+                            <input type=" " placeholder="Source:" required>         
+                            <select name="Source" id="Source">
+                                    <option value=" ">Search</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Hydrabad">Hydrabad</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Pondicherry">Pondicherry</option>
+                                    <option value="Villupuram">Villupuram</option>
+                                </select>
                         </div>
 
                         <div class="input-group">
                             <div class="input-field" id="nameField">
-                                <input type="text" placeholder="Destination">
+                                <input type=" " placeholder="Destination:" required> 
+                                <select name="Destination" id="Destination">
+                                    <option value=" ">Search</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Hydrabad">Hydrabad</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Pondicherry">Pondicherry</option>
+                                    <option value="Villupuram">Villupuram</option>
+                                </select>
                             </div>
                         <div class="btn-field">
-                            <button type="button" id="submitbtn">Submit</button>
+                            <button type="submit" id="submitbtn"><center><b>Submit</b></center></button>
                         </div>
                 </form>
             </div>
         </div>
         </center>
         <script>
-            var submitbtn = document.getElementById("submitbtn");
-            var nameField = document.getElementById("nameField");
-            var title = document.getElementById("title");
+            function book(){
+                var title = document.getElementById("title").value;
+                var nameField = document.getElementById("nameField").value;
+                var submitbtn=document.getElementById("Submit").value;
+                var Source=document.getElementById('Source').value;
+                var Destination=document.getElementById('Destination').value;
+                console.log(Destination)
+                if(Source==='Villupuram' && Destination==='Goa')
+                {
+                    window.location.href='VTG.html';
+                }
+            }
         </script>
     </body>
 </html>
