@@ -19,21 +19,17 @@
                 <h1 id="title">LOGIN</h1>
                 <form action=" " id="log">
                     <div class="input-group">
-                        <div class="input-field" id="Username">
-                            <input type="text" placeholder="Username:" required>
+                        <div class="input-field" >
+                            <input type="text" id="Username" placeholder="Username/Email:" required>
                         </div>
 
-                        <div class="input-field" id="Email">
-                            <input type="email" placeholder="Email:" required>
-                        </div>
-
-                        <div class="input-field" id="Password"> 
-                            <input type="password" placeholder="Password:" required maxlength="8">
+                        <div class="input-field" > 
+                            <input type="password" id="Password" placeholder="Password:" required maxlength="8">
                         </div>
                         <p>Forgot Password <a href="#">Click Here</a></p>
                     </div>
                     <div class="btn-field">
-                        <button type="submit" id="submitbtn"><center><b>Lets Goo</b></center></button>
+                        <button type="submit" id="submit"><center><b>Lets Goo</b></center></button>
                     </div>
                 </form>
             </div>
@@ -41,15 +37,14 @@
         <script>
             document.getElementById('log').addEventListener('submit',function(event){
                 event.preventDefault();
-            var submitbtn=document.getElementById("Submit").value;
+            //var submitbtn=document.getElementById("Submit").value;
             var Username = document.getElementById("Username").value;
-            var Email = document.getElementById("Email").value;
             var Password = document.getElementById("Password").value;
             var title = document.getElementById("title").value;
-            if(Username==='swetha' && Email==='prabhuswetha331@gmail.com' && Password==='123')
-                  window.location.href = "Route.html"
-                 else
-                   alert('Invalid Password');
+            if((Username==='swetha'  || Username==='prabhuswetha331@gmail.com') && Password==='123')
+                window.location.href = 'Route.html'
+            else
+                alert('Invalid Password');
         })
         </script>
     </body>
