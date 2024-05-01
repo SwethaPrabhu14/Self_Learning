@@ -92,12 +92,12 @@
                 <input type= " " id="price" name="price" required>
             </div>
             <div class="form-group">
-                <label for="time">Starting Time:</label>
-                <input type="time" id="time" name="time" required>
+                <label for=" ">Starting Time:</label>
+                <input type=" " id=" " name=" " required>
             </div>
             <div class="form-group">
-                <label for="time">Ending Time:</label>
-                <input type="time" id="time" name="time" required>
+                <label for=" ">Ending Time:</label>
+                <input type=" " id=" " name=" " required>
             </div>
             <div class="form-group">
                 <label for=" ">A/c or Non A/c:</label>
@@ -109,6 +109,19 @@
     </div>
 
     <script>
+        const busdetails={
+            Name: "Swetha",
+            Email:"prabhuswetha331@gmail.com",
+            Source:"Villupuram",
+            Destination:"Goa"
+        };
+
+        function fillbusdetails(){
+            document.getElementById("Name").value=busdetails.Name;
+            document.getElementById("Email").value=busdetails.Email;
+            document.getElementById("Source").value=busdetails.Source;
+            document.getElementById("Destination").value=busdetails.Destination;
+        };
 
         document.getElementById('bookingForm').addEventListener('submit', function(event) {
             event.preventDefault();
@@ -122,7 +135,7 @@
                 <p><strong>Number of Seats:</strong> ${seats}</p>
                 <p><strong>Bus:</strong> ${document.getElementById('bus').value}</p>
                 <p><strong>Price:</strong> ${document.getElementById('price').value}</p>
-                <p><strong>TOTAL PRICE:</strong> ${seats*price}</p>
+                <p><strong>TOTAL PRICE:</strong></p>
                 <p><strong>Starting Time:</strong> ${document.getElementById(' ').value}</p>
                 <p><strong>Ending Time:</strong> ${document.getElementById(' ').value}</p>
                 <p><strong>A/c or Non A/c:</strong> ${document.getElementById(' ').value}</p>
