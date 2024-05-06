@@ -23,16 +23,16 @@
 #(17.04.2024)
 # 3.Counts a digits in a Number:
 
-def sum_of_digits(number):
-    total=0
-    while number!=0:
-        digit=number%10
-        total+= digit
-        number//=10
-    return total
-number=int(input("Enter a number: "))
-print("Sum of digits:", sum_of_digits(number))
-
+# def sum_of_digits(number):
+#     total=0
+#     while number!=0:
+#         print("number ",number)
+#         digit=number%10
+#         total+= digit
+#         number//=10
+#     return total
+# number=int(input("Enter a number: "))
+# print("Sum of digits:", sum_of_digits(number))
 
 
 
