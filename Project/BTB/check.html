@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">        
+    <title>Document</title>
+    <style>
+       body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+        
+        height: 100vh;
+       }
+       #container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+       }
+       h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 70px 0;
+        color: #333;
+       }
+       table {
+        border: 2px solid black;
+        border-collapse: collapse;
+        width: 700px;
+        margin-bottom: 30px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+       }
+       th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+       }
+       th {
+        background-color: #f2f2f2;
+       }
+       tr:nth-child(even) {
+        background-color: #f9f9f9;
+        
+       }
+       tr:hover {
+        background-color: #f5f5f5;
+       }
+       button {
+        padding: 6px 12px;
+        border: none;
+        background-color:  #2C3E50;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+       }
+       button:hover {
+        background-color:  #2C3E50;
+       }
+      /* tr:nth-child(odd) td {
+            font-weight: 100;
+            ss
+       }*/
+       .header {
+            height: 80px;
+            background-color: #2C3E50;
+            display: flex;
+            align-items: center;
+        }
+
+        .header ul {
+            margin-left: auto;
+        }
+
+        .header ul li {
+            display: inline-block;
+            color: #fff;
+            font-size: 18px;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <ul>
+            <li>Help</li>
+            <li>Account</li>
+        </ul>
+    </div>
+    <h1 id="src"></h1>
+    <div id="container">
+        <div id="table"></div>
+    </div>
+    
+    <script>
+        const src = localStorage.getItem('src');
+        const dst = localStorage.getItem('dst');
+        document.getElementById('src').textContent = src+' TO '+dst;
+        //document.getElementById('dst').textContent = dst;
+        var sd = src + dst;
+        var index = -1;
+        var routes = ['ChennaiCoimbatore', 'CoimbatoreChennai'];
+        var buses = [
+            [
+                [0, 'Prime', 'AC', '22:00', '07h 25m', '05:25', 200, 20, 'Villupuram bus stand', 'Omni bus stand','05-06-2024'],
+                [1, 'Elite', 'Non-AC', '22:00', '07h 25m', '05:25', 150, 10, 'Villupuram bus stand', 'Omni bus stand','05-06-2024']
+            ]
+        ];
+        for (let i = 0; i < routes.length; i++) { // fixed the loop condition
+            if (sd === routes[i]) {
+                index = i;
+                break; // Once found, no need to continue the loop
+            }
+        }
+        if (index === -1) {
+            alert("No Services Available");
+        } else {
+            for (let i = 0; i < buses[index].length; i++) {
+                var tdiv = document.getElementById('table');
+                var table = document.createElement('table');
+                
+                // Creating first row
+                var row1 = table.insertRow();
+                var r1c1 = row1.insertCell();
+                var r1c2 = row1.insertCell();
+                var r1c3 = row1.insertCell();
+                var r1c4 = row1.insertCell();
+                var r1c5 = row1.insertCell();
+                var r1c6 = row1.insertCell();
+
+                // Creating second row
+                var row2 = table.insertRow();
+                var r2c1 = row2.insertCell();
+                var r2c2 = row2.insertCell();
+                var r2c3 = row2.insertCell();
+                var r2c4 = row2.insertCell();
+                var r2c5 = row2.insertCell();
+                var r2c6 = row2.insertCell();
+
+                r1c1.innerHTML = buses[index][i][1]
+                r1c2.innerHTML = buses[index][i][3];
+                r1c3.innerHTML = buses[index][i][4];
+                r1c4.innerHTML = buses[index][i][5];
+                r1c5.innerHTML = buses[index][i][6]+' INR';
+                r1c6.innerHTML = buses[index][i][7]+' Seats Available';
+                r2c2.innerHTML = buses[index][i][8];
+                r2c4.innerHTML = buses[index][i][9];
+                r2c6.innerHTML = '<button onclick=>View Seats</button>';
+
+                // Appending the table to the div
+                tdiv.appendChild(table);
+            }
+        }
+    </script>
+</body>
+</html>
