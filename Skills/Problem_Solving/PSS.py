@@ -36,7 +36,7 @@
 
 
 
-#4.Reverse a Number:
+# 4.Reverse a Number:
 
 # def reverse_number(number):
 #    reversed_num=0
@@ -73,13 +73,23 @@
 #(23.04.2024)
 # 6.Greatest Common divisor(GCD):
 
-# def gcd(a,b):
-#     while(b!= 0):
-#         a,b = b,a % b
+# def gcd(a, b):
+#     while b:
+#         a, b = b, a % b
 #     return a
-# num1 = int(input("Enter the first number: "))
-# num2 = int(input("Enter the second number: "))
-# print("GCD of",num1,"and",num2,"is:",gcd(num1, num2))
+# def find_gcd(numbers):
+#     result = numbers[0]
+#     for i in range(1, len(numbers)):
+#         result = gcd(result, numbers[i])
+#     return result
+# if __name__ == "__main__":
+#     num_inputs = int(input("Enter the number of inputs: "))
+#     inputs = []
+#     for i in range(num_inputs):
+#         num = int(input(f"Enter number {i+1}: "))
+#         inputs.append(num)   
+#     result = find_gcd(inputs)
+#     print("The GCD of the given numbers is:", result)
 
 
 
