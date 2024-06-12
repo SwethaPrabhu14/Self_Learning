@@ -103,3 +103,81 @@
 #     return divisors
 # number = int(input("Enter a number: "))
 # print("Divisors of",number,"are:",print_divisors(number))
+
+
+
+# (11.6.2024)
+# 8.Prime number:
+# (Who divides With 1 and itself)
+
+# num = int(input("Enter a number: "))
+# flag = False
+# if num == 1:
+#     print(num, "is not a prime number")
+# elif num > 1:
+#     for i in range(2, num):
+#         if (num % i) == 0:
+#             flag = True
+#             break
+#     if flag:
+#         print(num, "is not a prime number")
+#     else:
+#         print(num, "is a prime number")
+
+
+
+# 9.Armstrong Number:
+# (A Number that equals the sum of its digits,each raised to a Power)
+
+# num = int(input("Enter a number: "))
+# sum = 0
+# temp = num
+# while temp > 0:
+#    digit = temp % 10
+#    sum += digit ** 3
+#    temp //= 10
+# if num == sum:
+#    print(num,"is an Armstrong number")
+# else:
+#    print(num,"is not an Armstrong number")
+
+
+
+# 10.Check Palindrome of a Number:
+# (A Number (such as 16461) that remains the same when its digits are reversed)
+
+# def is_palindrome(num):
+#     original_num = num
+#     reverse_num = 0
+#     while num > 0:
+#         digit = num % 10
+#         reverse_num = reverse_num * 10 + digit
+#         num //= 10
+#     return original_num == reverse_num
+# num = int(input("Enter a number: "))
+# if is_palindrome(num):
+#     print(num, "is a palindrome.")
+# else:
+#     print(num, "is not a palindrome.")
+
+
+
+# 11.Square Root of a Number:
+
+# num=int(input("Enter a Number:"))
+# sqrt=num**0.5
+# print("Square root of a ",num, " of ",sqrt)
+
+
+
+# 12.Prefect Number:
+
+# num =int(input("Enter a Number:"))
+# Sum = 0
+# for i in range(1, num):
+# 	if(num % i == 0):
+# 		Sum = Sum + i
+# if (Sum == num):
+# 	print("Perfect Number")
+# else:
+# 	print(" Not a Perfect Number")
