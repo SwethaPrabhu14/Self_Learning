@@ -64,12 +64,13 @@
 # MOD = 1000000007
 
 # def power_mod(base, exp, mod):
+#     print(base,exp,mod)
 #     result = 1
+#     itr=1
 #     while exp > 0:
-#         if exp % 2 == 1:
-#              result = (result * base) % mod
-#         base = (base * base) % mod
-#         exp //= 2
+#         print("itr-",itr,"exp : ",exp,"result : ",result); itr+=1
+#         result = (result * base) % mod
+#         exp=exp-1
 #     return result
 
 # def reverse_number(num):
@@ -84,7 +85,7 @@
 # num = int(input("Enter the Number: "))
 # R = reverse_number(num)
 
-# # Compute N^R % MOD
+# Compute N^R % MOD
 # result = power_mod(num, R, MOD)
 
 # # Print the result
