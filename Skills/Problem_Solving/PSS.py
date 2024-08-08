@@ -199,13 +199,16 @@
 
 
 # 12.Prefect Number:
+# (A positive integer that is equal to the sum of its proper divisors.)
 
 # num =int(input("Enter a Number:"))
 # Sum = 0
 # for i in range(1, num):
 # 	if(num % i == 0):
+# 		print("Divisors of" ,num,"is",i)
 # 		Sum = Sum + i
+# 		print("The Sum of the Values",i,"is:",Sum)
 # if (Sum == num):
-# 	print("Perfect Number")
+# 	print(num,"is a Perfect Number")
 # else:
-# 	print(" Not a Perfect Number")
+# 	print(num,"is not a Perfect Number")
