@@ -1,0 +1,461 @@
+DDL Commands:
+
+1.CREATE:
+	
+	1.
+	 CREATE DATABASE Example;
+	Query OK, 1 row affected (0.09 sec)
+
+	mysql> USE Example;
+	Database changed
+	
+	2.
+	mysql> CREATE TABLE Employee(E_Id int,E_Name varchar(255),E_Salary int,E_Place varchar(255));
+	Query OK, 0 rows affected (0.09 sec)
+               
+	mysql> INSERT INTO Employee(E_Id,E_Name,E_Salary,E_Place) VALUES (1,"Swey",2000,"Panruti");
+	Query OK, 1 row affected (0.03 sec)
+
+	mysql> INSERT INTO Employee(E_Id,E_Name,E_Salary,E_Place) VALUES (2,"Loki",5000,"Cuddalore"),(3,"Vishwa",4000,"Cuddalore"), 
+	             (4,"Kishor",3000,"Chennai");
+	Query OK, 3 rows affected (0.01 sec)
+	Records: 3  Duplicates: 0  Warnings: 0
+	
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     5000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+	3.
+	mysql> CREATE VIEW Cuddalore AS SELECT E_Id,E_Name,E_Salary,E_Place FROM Employe  WHERE E_Place="Cuddalore";
+	Query OK, 0 rows affected (0.01 sec)
+
+	mysql> SELECT * FROM Cuddalore;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	+------+--------+----------+-----------+
+	2 rows in set (0.00 sec)
+
+	mysql> UPDATE Employee SET E_Salary=6000 WHERE E_Id=2;
+	Query OK, 1 row affected (0.00 sec)
+	Rows matched: 1  Changed: 1  Warnings: 0
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+
+	mysql> DELETE FROM Employee WHERE E_Id=1;
+	Query OK, 1 row affected (0.01 sec)
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	3 rows in set (0.00 sec)
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+---------+
+	| E_Id | E_Name | E_Salary | E_Place   | E_Field |
+	+------+--------+----------+-----------+---------+
+	|    2 | Loki   |     6000 | Cuddalore | NULL    |
+	|    3 | Vishwa |     4000 | Cuddalore | NULL    |
+	|    4 | Kishor |     3000 | Chennai   | NULL    |
+	+------+--------+----------+-----------+---------+
+	3 rows in set (0.00 sec)
+
+
+2.ALTER:
+
+        1.
+        mysql> ALTER TABLE Employee ADD E_Field varchar(255);
+	Query OK, 0 rows affected (0.04 sec)
+	Records: 0  Duplicates: 0  Warnings: 0
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+---------+
+	| E_Id | E_Name | E_Salary | E_Place   | E_Field |
+	+------+--------+----------+-----------+---------+
+	|    2 | Loki   |     6000 | Cuddalore | NULL    |
+	|    3 | Vishwa |     4000 | Cuddalore | NULL    |
+	|    4 | Kishor |     3000 | Chennai   | NULL    |
+	+------+--------+----------+-----------+---------+
+	3 rows in set (0.00 sec)
+        2.
+	mysql> ALTER TABLE Employee RENAME COLUMN E_Field to E_Work;
+	Query OK, 0 rows affected (0.03 sec)
+	Records: 0  Duplicates: 0  Warnings: 0
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+--------+
+	| E_Id | E_Name | E_Salary | E_Place   | E_Work |
+	+------+--------+----------+-----------+--------+
+	|    2 | Loki   |     6000 | Cuddalore | NULL   |
+	|    3 | Vishwa |     4000 | Cuddalore | NULL   |
+	|    4 | Kishor |     3000 | Chennai   | NULL   |
+	+------+--------+----------+-----------+--------+
+	3 rows in set (0.00 sec)
+
+        3.
+	mysql> ALTER TABLE Employee DROP COLUMN E_Work;
+	Query OK, 0 rows affected (0.04 sec)
+	Records: 0  Duplicates: 0  Warnings: 0
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	3 rows in set (0.00 sec)
+
+3.DROP:
+
+	mysql> SHOW DATABASES;
+	+--------------------+
+	| Database           |
+	+--------------------+
+	| Example            |
+	| Test               |
+	| information_schema |
+	| mysql              |
+	| performance_schema |
+	| sys                |
+	+--------------------+
+	6 rows in set (0.00 sec)
+
+	mysql> CREATE DATABASE Sample;
+	Query OK, 1 row affected (0.00 sec)
+
+	mysql> SHOW DATABASES;
+	+--------------------+
+	| Database           |
+	+--------------------+
+	| Example            |
+	| Sample             |
+	| Test               |
+	| information_schema |
+	| mysql              |
+	| performance_schema |
+	| sys                |
+	+--------------------+
+	7 rows in set (0.00 sec)
+
+	mysql> USE Sample;
+	Database changed
+	mysql> SHOW TABLES;
+	Empty set (0.01 sec)
+
+	mysql> CREATE TABLE S_Table(S_Id int,S_Name varchar(255));
+	Query OK, 0 rows affected (0.03 sec)
+
+	mysql> SHOW TABLES;
+	+------------------+
+	| Tables_in_Sample |
+	+------------------+
+	| S_Table          |
+	+------------------+
+	1 row in set (0.00 sec)
+        
+        1.
+	mysql> DROP TABLE S_Table;
+	Query OK, 0 rows affected (0.02 sec)
+
+	mysql> SHOW TABLES;
+	Empty set (0.00 sec)
+        
+        2.
+	mysql> DROP DATABASE Sample;
+	Query OK, 0 rows affected (0.00 sec)
+
+	mysql> SHOW DATABASES;
+	+--------------------+
+	| Database           |
+	+--------------------+
+	| Example            |
+	| Test               |
+	| information_schema |
+	| mysql              |
+	| performance_schema |
+	| sys                |
+	+--------------------+
+	6 rows in set (0.00 sec)
+	
+	3.
+	 CREATE VIEW Cuddalore AS SELECT E_Id,E_Name,E_Salary,E_Place FROM Employe  WHERE E_Place="Cuddalore";
+	Query OK, 0 rows affected (0.01 sec)
+
+	mysql> SELECT * FROM Cuddalore;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	+------+--------+----------+-----------+
+	2 rows in set (0.00 sec)
+	
+	mysql> DROP VIEW Cuddalore;
+	Query OK, 0 rows affected (0.01 sec)
+
+	mysql> SELECT * FROM Cuddalore;
+	ERROR 1146 (42S02): Table 'Example.Cuddalore' doesn't exist
+	mysql> 
+4.TRUNCATE:
+
+	mysql> SELECT * FROM Employe;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	3 rows in set (0.00 sec)
+	mysql>TRUNCATE TABLE Employe;
+	Query OK, 0 rows affected (0.05 sec)
+
+	mysql> SELECT * FROM Employe;
+	Empty set (0.00 sec)
+
+5.COMMENT:
+
+6.RENAME:
+
+	mysql> RENAME TABLE Employee TO Employe;
+	Query OK, 0 rows affected (0.03 sec)
+
+	mysql> SELECT * FROM Employe;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	3 rows in set (0.00 sec)
+
+	mysql> 
+
+
+DML Commands:
+
+1.INSERT:
+
+	mysql> INSERT INTO Employee(E_Id,E_Name,E_Salary,E_Place) VALUES (1,"Swey",2000,"Panruti");
+	Query OK, 1 row affected (0.03 sec)
+
+	mysql> INSERT INTO Employee(E_Id,E_Name,E_Salary,E_Place) VALUES (2,"Loki",5000,"Cuddalore"),(3,"Vishwa",4000,"Cuddalore"), 
+	             (4,"Kishor",3000,"Chennai");
+	Query OK, 3 rows affected (0.01 sec)
+	Records: 3  Duplicates: 0  Warnings: 0
+	
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     5000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+2.UPDATE:
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     5000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+	mysql> UPDATE Employee SET E_Salary=6000 WHERE E_Id=2;
+	Query OK, 1 row affected (0.00 sec)
+	Rows matched: 1  Changed: 1  Warnings: 0
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+
+3.DELETE:
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+	mysql> DELETE FROM Employee WHERE E_Id=1;
+	Query OK, 1 row affected (0.01 sec)
+
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	3 rows in set (0.00 sec)
+
+DQL Commands:
+
+4.SELECT:
+	
+	1.ALL ROWS AND COLUMNS:
+	
+	mysql> SELECT * FROM Employee;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+	2.WHERE CLAUSE:
+	
+	mysql> SELECT * FROM Employe WHERE E_Place="Cuddalore";
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	+------+--------+----------+-----------+
+	2 rows in set (0.01 sec)
+
+	3.ORDER BY:
+	
+	mysql> SELECT * FROM Employe ORDER BY E_Id DESC LIMIT 3;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    4 | Kishor |     3000 | Chennai   |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    2 | Loki   |     6000 | Cuddalore |
+	+------+--------+----------+-----------+
+	3 rows in set (0.01 sec)
+	
+	4.DISTINCT:
+	
+	mysql> SELECT * FROM Employe;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    1 | Swey   |     2000 | Panruti   |
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    4 | Kishor |     3000 | Chennai   |
+	+------+--------+----------+-----------+
+	4 rows in set (0.00 sec)
+
+	mysql> SELECT DISTINCT E_Place FROM Employe;
+	+-----------+
+	| E_Place   |
+	+-----------+
+	| Panruti   |
+	| Cuddalore |
+	| Chennai   |
+	+-----------+
+	3 rows in set (0.00 sec)
+	
+	5.LIMIT:
+	
+	mysql> SELECT * FROM Employe ORDER BY E_Id DESC LIMIT 3;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    4 | Kishor |     3000 | Chennai   |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	|    2 | Loki   |     6000 | Cuddalore |
+	+------+--------+----------+-----------+
+	3 rows in set (0.01 sec)
+	
+	6.LIKE:
+	
+	mysql> SELECT * FROM Employe WHERE E_Name LIKE '%a';
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    3 | Vishwa |     4000 | Cuddalore |
+	+------+--------+----------+-----------+
+	1 row in set (0.00 sec)
+	
+	7.GROUP BY:
+	
+	mysql> SELECT E_Name FROM Employe GROUP BY E_Name;
+	+--------+
+	| E_Name |
+	+--------+
+	| Swey   |
+	| Loki   |
+	| Vishwa |
+	| Kishor |
+	+--------+
+	4 rows in set (0.00 sec)
+	
+	8.HAVING CLAUSE:
+	
+	mysql> SELECT * FROM Employe HAVING E_Salary > 3000;
+	+------+--------+----------+-----------+
+	| E_Id | E_Name | E_Salary | E_Place   |
+	+------+--------+----------+-----------+
+	|    2 | Loki   |     6000 | Cuddalore |
+	|    3 | Vishwa |     4000 | Cuddalore |
+	+------+--------+----------+-----------+
+	2 rows in set (0.00 sec)
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+

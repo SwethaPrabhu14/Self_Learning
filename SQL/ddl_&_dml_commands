@@ -1,0 +1,250 @@
+SQL:
+
+     -> Structured Query Language (SQL) is a programming language for storing and processing information in a relational database. 
+     -> A relational database stores information in tabular form, with rows and columns representing different data attributes and the   
+	       various relationships between the data values.
+
+TYPES OF LANGUAGES IN SQL:
+
+	1.Data Definition Language (DDL)
+	2.Data Manipulation Language(DML)
+	3.Data Control Language (DCL)
+	4.Transaction Control Language (TCL)
+	5.Data Query Language (DQL)
+
+1.DATA DEFINITION LANGUAGE(DDL): 
+     ->A Data Definition Language is a set of SQL commands used to create, modify, and delete database structures but not data. 
+     
+TYPES OF DDL COMMANDS:
+	1.CREATE      ->Used to Create a Database or its Objects.
+	2.ALTER       ->Used to Alter or Modify the structure of the Database.
+	3.DROP        ->Used to Delete the objects from the database.
+	4.TRUNCATE    ->Used to Remove all records from a table, including all spaces allocated for the records are removed.
+	5.COMMENT     ->Used to Add comments to the data dictionary.
+	6.RENAME      ->Used to Rename an object existing in the database.
+
+	1.CREATE Command:
+	     ->Used to Create a Database or its Objects.
+	     
+	     1.CREATE A DATABASE:
+		  ->Used to create a new SQL database.
+	     SYNTAX:
+		  ->CREATE DATABASE databasename;
+	     EXAMPLE:
+		  ->CREATE DATABASE Test;
+		  
+	     2.CREATE A TABLE:
+		  ->The CREATE TABLE statement is used to create a new table in a database.
+	     SYNTAX:
+		  ->CREATE TABLE table_name (column1 datatype,column2 datatype,column3 datatype,....);
+	     EXAMPLE:
+		  ->CREATE TABLE Persons(PersonID int,LastName varchar(255),FirstName varchar(255),Address varchar(255),City varchar(255));
+		  
+	     3.CREATE A VIEW:
+		  ->A view contains rows and columns, just like a real table.
+	     SYNTAX:
+		  ->CREATE VIEW view_name AS SELECT column1, column2, ... FROM table_name WHERE condition;
+	     EXAMPLE:
+		  ->CREATE VIEW [Brazil Customers] AS SELECT CustomerName, ContactName FROM Customers WHERE Country = 'Brazil';
+		  
+	2.ALTER Command:
+	     ->Used to Alter or Modify the structure of the Database.
+	     
+	     1.ADD COLUMN:
+		  ->To add a column in a table.
+	     SYNTAX:
+		  ->ALTER TABLE table_name ADD column_name datatype;
+	     EXAMPLE:
+		  ->ALTER TABLE Customers ADD Email varchar(255);
+		  
+	     2.DROP COLUMN:
+		  ->To delete a column in a table.
+	     SYNTAX:
+		  ->ALTER TABLE table_name DROP COLUMN column_name;
+	     EXAMPLE:
+		  ->ALTER TABLE Customers DROP COLUMN Email;
+		  
+	     3.RENAME COLUMN:
+		  ->To rename a column in a table.
+	     SYNTAX:
+		  ->ALTER TABLE table_name RENAME COLUMN old_name to new_name;
+	     EXAMPLE:
+		  ->ALTER TABLE Persons RENAME COLUMN Last_name to Suffix_name;
+
+	3.DROP Command:
+	      ->Used to Delete the objects from the database.
+	      
+	      1.DROP A DATABASE:
+		  ->Used to drop an existing SQL database.
+	      SYNTAX:
+		  ->DROP DATABASE databasename;
+	      EXAMPLE:
+		  ->DROP DATABASE Testdb;
+		  
+	      2.DROP A TABLE:
+		  ->Used to drop an existing table in a database.
+	      SYNTAX:
+		  ->DROP TABLE table_name;
+	      EXAMPLE:
+		  ->DROP TABLE Personsdb;
+		  
+	      3.DROP A VIEW:
+		  ->Used to delete the view.
+	      SYNTAX:
+		  ->DROP VIEW view_name;
+	      EXAMPLE:
+		  ->DROP VIEW [Brazil Customers];
+		  
+	4.TRUNCATE Command:
+	      ->Used to Remove all records from a table, including all spaces allocated for the records are removed.
+	      
+	      1.TRUNCATE A TABLE:
+		  ->Used  to Remove all records from a Table.
+	      SYNTAX:
+		  ->TRUNCATE TABLE table_name;
+	      EXAMPLE:
+		  ->TRUNCATE TABLE Persons;
+		  
+	5.COMMENT Command:
+	     ->Used to Add comments to the data dictionary.
+	     SYNTAX:
+		  ->COMMENT 'comment_text' ON TABLE table_name;
+	     EXAMPLE:
+		  ->COMMENT 'HELLO' ON TABLE Persons;
+		  
+	6.RENAME Command:
+	     ->Used to Rename an object existing in the database.
+	     SYNTAX:
+		  ->RENAME TABLE old_table_name TO new_table_name;
+	     EXAMPLE:
+		  ->RENAME TABLE Persons TO Employee;
+		  
+		  
+		  
+2.DATA MANIPULATION LANGUAGE(DML):
+     ->A Data Manipulation Language is a computer programming language used for adding (inserting), deleting, and modifying (updating) data
+        in a database.
+       
+TYPES OF DML COMMANDS:
+	1.INSERT    ->Used to adding a new Value or data in a database.
+	2.SELECT    ->Used to Select the all Rows or Columns in a database.
+	3.UPDATE    ->Used to Change or Update a Value or data Within a database.
+	4.DELETE    ->Used to delete a  Value or data from a database.
+	
+	1.INSERT Command:
+	     ->Used to Insert new records in a table.
+	     SYNTAX:
+		  ->INSERT INTO table_name (column1, column2, column3, ...) VALUES (value1, value2, value3, ...);
+	     EXAMPLE:
+		  ->INSERT INTO Persons (Person_ID, Last_Name, First_Name, Address) VALUES (1, "Prabhu", "Swetha", Cuddalore);
+
+	2.SELECT Command:
+	     ->Used to Select the all Rows or Columns in a database.
+	     
+	     1.SELECTING ALL COLUMNS:
+		  ->Used to Select the All the Rows or Columns in a Table of the database.
+	     SYNTAX:
+		  ->SELECT * FROM table_name;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers;
+
+	     2.SELECT WITH WHERE CLAUSE:
+	     SYNTAX:
+		  ->SELECT * FROM table_name WHERE condition;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers WHERE Country='Germany';
+		  
+	     3.SELECT WITH ORDER BY CLAUSE:
+	     SYNTAX:
+		  ->SELECT * FROM table_name ORDER BY column_name;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers ORDER BY CustomerName DESC LIMIT 3;
+		  
+	3.UPDATE Command:
+	     ->Used to Change or Update a Value or data Within a database.
+	     SYNTAX:
+		  ->UPDATE table_name SET column1 = value1, column2 = value2, ... WHERE condition;
+	     EXAMPLE:
+		  ->UPDATE Customers SET ContactName = 'Alfred Schmidt', City= 'Frankfurt' WHERE CustomerID = 1;
+		  
+	4.DELETE Command:
+	     ->Used to delete a  Value or data from a database.
+	    
+	     1.
+	     SYNTAX:
+		  ->DELETE FROM table_name WHERE condition;
+	     EXAMPLE:
+		  ->DELETE FROM Customers WHERE CustomerName='Alfreds Futterkiste';
+	       
+	     2.   
+	     SYNTAX FOR ALL RECORDS:
+		  ->DELETE FROM table_name;
+	     EXAMPLE FOR ALL RECORDS:
+		  ->DELETE FROM Customers;
+
+
+3.DATA QUERY LANGUAGE:
+     ->Data query language (DQL) is part of the base grouping of SQL sub-languages
+     
+TYPES OF DQL COMMANDS:
+	1.SELECT  ->Used to retrieve data from the database.
+	
+	1.SELECT Command:
+	
+	     1.SELECTING ALL COLUMNS:
+		  ->Used to Select the All the Rows or Columns in a Table of the database.
+	     SYNTAX:
+		  ->SELECT * FROM table_name;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers;
+
+	     2.SELECT WITH WHERE CLAUSE:
+	     SYNTAX:
+		  ->SELECT * FROM table_name WHERE condition;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers WHERE Country='Germany';
+		  
+	     3.SELECT WITH ORDER BY CLAUSE:
+	     SYNTAX:
+		  ->SELECT * FROM table_name ORDER BY column_name;
+	     EXAMPLE:
+		  ->SELECT * FROM Customers ORDER BY CustomerName DESC LIMIT 3;
+		  
+	     4.SELECT DISTINCT:
+	     SYNTAX:
+	          ->SELECT DISTINCT column1, column2, ... FROM table_name;
+	     EXAMPLE:
+	          ->SELECT DISTINCT Country FROM Customers;
+	          
+	     5.LIMIT:
+	     SYNTAX:
+	          ->SELECT * FROM table_name LIMIT condition;
+	     EXAMPLE:
+	          ->SELECT * FROM Customers LIMIT 3;
+	          
+	     6.LIKE:
+	     SYNTAX:
+                  ->SELECT column1, column2, ... FROM table_name WHERE columnN LIKE pattern;
+             EXAMPLE:
+                  ->SELECT * FROM Customers WHERE CustomerName LIKE 'a%';
+                  
+             7.GROUP BY:
+             SYNTAX:
+                  ->SELECT column_name(s) FROM table_name WHERE condition GROUP BY column_name(s) ORDER BY column_name(s);
+             EXAMPLE:
+                  ->SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country; 
+                  
+             8.HAVING CLAUSE:
+             SYNTAX:
+                  ->SELECT column_name(s) FROM table_name WHERE condition GROUP BY column_name(s) HAVING condition ORDER BY column_name(s);
+             EXAMPLE:
+                  ->SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country HAVING COUNT(CustomerID) > 5;
+
+
+
+
+
+
+
+
+
