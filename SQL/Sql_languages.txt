@@ -191,26 +191,26 @@ TYPES OF DQL COMMANDS:
 	
 	1.SELECT Command:
 	
-	     1.SELECTING ALL COLUMNS:
+	     1.ALL ROWS AND COLUMNS:
 		  ->Used to Select the All the Rows or Columns in a Table of the database.
 	     SYNTAX:
 		  ->SELECT * FROM table_name;
 	     EXAMPLE:
 		  ->SELECT * FROM Customers;
 
-	     2.SELECT WITH WHERE CLAUSE:
+	     2.WHERE CLAUSE:
 	     SYNTAX:
 		  ->SELECT * FROM table_name WHERE condition;
 	     EXAMPLE:
 		  ->SELECT * FROM Customers WHERE Country='Germany';
 		  
-	     3.SELECT WITH ORDER BY CLAUSE:
+	     3.ORDER BY:
 	     SYNTAX:
 		  ->SELECT * FROM table_name ORDER BY column_name;
 	     EXAMPLE:
 		  ->SELECT * FROM Customers ORDER BY CustomerName DESC LIMIT 3;
 		  
-	     4.SELECT DISTINCT:
+	     4.DISTINCT:
 	     SYNTAX:
 	          ->SELECT DISTINCT column1, column2, ... FROM table_name;
 	     EXAMPLE:
@@ -239,8 +239,36 @@ TYPES OF DQL COMMANDS:
                   ->SELECT column_name(s) FROM table_name WHERE condition GROUP BY column_name(s) HAVING condition ORDER BY column_name(s);
              EXAMPLE:
                   ->SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country HAVING COUNT(CustomerID) > 5;
-
-
+                  
+             9.AVERAGE:
+             SYNTAX:
+                  ->SELECT AVG(column_name) FROM table_name WHERE condition;
+             EXAMPLE:
+                  ->SELECT AVG(Price) FROM Products;
+                  
+             10.SUM:
+             SYNTAX:
+                  ->SELECT SUM(column_name) FROM table_name WHERE condition;
+             EXAMPLE:
+                  ->SELECT SUM(Quantity) FROM OrderDetails;
+                  
+             11.MAX:
+             SYNTAX:
+                  ->SELECT MAX(column_name) FROM table_name WHERE condition;
+             EXAMPLE:
+                  ->SELECT MAX(Price) FROM Products;
+                  
+             12.MIN:
+             SYNTAX:
+                  ->SELECT MIN(column_name) FROM table_name WHERE condition;
+             EXAMPLE:
+                  ->SELECT MIN(Price) FROM Products;
+                  
+             13.COUNT:
+             SYNTAX:
+                  ->SELECT COUNT(column_name) FROM table_name WHERE condition;
+             EXAMPLE:
+                  ->SELECT COUNT(*) FROM Products;
 
 
 
