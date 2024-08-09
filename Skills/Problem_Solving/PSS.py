@@ -205,24 +205,29 @@
 #     start = 0
 #     end = number
 #     ans = 0
-#     while start <= end:
+#     while(start <= end):
+#         print("Start value is:",start,"End Value is:",end)
 #         mid = (start + end) // 2
+#         print("Midd value is:",mid)
         
-#         if mid * mid == number:
+#         if (mid * mid == number):
 #             ans = mid
 #             break
         
-#         if mid * mid < number:
+#         if (mid * mid < number):
 #             ans = mid
 #             start = mid + 1
 #         else:
 #             end = mid - 1
 #     increment = 0.1
 #     for i in range(0,5):
-#         while ans * ans <= number:
+#         while (ans * ans <= number):
+#             print("Ans Value:",ans,"Its Square Value:",ans*ans)
 #             ans += increment
+#             print("After Inc Ans Value:",ans)
 #         ans -= increment
 #         increment /= 10
+#         print("Increment:",increment)
 #     return ans
 # if __name__ == "__main__":
 #     N = int(input("Enter a Number:"))
