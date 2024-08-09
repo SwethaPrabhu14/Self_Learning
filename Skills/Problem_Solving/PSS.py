@@ -192,9 +192,41 @@
 
 # 11.Square Root of a Number:
 
-# num=int(input("Enter a Number:"))
-# sqrt=num**0.5
+# num =  int(input("Enter a Number:"))
+# sqrt = num**0.5
 # print("Square root of a ",num, " of ",sqrt)
+
+
+
+# METHOD 2:
+# (Binary Search Algorithm)
+
+# def find_sqrt(number):
+#     start = 0
+#     end = number
+#     ans = 0
+#     while start <= end:
+#         mid = (start + end) // 2
+        
+#         if mid * mid == number:
+#             ans = mid
+#             break
+        
+#         if mid * mid < number:
+#             ans = mid
+#             start = mid + 1
+#         else:
+#             end = mid - 1
+#     increment = 0.1
+#     for i in range(0,5):
+#         while ans * ans <= number:
+#             ans += increment
+#         ans -= increment
+#         increment /= 10
+#     return ans
+# if __name__ == "__main__":
+#     N = int(input("Enter a Number:"))
+#     print(f"{find_sqrt(N):.5f}")
 
 
 
