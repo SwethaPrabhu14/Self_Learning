@@ -202,18 +202,15 @@
 # (Binary Search Algorithm)
 
 # def find_sqrt(number):
-#     start = 0
+#     start = 1
 #     end = number
 #     ans = 0
 #     while(start <= end):
 #         print("Start value is:",start,"End Value is:",end)
 #         mid = (start + end) // 2
 #         print("Midd value is:",mid)
-        
 #         if (mid * mid == number):
-#             ans = mid
-#             break
-        
+#             return mid
 #         if (mid * mid < number):
 #             ans = mid
 #             start = mid + 1
@@ -240,7 +237,8 @@
 
 # num =int(input("Enter a Number:"))
 # Sum = 0
-# for i in range(1, num):
+# for i in range(1, num // 2 + 1):
+# 	print(range(1,num // 2 + 1))
 # 	if(num % i == 0):
 # 		print("Divisors of" ,num,"is",i)
 # 		Sum = Sum + i
@@ -249,3 +247,256 @@
 # 	print(num,"is a Perfect Number")
 # else:
 # 	print(num,"is not a Perfect Number")
+
+
+
+# (12.08.2024)
+# 13.Find the maximum and minimum element in array:
+
+# arr_size = int(input("Enter a Array Size: "))
+# num_list=[]
+# for i in range(arr_size):
+#     num_list.append(int(input("Enter number at index {}: ".format(i))))
+# max_val = min_val = num_list[0]
+# for i in range(1, len(num_list)):
+#     if num_list[i] > max_val:
+#         max_val = num_list[i]
+#     if num_list[i] < min_val:
+#         min_val = num_list[i]
+# print("The Maximum value is:", max_val)
+# print("The Minimum value is:", min_val)
+
+
+
+# 14.Find third largest element in array:
+
+# arr_size = int(input("Enter the Array Size: "))
+# if arr_size < 3:
+#     print("There are fewer than 3 numbers in the list.")
+#     exit()
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# largest = second_largest = third_largest = float('-inf')
+# for num in num_list:
+#     print(num)
+#     if num > largest:
+#         third_largest = second_largest
+#         second_largest = largest
+#         largest = num
+#     elif num > second_largest and num != largest:
+#         third_largest = second_largest
+#         second_largest = num
+#     if num > third_largest and num != second_largest and num != largest:
+#         third_largest = num
+# if third_largest == float('-inf'):
+#     print("There are fewer than 3 unique numbers in the list.")
+# else:
+#     print("The third largest number is:", third_largest)
+
+
+
+# 15.Search an element in array:
+# (Understand how to traverse through the array and how to access the elements)
+
+# arr_size = int(input("Enter the Array Size: "))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# search_num = int(input("Enter the number to search: "))
+# for i in range(arr_size):
+#     if num_list[i] == search_num:
+#         print(f"{search_num} found at index {i}.")
+#         break
+#     elif i == arr_size - 1:
+#         print(f"{search_num} not found in the array.")
+
+
+
+# 16.Find missing number in array:
+
+# arr_size = int(input("Enter the Array Size: "))
+# num_list = []
+# for i in range(arr_size - 1):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# expected_sum = (arr_size * (arr_size + 1)) // 2
+# print("Expected_Sum :" , expected_sum)
+# actual_sum = 0
+# for num in num_list:
+#     actual_sum += num
+#     print("Actual_Sum :" , actual_sum)
+# missing_num = expected_sum - actual_sum
+# print(f"The missing number is: {missing_num}")
+
+
+
+# 17.Find repeating number in array:
+
+# arr_size = int(input("Enter the Array Size:"))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# count_dict = {}
+# for num in num_list:
+#     if num in count_dict:
+#         count_dict[num] += 1
+#     else:
+#         count_dict[num] = 1
+#     if count_dict[num] > 1:
+#         print(f"The repeating number is: {num}")
+#         break
+#     print("Count : ",count_dict)
+
+
+
+# 18.Sort an array of 0s , 1s and 2s:
+# (You dont need to know any sorting algo, just using basics, 
+#  once solved, definitely learn the optimal algo)
+
+# arr_size = int(input("Enter the Array Size: "))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# count_0 = count_1 = count_2 = 0
+# for num in num_list:
+#     if num == 0:
+#         count_0 += 1
+#     elif num == 1:
+#         count_1 += 1
+#     else:
+#         count_2 += 1
+# index = 0
+# for _ in range(count_0):
+#     num_list[index] = 0
+#     index += 1
+# for _ in range(count_1):
+#     num_list[index] = 1
+#     index += 1
+# for _ in range(count_2):
+#     num_list[index] = 2
+#     index += 1
+# for num in num_list:
+#     print(num, end=" ")
+# print()
+
+
+
+# 19.Check if two arrays are equal or not:
+
+# arr1_size = int(input("Enter the Array 1 Size: "))
+# arr2_size = int(input("Enter the Array 2 Size: "))
+# if arr1_size != arr2_size:
+#     print("Arrays are not equal.")
+#     exit()
+# arr1 = []
+# arr2 = []
+# for i in range(arr1_size):
+#     arr1.append(int(input(f"Enter number at index {i} for Array 1: ")))
+#     arr2.append(int(input(f"Enter number at index {i} for Array 2: ")))
+#     if arr1[i] != arr2[i]:
+#         print("Arrays are not equal.")
+#         exit()
+#     else:
+#         print("Arrays are equal.")
+#     print("Number at index", i, "is:", arr1[i])
+#     print("Number at index", i, "is:", arr2[i])
+#     print()
+
+
+
+# 20.Rotate the array by 1:
+
+# arr_size = int(input("Enter the Array Size:"))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# num_list = num_list[1:] + num_list[:1]
+# for num in num_list:
+#     print("Rotated Array:",num)
+
+
+
+# 21.Rotate the array by k:
+
+# arr_size = int(input("Enter the Array Size:"))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# print("Original Array:", num_list)
+# k = int(input("Enter the value of k: "))
+# k = k % arr_size
+# num_list = num_list[k:] + num_list[:k]
+# for num in num_list:
+#     print("Rotated Array:", num)
+
+
+
+# 22.Array subset of another array:
+
+# arr1_size = int(input("Enter the Array 1 Size: "))
+# arr2_size = int(input("Enter the Array 2 Size: "))
+# if arr1_size > arr2_size:
+#     print("Array 1 is not a subset of Array 2.")
+#     exit()
+# arr1 = []
+# arr2 = []
+# for i in range(arr1_size):
+#     arr1.append(int(input(f"Enter number at index {i} for Array 1: ")))
+#     arr2.append(int(input(f"Enter number at index {i} for Array 2: ")))
+#     if arr1[i] not in arr2:
+#         print("Array 1 is not a subset of Array 2.")
+#         exit()
+#     else:
+#         print("Array 1 is a subset of Array 2.")
+
+
+
+# 23.Learn what is map and how its represented before moving forward:
+
+# Map:
+#     ->A Map is a data structure used to store key-value pairs. 
+#     ->Each key in a map is unique and is associated with a specific value. 
+#     ->It also known as a dictionary, hash map, or associative array.
+
+# In Python :
+# dict Type:
+
+# my_map = {
+#     'apple': 3,
+#     'banana': 5,
+#     'cherry': 2
+# }
+# BASIC OPERATIONS ON A MAP:
+
+# 1.Insertion:
+# my_map['orange'] = 4
+
+# 2.Deletion:
+# del my_map['banana']
+
+# 3.Lookup:
+# value = my_map['apple']:
+
+# 4.Iteration:
+# for key, value in my_map.items():
+#     print(key, value)
+
+
+
+# 24.Count frequency of elements in array:
+# (Solve efficiently, try applying what you learnt about map)
+
+# arr_size = int(input("Enter the Array Size: "))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# frequency_dict = {}
+# for num in num_list:
+#     if num in frequency_dict:
+#         frequency_dict[num] += 1
+#     else:
+#         frequency_dict[num] = 1
+# for num, count in frequency_dict.items():
+#     print(f"Number {num} appears {count} times.")
+
+
