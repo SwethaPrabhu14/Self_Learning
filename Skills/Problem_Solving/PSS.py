@@ -277,19 +277,13 @@
 # num_list = []
 # for i in range(arr_size):
 #     num_list.append(int(input(f"Enter number at index {i}: ")))
-# largest = second_largest = third_largest = float('-inf')
+# largest = second_largest = third_largest = 0
 # for num in num_list:
-#     print(num)
 #     if num > largest:
 #         third_largest = second_largest
 #         second_largest = largest
 #         largest = num
-#     elif num > second_largest and num != largest:
-#         third_largest = second_largest
-#         second_largest = num
-#     if num > third_largest and num != second_largest and num != largest:
-#         third_largest = num
-# if third_largest == float('-inf'):
+# if third_largest == 0:
 #     print("There are fewer than 3 unique numbers in the list.")
 # else:
 #     print("The third largest number is:", third_largest)
