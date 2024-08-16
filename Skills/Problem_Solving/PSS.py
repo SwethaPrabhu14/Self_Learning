@@ -279,14 +279,35 @@
 #     num_list.append(int(input(f"Enter number at index {i}: ")))
 # largest = second_largest = third_largest = 0
 # for num in num_list:
-#     if num > largest:
+#     if num > largest :
+#         # Ascending Order Inputs
 #         third_largest = second_largest
 #         second_largest = largest
 #         largest = num
+#         # Mixing Inputs
+#     elif num > second_largest and num != largest:
+#         third_largest = second_largest
+#         second_largest = num
+#         # Descending Order Inputs
+#     elif num > third_largest and num != second_largest and num != largest:
+#         third_largest = num
 # if third_largest == 0:
 #     print("There are fewer than 3 unique numbers in the list.")
 # else:
 #     print("The third largest number is:", third_largest)
+
+# Sort():
+
+# arr_size=int(input("Enter the Array Size:"))
+# num_list=[]
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# Pos=int(input("Which Position you Want:"))
+# for i in range(Pos):
+#     for j in range(i+1,arr_size):
+#         if num_list[i] < num_list[j]:
+#             num_list[j], num_list[i] = num_list[i], num_list[j]
+# print(num_list[Pos-1])
 
 
 
