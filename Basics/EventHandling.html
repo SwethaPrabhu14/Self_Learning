@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Event Handling doc Page</title>
+    </head>
+    <body>
+        <h4><b>Property 1:</b> The Onclick Attribute</h4>
+        <button onclick="document.getElementById('demo').innerHTML=Date()">Time:</button>
+        <p id="demo"></p>
+
+        <h4><b>Property 2:</b> The Oncopy Attribute</h4>
+        <input type="text" value="Hello World" oncopy="alert('Text copied!')">
+
+        <h4><b>Property 3:</b> The Oncontextmenu Attribute</h4>
+        <p oncontextmenu="alert('Right-clicking is not allowed!')">Click here to see a context menu.</p>
+
+        <h4><b>Property 4:</b> The Ondblclick Attribute</h4>
+        <button onclick="alert('Double-clicking!')">Click Me</button>
+
+        <h4><b>Property 5:</b> The Onmouseover Attribute</h4>
+        <img onmouseover="bigImg(this)" onmouseout="normalImg(this)" border="0" src="images.jpg" alt=" " width="32" height="32">
+        <script>
+            function bigImg(x) {
+              x.style.height = "64px";
+              x.style.width = "64px";
+            }
+            
+            function normalImg(x) {
+              x.style.height = "32px";
+              x.style.width = "32px";
+            }
+            </script>
+
+        <h4><b>Property 6:</b> The Online and Offline Attribute</h4>
+        <body ononline="onFunction()" onoffline="offFunction()"></body>
+        <p><b>Note:</b> When the browser shifts from offline to online.</p>
+          <p id="demo"></p>
+          <script>
+          function onFunction() {
+            document.getElementById("demo").innerHTML = "Your browser is working online.";
+          }
+          function offFunction() {
+            document.getElementById("demo").innerHTML = "Your browser is working offline.";
+          }
+          </script>
+    </body>
+</html>
