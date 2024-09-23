@@ -450,9 +450,9 @@
 
 # arr1_size = int(input("Enter the Array 1 Size: "))
 # arr2_size = int(input("Enter the Array 2 Size: "))
-# if arr1_size > arr2_size:
-#     print("Array 1 is not a subset of Array 2.")
-#     exit()
+# # if arr1_size > arr2_size:
+# #     print("Array 1 is not a subset of Array 2.")
+# #     exit()
 # arr1 = []
 # arr2 = []
 # for i in range(arr1_size):
@@ -514,4 +514,17 @@
 # for num, count in frequency_dict.items():
 #     print(f"Number {num} appears {count} times.")
 
+# Frequencies of Limited range of Array Elements:
 
+# n = int(input("Enter the array size: "))
+# arr = []
+# for i in range(n):
+#     arr.append(int(input(f"Enter element {i+1}: ")))
+# p = int(input("Enter the maximum value p: "))
+# frequency = [0] * p
+# for num in arr:
+#     if 1 <= num <= p:
+#         frequency[num - 1] += 1
+# print("Output array:", frequency)
+# for i in range(p):
+#     print(f"Number {i+1} appears {frequency[i]} times.")

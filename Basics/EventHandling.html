@@ -4,20 +4,47 @@
         <title>Event Handling doc Page</title>
     </head>
     <body>
-        <h4><b>Property 1:</b> The Onclick Attribute</h4>
+        <!-- <h4><b>Property 1:</b> The Onclick Attribute</h4>
         <button onclick="document.getElementById('demo').innerHTML=Date()">Time:</button>
-        <p id="demo"></p>
+        <p id="demo"></p><hr> -->
 
-        <h4><b>Property 2:</b> The Oncopy Attribute</h4>
-        <input type="text" value="Hello World" oncopy="alert('Text copied!')">
+        <!-- <h4><b>Property 2:</b> The Oncopy Attribute</h4>
+        <p oncopy=myFunction()>Hello</p>
+        <p id="demo1">Result</p>
+        <script>
+          function myFunction() {
+            document.getElementById("demo1").innerHTML = "Text Copied!"
+          }
+        </script><hr> -->
 
-        <h4><b>Property 3:</b> The Oncontextmenu Attribute</h4>
-        <p oncontextmenu="alert('Right-clicking is not allowed!')">Click here to see a context menu.</p>
+        <!-- <h4><b>Property 3:</b> The Oncontextmenu Attribute</h4>
+        <div id="div1" oncontextmenu="myFunction()" style="border:1px solid black; padding:10px">
+          <p>Right-click HERE!</p>
+        </div>
+        <div id="mydiv" style="visibility:hidden">
+          <p>This info is hidden</p>
+          <p>This info is hidden</p>
+          <p>This info is hidden</p>
+        </div>
+        <script>
+          const div = document.getElementById("div1");
+          div.addEventListener("contextmenu", (e) => {e.preventDefault()});
+          function myFunction() {
+            const div = document.getElementById("mydiv");
+            div.style.visibility = "visible";
+          }
+        </script><hr> -->
 
-        <h4><b>Property 4:</b> The Ondblclick Attribute</h4>
-        <button onclick="alert('Double-clicking!')">Click Me</button>
+        <!-- <h4><b>Property 4:</b> The Ondblclick Attribute</h4>
+        <p ondblclick="myFunction()">CLICK ME!</p>
+        <p id="demo3"></p>
+        <script>
+          function myFunction() {
+            document.getElementById("demo3").innerHTML += "Hello World ";
+          }
+        </script><hr> -->
 
-        <h4><b>Property 5:</b> The Onmouseover Attribute</h4>
+        <!-- <h4><b>Property 5:</b> The Onmouseover Attribute</h4>
         <img onmouseover="bigImg(this)" onmouseout="normalImg(this)" border="0" src="images.jpg" alt=" " width="32" height="32">
         <script>
             function bigImg(x) {
@@ -29,19 +56,373 @@
               x.style.height = "32px";
               x.style.width = "32px";
             }
-            </script>
+        </script><hr> -->
 
-        <h4><b>Property 6:</b> The Online and Offline Attribute</h4>
-        <body ononline="onFunction()" onoffline="offFunction()"></body>
-        <p><b>Note:</b> When the browser shifts from offline to online.</p>
-          <p id="demo"></p>
-          <script>
+        <!-- <h4><b>Property 6:</b> The Online and Offline Attribute</h4>
+        <body ononline="onFunction()" onoffline="offFunction()">
+        <p><b>NOTE:</b> Browser From Offline to Online.</p>
+        <p id="demo4"></p>  
+        <script>
           function onFunction() {
-            document.getElementById("demo").innerHTML = "Your browser is working online.";
+            document.getElementById("demo4").innerHTML = "Your browser is working online.";
           }
           function offFunction() {
-            document.getElementById("demo").innerHTML = "Your browser is working offline.";
+            document.getElementById("demo4").innerHTML = "Your browser is working offline.";
+          }
+        </script></body>
+        <hr> -->
+         
+        <!-- <h4><b>Property 7:</b>The Onsubmit Attribute</h4>
+        <form action="images.jpg" onsubmit="myFunction()">
+          Enter name: <input type="text" name="fname">
+          <input type="submit" value="Submit">
+        </form>
+        <script>
+          function myFunction() {
+            alert("The Form was Submitted");
+          }
+        </script><hr> -->
+
+        <!-- <h4><b>Property 8:</b>The Onafterprint Attribute</h4>
+        <body onafterprint="myFunction()">
+          <h3>Print this document!</h3>
+          <p><b>Note</b>:The keyboard shortcut Ctrl+P prints a page.</p>
+          <script>
+          function myFunction() {
+            alert("This document is now being printed");
           }
           </script>
+        </body>
+        <hr>   -->
+        
+        <!-- <h4><b>Property 9:</b>The Onbeforeprint Attribute</h4>
+        <body onbeforeprint="myFunction()">
+          <h3>Print this document!</h3>
+          <p><b>Note</b>: The keyboard shortcut Ctrl+P prints a page.</p>
+          <script>
+          function myFunction() {
+            alert("You are about to print this document!");
+          }
+          </script>
+        </body>
+        <hr> -->
+
+        <!-- <h4><b>Property 10:</b>The Onblur Attribute</h4>
+        Enter your name: <input type="text" id="fname" onblur="myFunction()">
+        <p>The input text to upper case.</p>
+        <script>
+        function myFunction() {
+          let x = document.getElementById("fname");
+          x.value = x.value.toUpperCase();
+          }
+          </script> -->
+
+        <!-- <h4><b>Property 11:</b>The OnChange Attribute</h4>
+        <p>Select a new car from the list.</p>
+        <select id="mySelect" onchange="myFunction()">
+          <option value="Audi">Audi</option>
+          <option value="BMW">BMW</option>
+          <option value="Mercedes">Mercedes</option>
+          <option value="Volvo">Volvo</option>
+        </select>
+        <p id="demo"></p>
+        <script>
+          function myFunction() {
+          var x = document.getElementById("mySelect").value;
+          document.getElementById("demo").innerHTML = "You selected: " + x;
+        }
+        </script><hr> -->
+
+        <!-- <h4><b>Property 12:</b>The Oncut Attribute</h4>
+        <input type="text" oncut="myFunction()" value="Cut Me">
+        <p id="demo"></p>
+        <script>
+        function myFunction() {
+          document.getElementById("demo").innerHTML = "You cutted text!";
+          }
+        </script><hr> -->
+          
+        <!-- <h4><b>Property 13:</b>The Ondrag and Ondrop Attribute</h4>
+          <style>
+            .droptarget {
+              width: 100px; 
+              height: 35px;
+              padding: 10px;
+              border: 1px solid black;
+            }
+            </style>
+            <body>
+            <div class="droptarget" ondrop="drop(event)" ondragover="allowDrop(event)">
+              <p ondragstart="dragStart(event)" ondrag="dragging(event)" draggable="true" id="dragtarget">Drag me!</p>
+            </div>
+            <p id="demo"></p>
+            <div class="droptarget" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+            <script>
+            function dragStart(event) {
+              event.dataTransfer.setData("Text", event.target.id);
+            }
+            function dragging(event) {
+              document.getElementById("demo").innerHTML = "The p element is being dragged";
+            }
+            function allowDrop(event) {
+              event.preventDefault();
+            }
+            function drop(event) {
+              event.preventDefault();
+              const data = event.dataTransfer.getData("Text");
+              event.target.appendChild(document.getElementById(data));
+              document.getElementById("demo").innerHTML = "The p element was dropped";
+            }
+            </script>-->
+          
+          <!-- <h4><b>Property 14:</b>The Onfocus Attribute</h4>
+          Enter your name: <input type="text" onfocus="myFunction(this)">
+          <p>When the input field gets focus, a function changes the background-color.</p>
+          <script>
+          function myFunction(x) {
+            x.style.background = "yellow";
+          }
+          </script><hr> -->
+
+          <!-- <h4><b>Property 15:</b>The Oninput Attribute</h4>
+          <input type="text" id="myInput" oninput="myFunction()">
+          <p id="demo"></p>
+          <script>
+          function myFunction() {
+            let text = document.getElementById("myInput").value;
+            document.getElementById("demo").innerHTML = "You wrote: " + text;
+          }
+          </script><hr> -->
+
+          <!-- <h4><b>Property 16:</b>The Onvalid Attribute</h4>
+          <form>
+            Name: <input type="text" oninvalid="alert('You must fill out the form!');" 
+            name="fname" required>
+            <input type="submit" value="Submit">
+          </form>
+          <hr> -->
+
+          <!-- <h4><b>Property 17:</b>The Onload Attribute</h4>
+          <img src="images.jpg" onload="myFunction()"></img>
+          <script>
+            function myFunction() {
+              alert("Page is loaded");
+            }
+          </script>
+          <hr> -->
+
+          <!-- <h4><b>Property 18:</b>The Onmessage Attribute</h4>
+          <h1 id="myH1"></h1>
+          <div id="myDIV"></div>
+          <p><strong>Note:</strong> Server-Sent Events are not supported in Internet Explorer.</p>
+          <script>
+          if(typeof(EventSource) !== "undefined") {
+            var source = new EventSource("Basics/server.php");
+            source.onopen = function() {
+              document.getElementById("myH1").innerHTML = "Getting server updates";
+            };
+            source.onmessage = function(event) {
+              document.getElementById("myDIV").innerHTML += event.data + "<br>"
+            };
+          } else {
+            document.getElementById("myDIV").innerHTML = "Sorry, your browser does not support server-sent events...";
+            }
+          </script>
+          <hr> -->
+
+          <!-- <h4><b>Property 19:</b>The Onpageshow Attribute</h4>
+          <body onpageshow="myFunction()">
+            <h1>Hello World!</h1>
+            <script>
+            function myFunction() {
+              alert("Welcome!");
+            }
+            </script> 
+          </body>
+          <hr> -->
+
+          <!-- <h4><b>Property 20:</b>The Onpagehide Attribute</h4>
+          <body onpagehide="myFunction()">
+            <h1>Hello World!</h1>
+            <script>
+            function myFunction() {
+              alert("Welcome!");
+            }
+            </script> 
+          </body>
+          <hr> -->
+
+          <!-- <h4><b>Property 21:</b>The Onpaste Attribute</h4>
+          <input type="text" onpaste="myFunction()" value="Paste something here" size="40">
+          <p id="demo"></p>
+          <script>
+          function myFunction() {
+            document.getElementById("demo").innerHTML = "You pasted text!";
+          }
+          </script>
+          <hr> -->
+
+        <!-- <h4><b>Property 22:</b>The Onresize Attribute</h4>
+        <body onresize="myFunction()">
+        <p id="demo"></p>
+          <script>
+          function myFunction() {
+            let w = window.outerWidth;
+            let h = window.outerHeight;
+            let txt = "Window size: width=" + w + ", height=" + h;
+            document.getElementById("demo").innerHTML = txt;
+          }
+          </script>
+        </body>
+        <hr> -->
+
+        <!-- <h4><b>Property 23:</b>The Onreset Attribute</h4>
+        <form onreset="myFunction()">
+          Enter name: <input type="text">
+          <input type="reset">
+        </form>
+        <script>
+        function myFunction() {
+          alert("The form was reset");
+        }
+        </script>
+        <hr> -->
+
+        <!-- <h4><b>Property 24:</b>The Onscroll Attribute</h4>
+        <head>
+          <style>
+          div {
+            border: 1px solid black;
+            width: 200px;
+            height: 100px;
+            overflow: scroll;
+          }
+          </style>
+          </head>
+          <body>
+          <h1>The onscroll Event</h1>
+          <p>Try the scrollbar in div.</p>
+          <div onscroll="myFunction()">In my younger and more vulnerable 
+            years my father gave me some advice 
+            that I've been turning over in my mind ever since.
+          <br><br>
+          'Whenever you feel like criticizing anyone,' he told me, just remember that all 
+          the people in this world haven't had the advantages that you've had.'</div>
+          <p>Scrolled <span id="demo">0</span> times.</p>
+          <script>
+          let x = 0;
+          function myFunction() {
+            document.getElementById("demo").innerHTML = x += 1;
+          }
+          </script>
+          </body>
+          <hr> -->
+
+          <!-- <h4><b>Property 25:</b>The Onsearch Attribute</h4>
+          <input type="search" id="myInput" onsearch="myFunction()">          
+          <p id="demo"></p>
+          <script>
+          function myFunction() {
+             var x = document.getElementById("myInput");
+             document.getElementById("demo").innerHTML = "You are searching for: " + x.value;
+          }
+          </script>
+          <hr> -->
+
+          <!-- <h4><b>Property 26:</b>The Onsearch Attribute</h4>
+          Select some of the text: <input type="text" value="Hello world!" onselect="myFunction()">
+          <script>
+          function myFunction() {
+            alert("You selected some text!");
+          }
+          </script>
+          <hr> -->
+
+          <!-- <h4><b>Property 27:</b>The Onshow Attribute</h4>
+          <head>
+            <style>
+            div {
+              background: yellow;
+              border: 1px solid #cccccc;
+              padding: 10px;
+            }
+            </style>
+            </head>
+            <body>
+            <p>Assign an "onshow" event to a menu element.</p>
+            <div contextmenu="mymenu">
+            <p>Right-click inside this box to see the context menu!
+            <menu type="context" id="mymenu" onshow="myFunction()">
+              <menuitem label="Refresh" onclick="window.location.reload();" icon="ico_reload.png"></menuitem>
+              <menu label="Share on...">
+                <menuitem label="Twitter" icon="ico_twitter.png" onclick="window.open('//twitter.com/intent/tweet?text=' + window.location.href);"></menuitem>
+                <menuitem label="Facebook" icon="ico_facebook.png" onclick="window.open('//facebook.com/sharer/sharer.php?u=' + window.location.href);"></menuitem>
+              </menu>
+              <menuitem label="Email This Page" onclick="window.location='mailto:?body='+window.location.href;"></menuitem>
+            </menu>
+            </div>
+            <p><strong>Note:</strong> The onshow event is currently only supported in Firefox.</p>
+            <script>
+            function myFunction() {
+              alert("The context menu is about to be shown");
+            }
+            </script>
+            </body>
+            <hr> -->
+
+            <!-- <h4><b>Property 28:</b>The Ontoggle Attribute</h4>
+            <p>Open the details.</p>
+            <details ontoggle="myFunction()">
+            <summary>Copyright 1999-2014.</summary>
+            <p> - by Refsnes Data. All Rights Reserved.</p>
+            <p>All content and graphics on this web site are the property of the company Refsnes Data.</p>
+            </details>
+            <script>
+            function myFunction() {
+              alert("The ontoggle event occured");
+            }
+            </script>
+            <hr> -->
+
+            <!-- <h4><b>Property 29:</b>The Ontransitionend Attribute</h4>
+            <head>
+              <style> 
+              #myDIV {
+                width: 100px;
+                height: 100px;
+                background: red;
+                -webkit-transition: width 2s; /* For Safari 3.1 to 6.0 */
+                transition: width 2s;
+              } 
+              #myDIV:hover {
+                width: 400px;
+              }
+              </style>
+              </head>
+              <body>
+              <div id="myDIV"></div>
+              <script>
+              document.getElementById("myDIV").addEventListener("webkitTransitionEnd", myFunction);
+              document.getElementById("myDIV").addEventListener("transitionend", myFunction);
+              function myFunction() {
+                this.innerHTML = "transitionend event occured - The transition has completed";
+                this.style.backgroundColor = "pink";
+              }
+              </script>
+              </body>
+            </head>
+            <hr> -->
+
+            <!-- <h4><b>Property 30:</b>The Onunload Attribute</h4>
+            <body onunload="myFunction()">
+              <h1>Welcome to my Home Page</h1>
+              <p>Close this window or press F5 to reload the page.</p>
+              <script>
+              function myFunction() {
+                alert("Thank you for visiting W3Schools!");
+              }
+              </script>
+            </body>
+            <hr> -->
     </body>
 </html>
