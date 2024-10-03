@@ -216,8 +216,9 @@
           <div id="myDIV"></div>
           <p><strong>Note:</strong> Server-Sent Events are not supported in Internet Explorer.</p>
           <script>
+            console.log("Hitting")
           if(typeof(EventSource) !== "undefined") {
-            var source = new EventSource("Basics/server.php");
+            var source = new EventSource("http://localhost/sse/my_sse.php");
             source.onopen = function() {
               document.getElementById("myH1").innerHTML = "Getting server updates";
             };
@@ -329,7 +330,7 @@
           </script>
           <hr> -->
 
-          <!-- <h4><b>Property 26:</b>The Onsearch Attribute</h4>
+          <!-- <h4><b>Property 26:</b>The Onselect Attribute</h4>
           Select some of the text: <input type="text" value="Hello world!" onselect="myFunction()">
           <script>
           function myFunction() {

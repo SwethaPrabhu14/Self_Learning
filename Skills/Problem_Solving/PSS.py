@@ -528,3 +528,46 @@
 # print("Output array:", frequency)
 # for i in range(p):
 #     print(f"Number {i+1} appears {frequency[i]} times.")
+
+
+
+# (24.9.2024)
+# 25.Find Pair With Given Sum:
+
+# def sum(arr, target):
+#     seen_numbers = set()
+#     for num in arr:
+#         complement = target - num
+#         if complement in seen_numbers:
+#             return True
+#         seen_numbers.add(num)
+#     return False
+# arr_size = int(input("Enter the Array Size:"))
+# num_list = []
+# for i in range(arr_size):
+#     num_list.append(int(input(f"Enter number at index {i}: ")))
+# target = int(input("Target Value:"))
+# result = sum(num_list, target)
+# print(result)
+
+
+
+# (2.10.20)
+# 26.Find if there's a triplet in the array which sums up to the given integer.
+
+# n = int(input("Enter the array size: "))
+# arr = []
+# for i in range(n):
+#     arr.append(int(input(f"Enter element {i+1}: ")))
+# target = int(input("Target Value: "))
+# count = 0
+# for i in range(n):
+#     for j in range(i+1, n):
+#         for k in range(j+1, n):
+#             if arr[i] + arr[j] + arr[k] == target:
+#                 print(f"Triplet found: {arr[i]}, {arr[j]}, {arr[k]}")
+#                 count += 1
+# if count == 0:
+#     print("No triplets found.")
+# else:
+#     print(f"Total number of triplets found: {count}")
