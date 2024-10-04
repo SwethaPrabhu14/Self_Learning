@@ -555,19 +555,53 @@
 # (2.10.20)
 # 26.Find if there's a triplet in the array which sums up to the given integer.
 
+# def find_triplets_with_sum(arr, target):
+#     count = 0
+#     n = len(arr)
+#     for i in range(n - 2):
+#         seen_numbers = set()
+#         current_sum = target - arr[i]
+#         for j in range(i + 1, n):
+#             complement = current_sum - arr[j]
+#             if complement in seen_numbers:
+#                 print(f"Triplet found: {arr[i]}, {arr[j]}, {complement}")
+#                 count += 1
+#             seen_numbers.add(arr[j])
+#     if count == 0:
+#         print("No triplets found.")
+#     else:
+#         print(f"Total number of triplets found: {count}")
 # n = int(input("Enter the array size: "))
 # arr = []
 # for i in range(n):
-#     arr.append(int(input(f"Enter element {i+1}: ")))
+#     arr.append(int(input(f"Enter element {i + 1}: ")))
 # target = int(input("Target Value: "))
-# count = 0
+# find_triplets_with_sum(arr, target)
+
+
+
+# 27.Find if there's a 4's digit in the array which sums up to the given integer.
+
+# def find_quadruplets_with_sum(arr, target):
+#     count = 0
+#     n = len(arr)
+#     for i in range(n - 3):
+#         for j in range(i + 1, n - 2):
+#             seen_numbers = set()  
+#             current_sum = target - (arr[i] + arr[j])
+#             for k in range(j + 1, n):
+#                 complement = current_sum - arr[k]
+#                 if complement in seen_numbers:
+#                     print(f"Quadruplet found: {arr[i]}, {arr[j]}, {arr[k]}, {complement}")
+#                     count += 1
+#                 seen_numbers.add(arr[k])
+#     if count == 0:
+#         print("No quadruplets found.")
+#     else:
+#         print(f"Total number of quadruplets found: {count}")
+# n = int(input("Enter the array size: "))
+# arr = []
 # for i in range(n):
-#     for j in range(i+1, n):
-#         for k in range(j+1, n):
-#             if arr[i] + arr[j] + arr[k] == target:
-#                 print(f"Triplet found: {arr[i]}, {arr[j]}, {arr[k]}")
-#                 count += 1
-# if count == 0:
-#     print("No triplets found.")
-# else:
-#     print(f"Total number of triplets found: {count}")
+#     arr.append(int(input(f"Enter element {i + 1}: ")))
+# target = int(input("Target Value: "))
+# find_quadruplets_with_sum(arr, target)
