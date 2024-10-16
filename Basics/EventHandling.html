@@ -242,8 +242,9 @@
           </body>
           <hr> -->
 
-          <!-- <h4><b>Property 20:</b>The Onpagehide Attribute</h4>
+          <!--<h4><b>Property 20:</b>The Onpagehide Attribute</h4>
           <body onpagehide="myFunction()">
+            <a href="google.com" >Google</a>
             <h1>Hello World!</h1>
             <script>
             function myFunction() {
@@ -251,9 +252,9 @@
             }
             </script> 
           </body>
-          <hr> -->
+          <hr>-->
 
-          <!-- <h4><b>Property 21:</b>The Onpaste Attribute</h4>
+          <!--<h4><b>Property 21:</b>The Onpaste Attribute</h4>
           <input type="text" onpaste="myFunction()" value="Paste something here" size="40">
           <p id="demo"></p>
           <script>
@@ -263,7 +264,7 @@
           </script>
           <hr> -->
 
-        <!-- <h4><b>Property 22:</b>The Onresize Attribute</h4>
+        <!--<h4><b>Property 22:</b>The Onresize Attribute</h4>
         <body onresize="myFunction()">
         <p id="demo"></p>
           <script>
@@ -277,7 +278,7 @@
         </body>
         <hr> -->
 
-        <!-- <h4><b>Property 23:</b>The Onreset Attribute</h4>
+        <!--- <h4><b>Property 23:</b>The Onreset Attribute</h4>
         <form onreset="myFunction()">
           Enter name: <input type="text">
           <input type="reset">
@@ -289,7 +290,7 @@
         </script>
         <hr> -->
 
-        <!-- <h4><b>Property 24:</b>The Onscroll Attribute</h4>
+        <!--- <h4><b>Property 24:</b>The Onscroll Attribute</h4>
         <head>
           <style>
           div {
@@ -319,7 +320,7 @@
           </body>
           <hr> -->
 
-          <!-- <h4><b>Property 25:</b>The Onsearch Attribute</h4>
+          <!--- <h4><b>Property 25:</b>The Onsearch Attribute</h4>
           <input type="search" id="myInput" onsearch="myFunction()">          
           <p id="demo"></p>
           <script>
@@ -339,39 +340,7 @@
           </script>
           <hr> -->
 
-          <!-- <h4><b>Property 27:</b>The Onshow Attribute</h4>
-          <head>
-            <style>
-            div {
-              background: yellow;
-              border: 1px solid #cccccc;
-              padding: 10px;
-            }
-            </style>
-            </head>
-            <body>
-            <p>Assign an "onshow" event to a menu element.</p>
-            <div contextmenu="mymenu">
-            <p>Right-click inside this box to see the context menu!
-            <menu type="context" id="mymenu" onshow="myFunction()">
-              <menuitem label="Refresh" onclick="window.location.reload();" icon="ico_reload.png"></menuitem>
-              <menu label="Share on...">
-                <menuitem label="Twitter" icon="ico_twitter.png" onclick="window.open('//twitter.com/intent/tweet?text=' + window.location.href);"></menuitem>
-                <menuitem label="Facebook" icon="ico_facebook.png" onclick="window.open('//facebook.com/sharer/sharer.php?u=' + window.location.href);"></menuitem>
-              </menu>
-              <menuitem label="Email This Page" onclick="window.location='mailto:?body='+window.location.href;"></menuitem>
-            </menu>
-            </div>
-            <p><strong>Note:</strong> The onshow event is currently only supported in Firefox.</p>
-            <script>
-            function myFunction() {
-              alert("The context menu is about to be shown");
-            }
-            </script>
-            </body>
-            <hr> -->
-
-            <!-- <h4><b>Property 28:</b>The Ontoggle Attribute</h4>
+            <!--<h4><b>Property 27:</b>The Ontoggle Attribute</h4>
             <p>Open the details.</p>
             <details ontoggle="myFunction()">
             <summary>Copyright 1999-2014.</summary>
@@ -383,47 +352,6 @@
               alert("The ontoggle event occured");
             }
             </script>
-            <hr> -->
-
-            <!-- <h4><b>Property 29:</b>The Ontransitionend Attribute</h4>
-            <head>
-              <style> 
-              #myDIV {
-                width: 100px;
-                height: 100px;
-                background: red;
-                -webkit-transition: width 2s; /* For Safari 3.1 to 6.0 */
-                transition: width 2s;
-              } 
-              #myDIV:hover {
-                width: 400px;
-              }
-              </style>
-              </head>
-              <body>
-              <div id="myDIV"></div>
-              <script>
-              document.getElementById("myDIV").addEventListener("webkitTransitionEnd", myFunction);
-              document.getElementById("myDIV").addEventListener("transitionend", myFunction);
-              function myFunction() {
-                this.innerHTML = "transitionend event occured - The transition has completed";
-                this.style.backgroundColor = "pink";
-              }
-              </script>
-              </body>
-            </head>
-            <hr> -->
-
-            <!-- <h4><b>Property 30:</b>The Onunload Attribute</h4>
-            <body onunload="myFunction()">
-              <h1>Welcome to my Home Page</h1>
-              <p>Close this window or press F5 to reload the page.</p>
-              <script>
-              function myFunction() {
-                alert("Thank you for visiting W3Schools!");
-              }
-              </script>
-            </body>
             <hr> -->
     </body>
 </html>
