@@ -578,6 +578,34 @@
 # target = int(input("Target Value: "))
 # find_triplets_with_sum(arr, target)
 
+# def find3Numbers(arr, n, x):
+#     # print(arr)
+#     arr.sort()
+#     for i in range(n - 2):
+#         if i > 0 and arr[i] == arr[i + 1]:
+#             continue
+#         left = i + 1
+#         right = n - 1
+#         # print(f"itr {i}->",left,right, arr[i:(right+1)])
+#         while left < right:
+#             current_sum = arr[i] + arr[left] + arr[right]
+#             # print(f"left {left},right {right},current_sum: {current_sum}")
+#             if current_sum == x:
+#                 # print(f"current_sum: {current_sum},x: {x}")
+#                 return 1
+#             elif current_sum < x:
+#                 # print(f"current_sum: {current_sum},x: {x}")
+#                 left += 1
+#                 # print(f"left {left}")
+#             else:
+#                 right -= 1
+#                 # print(f"right {right}")
+#     return 0
+# n = 6
+# x = 13
+# arr = [1, 4, 45, 6, 10, 8]
+# print(find3Numbers(arr, n, x))
+
 
 
 # 27.Find if there's a 4's digit in the array which sums up to the given integer.
@@ -605,3 +633,33 @@
 #     arr.append(int(input(f"Enter element {i + 1}: ")))
 # target = int(input("Target Value: "))
 # find_quadruplets_with_sum(arr, target)
+
+# def fourSum(nums, target):
+#     nums.sort()  
+#     n = len(nums)
+#     result = []
+#     for i in range(n - 3):
+#         if i > 0 and nums[i] == nums[i - 1]:
+#             continue
+#         for j in range(i + 1, n - 2):
+#             if j > i + 1 and nums[j] == nums[j - 1]:
+#                 continue
+#             left, right = j + 1, n - 1
+#             while left < right:
+#                 total = nums[i] + nums[j] + nums[left] + nums[right]
+#                 if total == target:
+#                     result.append([nums[i], nums[j], nums[left], nums[right]])
+#                     while left < right and nums[left] == nums[left + 1]:
+#                         left += 1
+#                     while left < right and nums[right] == nums[right - 1]:
+#                         right -= 1
+#                     left += 1
+#                     right -= 1
+#                 elif total < target:
+#                     left += 1 
+#                 else:
+#                     right -= 1 
+#     return result
+# nums = [1, 0, -1, 0, -2, 2]
+# target = 0
+# print(fourSum(nums, target))
