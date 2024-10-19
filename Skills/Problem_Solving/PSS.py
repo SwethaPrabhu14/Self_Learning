@@ -555,84 +555,41 @@
 # (2.10.20)
 # 26.Find if there's a triplet in the array which sums up to the given integer.
 
-# def find_triplets_with_sum(arr, target):
-#     count = 0
-#     n = len(arr)
-#     for i in range(n - 2):
-#         seen_numbers = set()
-#         current_sum = target - arr[i]
-#         for j in range(i + 1, n):
-#             complement = current_sum - arr[j]
-#             if complement in seen_numbers:
-#                 print(f"Triplet found: {arr[i]}, {arr[j]}, {complement}")
-#                 count += 1
-#             seen_numbers.add(arr[j])
-#     if count == 0:
-#         print("No triplets found.")
-#     else:
-#         print(f"Total number of triplets found: {count}")
-# n = int(input("Enter the array size: "))
-# arr = []
-# for i in range(n):
-#     arr.append(int(input(f"Enter element {i + 1}: ")))
-# target = int(input("Target Value: "))
-# find_triplets_with_sum(arr, target)
-
 # def find3Numbers(arr, n, x):
-#     # print(arr)
+#     print(arr)
 #     arr.sort()
+#     print("Sorted array:",arr)
 #     for i in range(n - 2):
 #         if i > 0 and arr[i] == arr[i + 1]:
 #             continue
 #         left = i + 1
 #         right = n - 1
-#         # print(f"itr {i}->",left,right, arr[i:(right+1)])
+#         print(f"itr {i}->",left,right, arr[i:(right+1)])
+#         j=0
 #         while left < right:
+#             print(f"   itr->{j}")
+#             j+=1
 #             current_sum = arr[i] + arr[left] + arr[right]
-#             # print(f"left {left},right {right},current_sum: {current_sum}")
+#             # print(f"\tleft {left},right {right},current_sum: {current_sum}")
 #             if current_sum == x:
-#                 # print(f"current_sum: {current_sum},x: {x}")
+#                 print(f"\tcurrent_sum: {current_sum},x: {x}")
 #                 return 1
 #             elif current_sum < x:
-#                 # print(f"current_sum: {current_sum},x: {x}")
+#                 # print(f"\tcurrent_sum: {current_sum},x: {x}")
 #                 left += 1
 #                 # print(f"left {left}")
 #             else:
 #                 right -= 1
-#                 # print(f"right {right}")
+#                 # print(f"\tright {right}")
 #     return 0
 # n = 6
-# x = 13
+# x = 16
 # arr = [1, 4, 45, 6, 10, 8]
 # print(find3Numbers(arr, n, x))
 
 
 
 # 27.Find if there's a 4's digit in the array which sums up to the given integer.
-
-# def find_quadruplets_with_sum(arr, target):
-#     count = 0
-#     n = len(arr)
-#     for i in range(n - 3):
-#         for j in range(i + 1, n - 2):
-#             seen_numbers = set()  
-#             current_sum = target - (arr[i] + arr[j])
-#             for k in range(j + 1, n):
-#                 complement = current_sum - arr[k]
-#                 if complement in seen_numbers:
-#                     print(f"Quadruplet found: {arr[i]}, {arr[j]}, {arr[k]}, {complement}")
-#                     count += 1
-#                 seen_numbers.add(arr[k])
-#     if count == 0:
-#         print("No quadruplets found.")
-#     else:
-#         print(f"Total number of quadruplets found: {count}")
-# n = int(input("Enter the array size: "))
-# arr = []
-# for i in range(n):
-#     arr.append(int(input(f"Enter element {i + 1}: ")))
-# target = int(input("Target Value: "))
-# find_quadruplets_with_sum(arr, target)
 
 # def fourSum(nums, target):
 #     nums.sort()  
