@@ -620,3 +620,185 @@
 # nums = [2,2,2,2,2]
 # target = 6
 # print(fourSum(nums, target))
+
+
+
+# (23.10.2024)
+# 28.Find triplets with zero sum.
+
+# def findTriplets(arr, n):
+#     arr.sort()
+#     for i in range(n - 2):
+#         left = i + 1
+#         right = n - 1
+#         while left < right:
+#             current_sum = arr[i] + arr[left] + arr[right]
+#             if current_sum == 0:
+#                 return True
+#             elif current_sum < 0:
+#                 left += 1
+#             else:
+#                 right -= 1           
+#     return False
+# n = 5
+# arr = [0, -1, 2, -3, 1]
+# print(findTriplets(arr, n))
+
+
+
+# 29.Find count of triplets.
+
+# def findTriplets(arr):
+#     arr.sort()
+#     n = len(arr)
+#     count = 0
+#     triplets = []
+#     for i in range(n - 2):
+#         if i > 0 and arr[i] == arr[i - 1]:
+#             continue
+#         left = i + 1
+#         right = n - 1
+#         while left < right:
+#             current_sum = arr[i] + arr[left] + arr[right]
+#             if current_sum == 0:
+#                 triplets.append((arr[i], arr[left], arr[right]))
+#                 count += 1
+#                 left += 1
+#                 right -= 1
+#                 while left < right and arr[left] == arr[left - 1]:
+#                     left += 1
+#                 while left < right and arr[right] == arr[right + 1]:
+#                     right -= 1
+#             elif current_sum < 0:
+#                 left += 1
+#             else:
+#                 right -= 1
+#     return count, triplets
+# arr = [-1, 0, 1, 2, -1, -4]
+# triplet_count, triplet_list = findTriplets(arr)
+# print("Number of triplets:", triplet_count)
+# print("Triplets:", triplet_list)
+
+
+
+# 30.Union of two arrays.
+
+# def union_of_arrays(arr1, arr2):
+#     result = []
+#     for i in range(len(arr1)):
+#         if arr1[i] not in result:  
+#             result.append(arr1[i])
+#     for j in range(len(arr2)):
+#         if arr2[j] not in result:  
+#             result.append(arr2[j])
+#     return result
+# arr1 = [1, 2, 3, 4]
+# arr2 = [3, 4, 5, 6]
+# result = union_of_arrays(arr1, arr2)
+# print("Union of two arrays:", result)
+
+
+
+# 31.Intersection of two arrays.
+
+# def intersection_of_arrays(arr1, arr2):
+#     result = []
+#     for i in range(len(arr1)):
+#         for j in range(len(arr2)):
+#             if arr1[i] == arr2[j]:  
+#                 if arr1[i] not in result: 
+#                     result.append(arr1[i])
+#     return result
+# arr1 = [1, 2, 3, 4]
+# arr2 = [3, 4, 5, 6]
+# result = intersection_of_arrays(arr1, arr2)
+# print("Intersection of two arrays:", result)
+
+
+
+# 32.Remove duplicates from array.
+
+# def remove_duplicates(arr):
+#     result = []
+#     for i in range(len(arr)):
+#         if arr[i] not in result:
+#             result.append(arr[i])
+#     return result
+# arr = [1, 2, 2, 3, 4, 4, 5]
+# unique_arr = remove_duplicates(arr)
+# print("Array after removing duplicates:", unique_arr)
+
+
+
+# 33.kth element of 2 sorted arrays.
+
+# def kth_element(arr1, arr2, k):
+#     len1 = len(arr1)
+#     len2 = len(arr2)
+#     if len1 > len2:
+#         return kth_element(arr2, arr1, k)
+#     if len1 == 0:
+#         return arr2[k - 1]
+#     if k == 1:
+#         return min(arr1[0], arr2[0])
+#     i = min(len1, k // 2)
+#     j = k - i
+#     if arr1[i - 1] < arr2[j - 1]:
+#         return kth_element(arr1[i:], arr2, k - i)
+#     else:
+#         return kth_element(arr1, arr2[j:], k - j)
+# arr1 = [2, 3, 6, 7, 9]
+# arr2 = [1, 4, 8, 10]
+# k = 5
+# result = kth_element(arr1, arr2, k)
+# print("k-th element is:", result)
+
+
+
+# 34.Length of longest subarray with sum k.
+
+# def longest_subarray_with_sum_k(arr, k):
+#     max_length = 0
+#     sum_dict = {}
+#     current_sum = 0
+#     for i in range(len(arr)):
+#         current_sum += arr[i]
+#         if current_sum == k:
+#             max_length = i + 1
+#         if (current_sum - k) in sum_dict:
+#             max_length = max(max_length, i - sum_dict[current_sum - k])
+#         if current_sum not in sum_dict:
+#             sum_dict[current_sum] = i
+#     return max_length
+# arr = [1, -1, 5, -2, 3]
+# k = 3
+# result = longest_subarray_with_sum_k(arr, k)
+# print("Length of longest subarray with sum", k, "is:", result)
+
+
+
+# 35.Trapping rain water.
+
+# def trapping_rain_water(arr):
+#     left = 0
+#     right = len(arr) - 1
+#     left_max = 0
+#     right_max = 0
+#     water_trapped = 0
+#     while left < right:
+#         if arr[left] < arr[right]:
+#             if arr[left] >= left_max:
+#                 left_max = arr[left]
+#             else:
+#                 water_trapped += left_max - arr[left]
+#             left += 1
+#         else:
+#             if arr[right] >= right_max:
+#                 right_max = arr[right]
+#             else:
+#                 water_trapped += right_max - arr[right]
+#             right -= 1
+#     return water_trapped
+# arr = [3, 0, 0, 2, 0, 4]
+# result = trapping_rain_water(arr)
+# print("Water trapped in arr1 is:", result)
