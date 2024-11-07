@@ -718,39 +718,44 @@
 
 # 32.Remove duplicates from array.
 
-# def remove_duplicates(arr):
-#     result = []
-#     for i in range(len(arr)):
-#         if arr[i] not in result:
-#             result.append(arr[i])
-#     return result
-# arr = [1, 2, 2, 3, 4, 4, 5]
-# unique_arr = remove_duplicates(arr)
-# print("Array after removing duplicates:", unique_arr)
+# def remove_duplicate(arr):
+#     if not arr:
+#         return 0
+#     j = 0
+#     for i in range(1, len(arr)):
+#         if arr[i] != arr[j]:
+#             j += 1
+#             arr[j] = arr[i]
+#     return j + 1
+# arr = [1, 2, 3, 3, 4, 4, 5]
+# result = remove_duplicate(arr)
+# print("Array after removing duplicates:", arr[:result])
 
 
 
 # 33.kth element of 2 sorted arrays.
 
-# def kth_element(arr1, arr2, k):
-#     len1 = len(arr1)
-#     len2 = len(arr2)
-#     if len1 > len2:
-#         return kth_element(arr2, arr1, k)
-#     if len1 == 0:
-#         return arr2[k - 1]
-#     if k == 1:
-#         return min(arr1[0], arr2[0])
-#     i = min(len1, k // 2)
-#     j = k - i
-#     if arr1[i - 1] < arr2[j - 1]:
-#         return kth_element(arr1[i:], arr2, k - i)
-#     else:
-#         return kth_element(arr1, arr2[j:], k - j)
+# class Solution:
+#     def kthElement(self, k, arr1, arr2):
+#         len1 = len(arr1)
+#         len2 = len(arr2)
+#         if len1 > len2:
+#             return self.kthElement(k, arr2, arr1)
+#         if len1 == 0:
+#             return arr2[k - 1]
+#         if k == 1:
+#             return min(arr1[0], arr2[0])
+#         i = min(len1, k // 2)
+#         j = k - i
+#         if arr1[i - 1] < arr2[j - 1]:
+#             return self.kthElement(k - i, arr1[i:], arr2)
+#         else:
+#             return self.kthElement(k - j, arr1, arr2[j:])
 # arr1 = [2, 3, 6, 7, 9]
 # arr2 = [1, 4, 8, 10]
 # k = 5
-# result = kth_element(arr1, arr2, k)
+# ob = Solution()
+# result = ob.kthElement(k, arr1, arr2)
 # print("k-th element is:", result)
 
 
