@@ -683,18 +683,22 @@
 
 # 30.Union of two arrays.
 
-# def union_of_arrays(arr1, arr2):
-#     result = []
-#     for i in range(len(arr1)):
-#         if arr1[i] not in result:  
-#             result.append(arr1[i])
-#     for j in range(len(arr2)):
-#         if arr2[j] not in result:  
-#             result.append(arr2[j])
-#     return result
-# arr1 = [1, 2, 3, 4]
-# arr2 = [3, 4, 5, 6]
-# result = union_of_arrays(arr1, arr2)
+# def union_of_arrays(a,b):
+#         max_value = 100000  
+#         seen = [False] * max_value  
+#         count = 0
+#         for num in a:
+#             if not seen[num]:
+#                 seen[num] = True
+#                 count += 1
+#         for num in b:
+#             if not seen[num]:  
+#                 seen[num] = True
+#                 count += 1
+#         return count
+# a = [1, 2, 3, 4]
+# b = [3, 4, 5, 6]
+# result = union_of_arrays(a,b)
 # print("Union of two arrays:", result)
 
 
