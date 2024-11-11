@@ -705,17 +705,17 @@
 
 # 31.Intersection of two arrays.
 
-# def intersection_of_arrays(arr1, arr2):
-#     result = []
-#     for i in range(len(arr1)):
-#         for j in range(len(arr2)):
-#             if arr1[i] == arr2[j]:  
-#                 if arr1[i] not in result: 
-#                     result.append(arr1[i])
-#     return result
-# arr1 = [1, 2, 3, 4]
-# arr2 = [3, 4, 5, 6]
-# result = intersection_of_arrays(arr1, arr2)
+# def intersection_of_arrays(a, b):
+#     seen = set(a)
+#     intersection_count = 0
+#     for num in b:
+#         if num in seen:
+#             intersection_count += 1
+#             seen.remove(num)
+#     return intersection_count
+# a = [1, 2, 3, 4]
+# b = [3, 4, 5, 6]
+# result = intersection_of_arrays(a, b)
 # print("Intersection of two arrays:", result)
 
 
