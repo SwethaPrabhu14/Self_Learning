@@ -684,18 +684,12 @@
 # 30.Union of two arrays.
 
 # def union_of_arrays(a,b):
-#         max_value = 100000  
-#         seen = [False] * max_value  
-#         count = 0
+#         ud = {}
 #         for num in a:
-#             if not seen[num]:
-#                 seen[num] = True
-#                 count += 1
+#             ud[num] = True
 #         for num in b:
-#             if not seen[num]:  
-#                 seen[num] = True
-#                 count += 1
-#         return count
+#             ud[num] = True
+#         return len(ud)
 # a = [1, 2, 3, 4]
 # b = [3, 4, 5, 6]
 # result = union_of_arrays(a,b)

@@ -667,6 +667,12 @@
 #         print("Max val:", element)
 #         break
 
+# (11.11.2024)
+
+# 1.Pattern
+
+# 2.Prime Factor
+
 
 
 
