@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Delicious Food Stall</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                    background: url('Images.jpg/deliciousfood.jpeg') no-repeat center center fixed;
+                    background-size: cover;
+                    color: #fff;
+                }
+    
+                header {
+                    background: rgba(0, 0, 0, 0.7);
+                    padding: 15px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    position: fixed;
+                    width: 100%;
+                    top: 0;
+                    z-index: 1000;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+                }
+    
+                header h1 {
+                    margin: 0;
+                    font-size: 1.5rem;
+                    color: #f2f2f2;
+                }
+    
+                nav ul {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    gap: 20px;
+                }
+    
+                nav ul li {
+                    display: inline;
+                }
+    
+                nav ul li a {
+                    text-decoration: none;
+                    color: #f2f2f2;
+                    font-size: 1rem;
+                    transition: color 0.3s;
+                }
+    
+                nav ul li a:hover {
+                    color: #ffcc00;
+                }
+    
+                main {
+                    margin-top: 100px;
+                    text-align: center;
+                }
+    
+                form {
+                    width: 300px;
+                    margin: 0 auto;
+                    padding: 20px;
+                    background-color: rgba(255, 255, 255, 0.9);
+                    border-radius: 10px;
+                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+                }
+    
+                form h2 {
+                    margin-top: 0;
+                    color: #333;
+                }
+    
+                label {
+                    display: block;
+                    margin: 10px 0 5px;
+                    color: #333;
+                    font-weight: bold;
+                }
+    
+                input[type="text"],
+                input[type="password"],
+                input[type="email"] {
+                    width: 100%;
+                    padding: 8px;
+                    margin-bottom: 10px;
+                    border: 1px solid #ddd;
+                    border-radius: 5px;
+                    box-sizing: border-box;
+                }
+    
+                input[type="submit"] {
+                    width: 100%;
+                    padding: 10px;
+                    background-color: #28a745;
+                    color: #fff;
+                    border: none;
+                    border-radius: 5px;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    transition: background-color 0.3s;
+                }
+    
+                input[type="submit"]:hover {
+                    background-color: #218838;
+                }
+            </style>
+        </head>
+        <body>
+            <header>
+                <h1>Delicious Food</h1>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="Sec.html">Search</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <main>
+                <h1>Hello Everyone!</h1>
+                <form action="">
+                    <h2>Login</h2>
+                    <label for="identifier">Email or Username:</label>
+                    <input type="text" id="identifier" name="identifier" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                    <input type="submit" value="Login">
+                </form>
+            </main>
+            <script>
+                document.forms[0].addEventListener('submit', function(event) {
+                    event.preventDefault();
+    
+                    const identifier = document.getElementById('identifier').value;
+                    const password = document.getElementById('password').value;
+    
+                    if ((identifier === 'Swetha' || identifier === 'prabhuswetha331@gmail.com') && password === '12345678') {
+                        window.location.href = 'Sec.html';
+                    } else {
+                        alert('Invalid username/email or password!');
+                    }
+                });
+            </script>
+        </body>
+    </html>

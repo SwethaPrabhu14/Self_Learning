@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Delicious Food Stall</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background: url('Images.jpg/deliciousfood.jpeg') no-repeat center center fixed;
+                background-size: cover;
+                color: #fff;
+            }
+
+            header {
+                background: rgba(0, 0, 0, 0.7);
+                padding: 15px 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            }
+
+            header h1 {
+                margin: 0;
+                font-size: 1.5rem;
+                color: #f2f2f2;
+            }
+
+            nav ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                gap: 20px;
+            }
+
+            nav ul li {
+                display: inline;
+            }
+
+            nav ul li a {
+                text-decoration: none;
+                color: #f2f2f2;
+                font-size: 1rem;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: #ffcc00;
+            }
+
+            main {
+                margin-top: 100px;
+                text-align: center;
+            }
+
+            .menu-selection {
+                margin-top: 50px;
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+            }
+
+            .menu-option {
+                background-color: rgba(255, 255, 255, 0.7);
+                padding: 15px 30px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                font-size: 1.2rem;
+                text-decoration: none;
+                color: #333;
+                font-weight: bold;
+            }
+
+            .menu-option:hover {
+                background-color: #ffcc00;
+                color: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Delicious Food</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Search</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>Lets Tryyy!</h1>
+            <div class="menu-selection">
+                <a href="breakfast.html" class="menu-option">Breakfast</a>
+                <a href="lunch.html" class="menu-option">Lunch</a>
+                <a href="dinner.html" class="menu-option">Dinner</a>
+            </div>
+        </main>
+    </body>
+</html>
