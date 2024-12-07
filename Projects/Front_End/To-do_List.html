@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .todo-container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .todo-container h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .todo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .todo-form input, .todo-form select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .todo-form button {
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .todo-form button:hover {
+      background-color: #218838;
+    }
+
+    .todo-list {
+      margin-top: 20px;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    .todo-category {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h1>Todo List</h1>
+    <form class="todo-form" id="todoForm">
+      <input type="text" id="taskInput" placeholder="Enter your task" required>
+      <select id="categoryInput">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Other">Other</option>
+      </select>
+      <button type="submit">Add Task</button>
+    </form>
+    <div class="todo-list" id="todoList"></div>
+  </div>
+
+  <script>
+    const todoForm = document.getElementById("todoForm");
+    const taskInput = document.getElementById("taskInput");
+    const categoryInput = document.getElementById("categoryInput");
+    const todoList = document.getElementById("todoList");
+
+    // Function to add a new task
+    function addTask(task, category) {
+      // Create the todo item container
+      const todoItem = document.createElement("div");
+      todoItem.classList.add("todo-item");
+
+      // Add task content
+      todoItem.innerHTML = `
+        <div>
+          <strong>${task}</strong>
+          <div class="todo-category">Category: ${category}</div>
+        </div>
+        <button class="delete-btn">Delete</button>
+      `;
+
+      // Add delete functionality
+      todoItem.querySelector(".delete-btn").addEventListener("click", () => {
+        todoItem.remove();
+      });
+
+      // Append the task to the list
+      todoList.appendChild(todoItem);
+    }
+
+    // Handle form submission
+    todoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const task = taskInput.value.trim();
+      const category = categoryInput.value;
+
+      if (task) {
+        addTask(task, category);
+        taskInput.value = ""; // Clear the input
+      }
+    });
+  </script>
+</body>
+</html>
