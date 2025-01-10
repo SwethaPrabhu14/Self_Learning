@@ -716,18 +716,18 @@
 
 # 32.Remove duplicates from array.
 
-# def remove_duplicate(arr):
-#     if not arr:
-#         return 0
-#     j = 0
-#     for i in range(1, len(arr)):
-#         if arr[i] != arr[j]:
-#             j += 1
-#             arr[j] = arr[i]
-#     return j + 1
-# arr = [1, 2, 3, 3, 4, 4, 5]
-# result = remove_duplicate(arr)
-# print("Array after removing duplicates:", arr[:result])
+def remove_duplicate(arr):
+    if not arr:
+        return 0
+    j = 0
+    for i in range(1, len(arr)):
+        if arr[i] != arr[j]:
+            j += 1
+            arr[j] = arr[i]
+    return j + 1
+arr = [1, 2, 3, 3, 4, 4, 5]
+result = remove_duplicate(arr)
+print("Array after removing duplicates:", arr[:result])
 
 
 

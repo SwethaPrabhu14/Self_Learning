@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interest Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .input-group input[type="number"],
+    .input-group input[type="range"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .input-group span {
+      display: inline-block;
+      margin-top: 5px;
+      color: #555;
+    }
+    .chart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+    }
+    #bar-chart {
+      width: 100%;
+      max-width: 400px;
+    }
+    .result {
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Simple Interest Calculator</div>
+    <div class="input-group">
+      <label for="principal">Principal Amount:</label>
+      <input type="number" id="principal" value="100000" />
+      <span>₹</span>
+    </div>
+    <div class="input-group">
+      <label for="rate">Rate of Interest:</label>
+      <input type="range" id="rate" min="1" max="20" value="6" oninput="updateRateLabel()" />
+      <span id="rate-label">6%</span>
+    </div>
+    <div class="input-group">
+      <label for="time">Time(Years):</label>
+      <input type="range" id="time" min="1" max="30" value="5" oninput="updateTimeLabel()" />
+      <span id="time-label">5 Yr</span>
+    </div>
+    <div class="chart-container">
+      <canvas id="bar-chart"></canvas>
+    </div>
+    <div class="result" id="total-interest">Total Interest: ₹30,000</div>
+  </div>
+
+  <script>
+    function updateRateLabel() {
+      const rate = document.getElementById('rate').value;
+      document.getElementById('rate-label').innerText = rate + '%';
+      calculateInterest();
+    }
+
+    function updateTimeLabel() {
+      const time = document.getElementById('time').value;
+      document.getElementById('time-label').innerText = time + ' Yr';
+      calculateInterest();
+    }
+
+    function calculateInterest() {
+      const principal = parseFloat(document.getElementById('principal').value);
+      const rate = parseFloat(document.getElementById('rate').value);
+      const time = parseFloat(document.getElementById('time').value);
+
+      const interest = (principal * rate * time) / 100;
+
+      document.getElementById('total-interest').innerText = `Total Interest: ₹${interest.toFixed(2)}`;
+
+      updateBarChart(principal, interest);
+    }
+
+    function updateBarChart(principal, interest) {
+      const ctx = document.getElementById('bar-chart').getContext('2d');
+      if (window.barChart) window.barChart.destroy();
+      window.barChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Principal', 'Interest'],
+          datasets: [
+            {
+              label: 'Amount in ₹',
+              data: [principal, interest],
+              backgroundColor: ['#87CEFA', '#4682B4']
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+            },
+            tooltip: {
+              enabled: true,
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Amount (₹)',
+              },
+            },
+          },
+        },
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateInterest();
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

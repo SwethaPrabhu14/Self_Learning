@@ -17,7 +17,7 @@
     .calculator {
       width: 300px;
       background-color: #333;
-      padding: 20px;
+      padding: 40px;
       border-radius: 8px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
@@ -42,7 +42,7 @@
     }
 
     button {
-      font-size: 20px;
+      font-size: 15px;
       padding: 15px;
       border: none;
       border-radius: 5px;
@@ -92,6 +92,10 @@
 
       <button onclick="squareRoot()">√</button>
       <button onclick="square()">x²</button>
+      
+      <!-- Simple and Compound Interest -->
+      <button onclick="calculateSimpleInterest()">Simple Interest</button>
+      <button onclick="calculateCompoundInterest()">Compound Interest</button>
     </div>
   </div>
 
@@ -146,6 +150,20 @@
       } catch (error) {
         display.value = 'Error';
       }
+    }
+
+    // Simple Interest Calculation
+    
+    function calculateSimpleInterest() {
+      alert("Calculating Simple Interest!")
+      window.location.href = "SI.html";
+    }
+
+    // Compound Interest Calculation
+
+    function calculateCompoundInterest() {
+      alert("Calculating Compound Interest!")
+      window.location.href = "CI.html";
     }
   </script>
 </body>
