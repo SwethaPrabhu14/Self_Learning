@@ -717,8 +717,6 @@
 # 32.Remove duplicates from array.
 
 def remove_duplicate(arr):
-    if not arr:
-        return 0
     j = 0
     for i in range(1, len(arr)):
         if arr[i] != arr[j]:
@@ -726,6 +724,8 @@ def remove_duplicate(arr):
             arr[j] = arr[i]
     return j + 1
 arr = [1, 2, 3, 3, 4, 4, 5]
+arr = [6]
+arr = [6,6]
 result = remove_duplicate(arr)
 print("Array after removing duplicates:", arr[:result])
 

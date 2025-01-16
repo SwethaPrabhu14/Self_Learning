@@ -11,50 +11,44 @@
       padding: 20px;
     }
     .container {
-      max-width: 600px;
+      max-width: 500px;
       margin: auto;
       border: 1px solid #ddd;
       padding: 20px;
       border-radius: 8px;
+      background-color: #f9f9f9;
     }
     .title {
       text-align: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
     .input-group {
       margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .input-group label {
-      display: block;
-      margin-bottom: 5px;
       font-weight: bold;
     }
     .input-group input[type="number"],
     .input-group input[type="range"] {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-    .input-group span {
-      display: inline-block;
-      margin-top: 5px;
-      color: #555;
+      width: 30%;
+      margin-left: 10px;
     }
     .chart-container {
+      margin-top: 20px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      margin-top: 30px;
     }
     #bar-chart {
-      width: 100%;
-      max-width: 400px;
+      width: 90%;
+      height: 250px;
     }
     .result {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
       text-align: center;
       margin-top: 20px;
@@ -64,37 +58,54 @@
 <body>
   <div class="container">
     <div class="title">Compound Interest Calculator</div>
+
     <div class="input-group">
-      <label for="principal">Principal Amount:</label>
-      <input type="number" id="principal" value="100000" />
+      <label for="principal">Principal:</label>
       <span>₹</span>
+      <input type="number" id="principal" value="100000" oninput="calculateInterest()" />
     </div>
+    
     <div class="input-group">
-      <label for="rate">Rate of Interest:</label>
+      <label for="rate">Rate (%):</label>
       <input type="range" id="rate" min="1" max="20" value="6" oninput="updateRateLabel()" />
-      <span id="rate-label">6%</span>
+      <input type="number" id="rate-input" value="6" min="1" max="20" oninput="updateRateFromInput()" />
     </div>
+
     <div class="input-group">
-      <label for="time">Time(Years):</label>
+      <label for="time">Time (Yr):</label>
       <input type="range" id="time" min="1" max="30" value="5" oninput="updateTimeLabel()" />
-      <span id="time-label">5 Yr</span>
+      <input type="number" id="time-input" value="5" min="1" max="30" oninput="updateTimeFromInput()" />
     </div>
+
     <div class="chart-container">
       <canvas id="bar-chart"></canvas>
     </div>
+
     <div class="result" id="total-interest">Total Interest: ₹30,000</div>
   </div>
 
   <script>
     function updateRateLabel() {
       const rate = document.getElementById('rate').value;
-      document.getElementById('rate-label').innerText = rate + '%';
+      document.getElementById('rate-input').value = rate;
       calculateInterest();
     }
 
     function updateTimeLabel() {
       const time = document.getElementById('time').value;
-      document.getElementById('time-label').innerText = time + ' Yr';
+      document.getElementById('time-input').value = time;
+      calculateInterest();
+    }
+
+    function updateRateFromInput() {
+      const rate = document.getElementById('rate-input').value;
+      document.getElementById('rate').value = rate;
+      calculateInterest();
+    }
+
+    function updateTimeFromInput() {
+      const time = document.getElementById('time-input').value;
+      document.getElementById('time').value = time;
       calculateInterest();
     }
 
@@ -103,12 +114,12 @@
       const rate = parseFloat(document.getElementById('rate').value);
       const time = parseFloat(document.getElementById('time').value);
 
-      const amount = principal * Math.pow((1 + rate / 100), time);
-      const interest = amount - principal;
+      const amount = principal * Math.pow(1 + rate / 100, time);
+      const compoundInterest = amount - principal;
 
-      document.getElementById('total-interest').innerText = `Total Interest: ₹${interest.toFixed(2)}`;
+      document.getElementById('total-interest').innerText = `Total Compound Interest: ₹${compoundInterest.toFixed(2)}`;
 
-      updateBarChart(principal, interest);
+      updateBarChart(principal, compoundInterest);
     }
 
     function updateBarChart(principal, interest) {
@@ -117,26 +128,15 @@
       window.barChart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Principal', 'Interest'],
-          datasets: [
-            {
-              label: 'Amount in ₹',
-              data: [principal, interest],
-              backgroundColor: ['#87CEFA', '#4682B4']
-            }
-          ]
+          labels: ['Principal', 'Compound Interest'],
+          datasets: [{
+            label: 'Amount in ₹',
+            data: [principal, interest],
+            backgroundColor: ['#87CEFA', '#4682B4']
+          }]
         },
         options: {
           responsive: true,
-          plugins: {
-            legend: {
-              display: true,
-              position: 'top',
-            },
-            tooltip: {
-              enabled: true,
-            },
-          },
           scales: {
             y: {
               beginAtZero: true,
