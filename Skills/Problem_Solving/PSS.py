@@ -719,13 +719,15 @@
 def remove_duplicate(arr):
     j = 0
     for i in range(1, len(arr)):
+        print("Loop->",i,len(arr))
         if arr[i] != arr[j]:
             j += 1
             arr[j] = arr[i]
+            print(arr[j],arr[i])
     return j + 1
 arr = [1, 2, 3, 3, 4, 4, 5]
-arr = [6]
-arr = [6,6]
+# arr = [6]
+# arr = [6,6]
 result = remove_duplicate(arr)
 print("Array after removing duplicates:", arr[:result])
 
