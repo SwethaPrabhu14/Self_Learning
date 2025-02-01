@@ -1,3 +1,3 @@
 export default function sec(name) {
-    return `Hello, ${name}! Welcome to the module system.`;
+    return `Hello, ${name}! Welcome to the Module system.`;
   }
