@@ -716,48 +716,41 @@
 
 # 32.Remove duplicates from array.
 
-def remove_duplicate(arr):
-    j = 0
-    for i in range(1, len(arr)):
-        print("Loop->",i,len(arr))
-        if arr[i] != arr[j]:
-            j += 1
-            arr[j] = arr[i]
-            print(arr[j],arr[i])
-    return j + 1
-arr = [1, 2, 3, 3, 4, 4, 5]
-# arr = [6]
-# arr = [6,6]
-result = remove_duplicate(arr)
-print("Array after removing duplicates:", arr[:result])
+# def remove_duplicate(arr):
+#     j = 0
+#     for i in range(1, len(arr)):
+#         print("Loop->",i,len(arr), arr ,"i,j=",arr[i],arr[j])
+#         if arr[i] != arr[j]:
+#             j += 1
+#             arr[j] = arr[i]
+#             print(arr[j],arr[i])
+#     return j + 1
+# arr = [1, 2, 3, 3, 4, 4, 5]
+# # arr = [6]
+# # arr = [6,6]
+# result = remove_duplicate(arr)
+# print("Array after removing duplicates:", arr[:result])
 
 
 
 
 # 33.kth element of 2 sorted arrays.
 
-# class Solution:
-#     def kthElement(self, k, arr1, arr2):
-#         len1 = len(arr1)
-#         len2 = len(arr2)
-#         if len1 > len2:
-#             return self.kthElement(k, arr2, arr1)
-#         if len1 == 0:
-#             return arr2[k - 1]
-#         if k == 1:
-#             return min(arr1[0], arr2[0])
-#         i = min(len1, k // 2)
-#         j = k - i
-#         if arr1[i - 1] < arr2[j - 1]:
-#             return self.kthElement(k - i, arr1[i:], arr2)
-#         else:
-#             return self.kthElement(k - j, arr1, arr2[j:])
-# arr1 = [2, 3, 6, 7, 9]
-# arr2 = [1, 4, 8, 10]
-# k = 5
-# ob = Solution()
-# result = ob.kthElement(k, arr1, arr2)
-# print("k-th element is:", result)
+def kthElement(self, a, b, k):
+        len1 = len(a)
+        len2 = len(b)
+        if len1 > len2:
+            return self.kthElement(b,a,k)
+        if len1 == 0:
+            return b[k - 1]
+        if k == 1:
+            return min(a[0], b[0])
+        i = min(len1, k // 2)
+        j = min(len2, k // 2)
+        if a[i - 1] > b[j - 1]:
+            return self.kthElement(a,b[j:],k-j)
+        else:
+            return self.kthElement(a[i:],b,k-i)
 
 
 
