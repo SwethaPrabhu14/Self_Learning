@@ -4,155 +4,104 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simple Interest Calculator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 500px;
-      margin: auto;
-      border: 1px solid #ddd;
-      padding: 20px;
-      border-radius: 8px;
-      background-color: #f9f9f9;
-    }
-    .title {
-      text-align: center;
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    .input-group {
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .input-group label {
-      font-weight: bold;
-    }
-    .input-group input[type="number"],
-    .input-group input[type="range"] {
-      width: 30%;
-      margin-left: 10px;
-    }
-    .chart-container {
-      margin-top: 20px;
-      display: flex;
-      justify-content: center;
-    }
-    #bar-chart {
-      width: 90%;
-      height: 250px;
-    }
-    .result {
-      font-size: 18px;
-      font-weight: bold;
-      text-align: center;
-      margin-top: 20px;
-    }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+    .container { max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: #f9f9f9; }
+    .title { text-align: center; font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+    .input-group { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .input-group input { width: 30%; padding: 5px; }
+    .buttons { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .result { font-size: 18px; font-weight: bold; text-align: center; margin-top: 10px; }
+    .chart-container { margin-top: 20px; display: flex; justify-content: center; }
+    .delete-btn { color: red; cursor: pointer; border: none; background: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="title">Simple Interest Calculator</div>
-
-    <div class="input-group">
-      <label for="principal">Principal:</label>
-      <span>₹</span>
-      <input type="number" id="principal" value="100000" oninput="calculateInterest()" />
+    <div id="inputs-container"></div>
+    <div class="buttons">
+      <button onclick="addInput()">Add</button>
+      <button onclick="calculateAll()">Calculate</button>
     </div>
-    
-    <div class="input-group">
-      <label for="rate">Rate (%):</label>
-      <input type="range" id="rate" min="1" max="20" value="6" oninput="updateRateLabel()" />
-      <input type="number" id="rate-input" value="6" min="1" max="20" oninput="updateRateFromInput()" />
-    </div>
-
-    <div class="input-group">
-      <label for="time">Time (Yr):</label>
-      <input type="range" id="time" min="1" max="30" value="5" oninput="updateTimeLabel()" />
-      <input type="number" id="time-input" value="5" min="1" max="30" oninput="updateTimeFromInput()" />
-    </div>
-
+    <div class="result" id="total-interest">Total Interest: ₹0</div>
     <div class="chart-container">
       <canvas id="bar-chart"></canvas>
     </div>
-
-    <div class="result" id="total-interest">Total Interest: ₹30,000</div>
   </div>
 
   <script>
-    function updateRateLabel() {
-      const rate = document.getElementById('rate').value;
-      document.getElementById('rate-input').value = rate;
-      calculateInterest();
+    let inputs = [];
+    let barChart;
+
+    function addInput() {
+      const id = inputs.length + 1;
+      inputs.push({ name: `Entry ${id}`, principal: 100000, rate: 6, time: 2 });
+      renderInputs();
+      calculateAll();
     }
 
-    function updateTimeLabel() {
-      const time = document.getElementById('time').value;
-      document.getElementById('time-input').value = time;
-      calculateInterest();
+    function deleteInput(index) {
+      inputs.splice(index, 1);
+      renderInputs();
+      calculateAll();
     }
 
-    function updateRateFromInput() {
-      const rate = document.getElementById('rate-input').value;
-      document.getElementById('rate').value = rate;
-      calculateInterest();
+    function updateInput(index, field, value) {
+      inputs[index][field] = field === 'name' ? value : parseFloat(value);
     }
 
-    function updateTimeFromInput() {
-      const time = document.getElementById('time-input').value;
-      document.getElementById('time').value = time;
-      calculateInterest();
-    }
-
-    function calculateInterest() {
-      const principal = parseFloat(document.getElementById('principal').value);
-      const rate = parseFloat(document.getElementById('rate').value);
-      const time = parseFloat(document.getElementById('time').value);
-
-      const interest = (principal * rate * time) / 100;
-
-      document.getElementById('total-interest').innerText = `Total Interest: ₹${interest.toFixed(2)}`;
-
-      updateBarChart(principal, interest);
-    }
-
-    function updateBarChart(principal, interest) {
-      const ctx = document.getElementById('bar-chart').getContext('2d');
-      if (window.barChart) window.barChart.destroy();
-      window.barChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Principal', 'Interest'],
-          datasets: [{
-            label: 'Amount in ₹',
-            data: [principal, interest],
-            backgroundColor: ['#87CEFA', '#4682B4']
-          }]
-        },
-        options: {
-          responsive: true,
-          scales: {
-            y: {
-              beginAtZero: true,
-              title: {
-                display: true,
-                text: 'Amount (₹)',
-              },
-            },
-          },
-        },
+    function renderInputs() {
+      const container = document.getElementById('inputs-container');
+      container.innerHTML = '';
+      inputs.forEach((input, index) => {
+        container.innerHTML += `
+          <div class="input-group">
+            <input type="text" value="${input.name}" oninput="updateInput(${index}, 'name', this.value)" />
+            <input type="number" value="${input.principal}" oninput="updateInput(${index}, 'principal', this.value)" />
+            <input type="number" value="${input.rate}" oninput="updateInput(${index}, 'rate', this.value)" />
+            <input type="number" value="${input.time}" oninput="updateInput(${index}, 'time', this.value)" />
+            <button class="delete-btn" onclick="deleteInput(${index})">❌</button>
+          </div>`;
       });
     }
 
+    function calculateAll() {
+      let totalInterest = 0;
+      let principalValues = [];
+      let interestValues = [];
+      let labels = [];
+      inputs.forEach(input => {
+        const interest = (input.principal * input.rate * input.time) / 100;
+        totalInterest += interest;
+        principalValues.push(input.principal);
+        interestValues.push(interest);
+        labels.push(`${input.name} (₹${interest.toFixed(2)})`);
+      });
+      document.getElementById('total-interest').innerText = `Total Interest: ₹${totalInterest.toFixed(2)}`;
+      updateBarChart(labels, principalValues, interestValues);
+    }
+
+    function updateBarChart(labels, principalValues, interestValues) {
+      const ctx = document.getElementById('bar-chart').getContext('2d');
+      if (barChart) barChart.destroy();
+      barChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Principal (₹)', data: principalValues, backgroundColor: '#87CEFA' },
+            { label: 'Interest (₹)', data: interestValues, backgroundColor: '#4682B4' }
+          ]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+      });
+    }
     document.addEventListener('DOMContentLoaded', () => {
-      calculateInterest();
+      renderInputs();
+      calculateAll();
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

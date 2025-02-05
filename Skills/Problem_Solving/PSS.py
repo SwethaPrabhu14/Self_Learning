@@ -733,10 +733,10 @@
 
 
 
-
 # 33.kth element of 2 sorted arrays.
 
-def kthElement(self, a, b, k):
+class Solution:
+    def kthElement(self, a, b, k):
         len1 = len(a)
         len2 = len(b)
         if len1 > len2:
@@ -751,6 +751,11 @@ def kthElement(self, a, b, k):
             return self.kthElement(a,b[j:],k-j)
         else:
             return self.kthElement(a[i:],b,k-i)
+sol = Solution()
+a = [2, 3, 6, 7, 9]
+b = [1, 4, 8, 10]
+k = 5
+print("Value is:",sol.kthElement(a, b, k))
 
 
 
