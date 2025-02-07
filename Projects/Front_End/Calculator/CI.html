@@ -9,14 +9,27 @@
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 20px;
+      display: flex;
+      justify-content: center;
     }
     .container {
-      max-width: 500px;
-      margin: auto;
+      display: flex;
+      max-width: 900px;
+      width: 100%;
+      gap: 20px;
+    }
+    .left-panel, .right-panel {
       border: 1px solid #ddd;
-      padding: 20px;
       border-radius: 8px;
+      padding: 20px;
       background-color: #f9f9f9;
+    }
+    .left-panel {
+      flex: 1;
+    }
+    .right-panel {
+      flex: 1;
+      text-align: center;
     }
     .title {
       text-align: center;
@@ -25,87 +38,135 @@
       margin-bottom: 10px;
     }
     .input-group {
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .input-group label {
-      font-weight: bold;
+    .input-group input {
+      width: 40%;
     }
-    .input-group input[type="number"],
-    .input-group input[type="range"] {
-      width: 30%;
-      margin-left: 10px;
+    .entry-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .entry-table th, .entry-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
     }
     .chart-container {
       margin-top: 20px;
-      display: flex;
-      justify-content: center;
     }
     #bar-chart {
-      width: 90%;
-      height: 250px;
+      width: 100%;
+      height: 300px;
     }
     .result {
       font-size: 18px;
       font-weight: bold;
-      text-align: center;
       margin-top: 20px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .button-group button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    .add-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .delete-btn {
+      background-color: #f44336;
+      color: white;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="title">Compound Interest Calculator</div>
+    <div class="left-panel">
+      <div class="title">Compound Interest Calculator</div>
 
-    <div class="input-group">
-      <label for="principal">Principal:</label>
-      <span>₹</span>
-      <input type="number" id="principal" value="100000" oninput="calculateInterest()" />
-    </div>
-    
-    <div class="input-group">
-      <label for="rate">Rate (%):</label>
-      <input type="range" id="rate" min="1" max="20" value="6" oninput="updateRateLabel()" />
-      <input type="number" id="rate-input" value="6" min="1" max="20" oninput="updateRateFromInput()" />
+      <div class="input-group">
+        <label for="username">Name:</label>
+        <input type="text" id="username" placeholder="Enter your name"/>
+      </div>
+
+      <div class="input-group">
+        <label for="principal">Principal (₹):</label>
+        <input type="number" id="principal" value="100000" oninput="calculateInterest()" />
+      </div>
+      
+      <div class="input-group">
+        <label for="rate">Rate (%):</label>
+        <input type="range" id="rate" min="1" max="20" value="6" oninput="updateRateLabel()" />
+        <input type="number" id="rate-input" value="6" min="1" max="20" oninput="updateRateFromInput()" />
+      </div>
+
+      <div class="input-group">
+        <label for="time">Time (Yr):</label>
+        <input type="range" id="time" min="1" max="30" value="5" oninput="updateTimeLabel()" />
+        <input type="number" id="time-input" value="5" min="1" max="30" oninput="updateTimeFromInput()" />
+      </div>
+
+      <table class="entry-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Principal (₹)</th>
+            <th>Rate (%)</th>
+            <th>Time (Yr)</th>
+            <th>Interest (₹)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="entry-list"></tbody>
+      </table>
+
+      <div class="button-group">
+        <button class="add-btn" onclick="addEntry()">Add</button>
+        <button class="delete-btn" onclick="deleteAllEntries()">Delete All</button>
+      </div>
     </div>
 
-    <div class="input-group">
-      <label for="time">Time (Yr):</label>
-      <input type="range" id="time" min="1" max="30" value="5" oninput="updateTimeLabel()" />
-      <input type="number" id="time-input" value="5" min="1" max="30" oninput="updateTimeFromInput()" />
+    <div class="right-panel">
+      <div class="result" id="total-interest">Total Interest: ₹0</div>
+      <div class="chart-container">
+        <canvas id="bar-chart"></canvas>
+      </div>
     </div>
-
-    <div class="chart-container">
-      <canvas id="bar-chart"></canvas>
-    </div>
-
-    <div class="result" id="total-interest">Total Interest: ₹30,000</div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
+    let entries = [];
+    let barChart;
+
     function updateRateLabel() {
-      const rate = document.getElementById('rate').value;
-      document.getElementById('rate-input').value = rate;
+      document.getElementById('rate-input').value = document.getElementById('rate').value;
       calculateInterest();
     }
 
     function updateTimeLabel() {
-      const time = document.getElementById('time').value;
-      document.getElementById('time-input').value = time;
+      document.getElementById('time-input').value = document.getElementById('time').value;
       calculateInterest();
     }
 
     function updateRateFromInput() {
-      const rate = document.getElementById('rate-input').value;
-      document.getElementById('rate').value = rate;
+      document.getElementById('rate').value = document.getElementById('rate-input').value;
       calculateInterest();
     }
 
     function updateTimeFromInput() {
-      const time = document.getElementById('time-input').value;
-      document.getElementById('time').value = time;
+      document.getElementById('time').value = document.getElementById('time-input').value;
       calculateInterest();
     }
 
@@ -113,47 +174,75 @@
       const principal = parseFloat(document.getElementById('principal').value);
       const rate = parseFloat(document.getElementById('rate').value);
       const time = parseFloat(document.getElementById('time').value);
-
-      const amount = principal * Math.pow(1 + rate / 100, time);
-      const compoundInterest = amount - principal;
-
-      document.getElementById('total-interest').innerText = `Total Compound Interest: ₹${compoundInterest.toFixed(2)}`;
-
-      updateBarChart(principal, compoundInterest);
+      const compoundInterest = principal * (Math.pow((1 + rate / 100), time) - 1);
+      document.getElementById('total-interest').innerText = `Total Interest: ₹${compoundInterest.toFixed(2)}`;
     }
 
-    function updateBarChart(principal, interest) {
+    function addEntry() {
+      const name = document.getElementById('username').value;
+      const principal = parseFloat(document.getElementById('principal').value);
+      const rate = parseFloat(document.getElementById('rate').value);
+      const time = parseFloat(document.getElementById('time').value);
+      const interest = principal * (Math.pow((1 + rate / 100), time) - 1);
+      if (name === '' || isNaN(principal) || isNaN(rate) || isNaN(time)) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+      entries.push({ name, principal, rate, time, interest });
+      displayEntries();
+      updateChart();
+    }
+
+    function displayEntries() {
+      const entryList = document.getElementById('entry-list');
+      entryList.innerHTML = "";
+      entries.forEach((entry, index) => {
+        entryList.innerHTML += `
+          <tr>
+            <td>${entry.name}</td>
+            <td>₹${entry.principal}</td>
+            <td>${entry.rate}%</td>
+            <td>${entry.time} Yr</td>
+            <td>₹${entry.interest.toFixed(2)}</td>
+            <td><button onclick="deleteEntry(${index})">❌</button></td>
+          </tr>
+        `;
+      });
+      updateTotalInterest();
+    }
+
+    function updateTotalInterest() {
+      const totalInterest = entries.reduce((sum, entry) => sum + entry.interest, 0);
+      document.getElementById('total-interest').innerText = `Total Interest: ₹${totalInterest.toFixed(2)}`;
+    }
+
+    function deleteEntry(index) {
+      entries.splice(index, 1);
+      displayEntries();
+      updateChart();
+    }
+
+    function deleteAllEntries() {
+      entries = [];
+      displayEntries();
+      updateChart();
+    }
+
+    function updateChart() {
       const ctx = document.getElementById('bar-chart').getContext('2d');
-      if (window.barChart) window.barChart.destroy();
-      window.barChart = new Chart(ctx, {
+      if (barChart) barChart.destroy();
+      barChart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Principal', 'Compound Interest'],
+          labels: entries.map(entry => entry.name),
           datasets: [{
-            label: 'Amount in ₹',
-            data: [principal, interest],
-            backgroundColor: ['#87CEFA', '#4682B4']
+            label: 'Interest in ₹',
+            data: entries.map(entry => entry.interest),
+            backgroundColor: '#4682B4'
           }]
-        },
-        options: {
-          responsive: true,
-          scales: {
-            y: {
-              beginAtZero: true,
-              title: {
-                display: true,
-                text: 'Amount (₹)',
-              },
-            },
-          },
-        },
+        }
       });
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      calculateInterest();
-    });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>
