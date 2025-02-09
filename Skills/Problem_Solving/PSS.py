@@ -542,12 +542,22 @@
 #             return True
 #         seen_numbers.add(num)
 #     return False
-# arr_size = int(input("Enter the Array Size:"))
-# num_list = []
-# for i in range(arr_size):
-#     num_list.append(int(input(f"Enter number at index {i}: ")))
-# target = int(input("Target Value:"))
-# result = sum(num_list, target)
+# arr = [1,4,45,6,10,8]
+# target = 16
+# result = sum(arr, target)
+# print(result)
+
+# def sum(arr, target):
+#     seen_numbers = []
+#     for num in arr:
+#         complement = target - num
+#         if complement in seen_numbers:
+#             return True
+#         seen_numbers.append(num)
+#     return False
+# arr = [1,4,45,6,10,8]
+# target = 16
+# result = sum(arr, target)
 # print(result)
 
 
@@ -740,11 +750,13 @@ class Solution:
         len1 = len(a)
         len2 = len(b)
         if len1 > len2:
-            return self.kthElement(b,a,k)
+            # When a Class Instance of a Object then the recursive function Calls itself.
+            return self.kthElement(b,a,k) 
         if len1 == 0:
             return b[k - 1]
         if k == 1:
             return min(a[0], b[0])
+        # Sorting Algorithm By Divide and Conquer Method.
         i = min(len1, k // 2)
         j = min(len2, k // 2)
         if a[i - 1] > b[j - 1]:
