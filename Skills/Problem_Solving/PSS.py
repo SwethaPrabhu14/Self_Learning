@@ -745,29 +745,29 @@
 
 # 33.kth element of 2 sorted arrays.
 
-class Solution:
-    def kthElement(self, a, b, k):
-        len1 = len(a)
-        len2 = len(b)
-        if len1 > len2:
-            # When a Class Instance of a Object then the recursive function Calls itself.
-            return self.kthElement(b,a,k) 
-        if len1 == 0:
-            return b[k - 1]
-        if k == 1:
-            return min(a[0], b[0])
-        # Sorting Algorithm By Divide and Conquer Method.
-        i = min(len1, k // 2)
-        j = min(len2, k // 2)
-        if a[i - 1] > b[j - 1]:
-            return self.kthElement(a,b[j:],k-j)
-        else:
-            return self.kthElement(a[i:],b,k-i)
-sol = Solution()
-a = [2, 3, 6, 7, 9]
-b = [1, 4, 8, 10]
-k = 5
-print("Value is:",sol.kthElement(a, b, k))
+# class Solution:
+#     def kthElement(self, a, b, k):
+#         len1 = len(a)
+#         len2 = len(b)
+#         if len1 > len2:
+#             # When a Class Instance of a Object then the recursive function Calls itself.
+#             return self.kthElement(b,a,k) 
+#         if len1 == 0:
+#             return b[k - 1]
+#         if k == 1:
+#             return min(a[0], b[0])
+#         # Sorting Algorithm By Divide and Conquer Method.
+#         i = min(len1, k // 2)
+#         j = min(len2, k // 2)
+#         if a[i - 1] > b[j - 1]:
+#             return self.kthElement(a,b[j:],k-j)
+#         else:
+#             return self.kthElement(a[i:],b,k-i)
+# sol = Solution()
+# a = [2, 3, 6, 7, 9]
+# b = [1, 4, 8, 10]
+# k = 5
+# print("Value is:",sol.kthElement(a, b, k))
 
 
 
