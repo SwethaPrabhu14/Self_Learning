@@ -6,6 +6,7 @@
   <title>Compound Interest Calculator</title>
   <style>
     body {
+      background-color: aqua;
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 20px;
@@ -125,7 +126,7 @@
             <th>Rate (%)</th>
             <th>Time (Yr)</th>
             <th>Interest (₹)</th>
-            <th>Action</th>
+            <th>Delete</th>
           </tr>
         </thead>
         <tbody id="entry-list"></tbody>
@@ -133,7 +134,7 @@
 
       <div class="button-group">
         <button class="add-btn" onclick="addEntry()">Add</button>
-        <button class="delete-btn" onclick="deleteAllEntries()">Delete All</button>
+        <button class="delete-btn" onclick="editEntries()">Edit</button>
       </div>
     </div>
 
@@ -149,6 +150,58 @@
   <script>
     let entries = [];
     let barChart;
+    let deletedEntries = [];
+
+    function editEntries() {
+      const option = prompt("Choose an option: 1. Update 2. Delete All 3. Show Deleted Entries");
+      if (option === '1') {
+        const index = prompt("Enter the Row Number:") - 1;
+        if (index >= 0 && index < entries.length) {
+          const updatedField = prompt("Which Field u Update:").toLowerCase();
+          let newValue;
+          switch(updatedField) {
+            case 'name':
+              newValue = prompt("Enter New Name:");
+              entries[index].name = newValue;
+              break;
+            case 'principal':
+              newValue = parseFloat(prompt("Enter New Principal:"));
+              if (isNaN(newValue)) { alert("Invalid input"); return; }
+              entries[index].principal = newValue;
+              break;
+            case 'rate':
+              newValue = parseFloat(prompt("Enter New Rate:"));
+              if (isNaN(newValue)) { alert("Invalid input"); return; }
+              entries[index].rate = newValue;
+              break;
+            case 'time':
+              newValue = parseFloat(prompt("Enter New Time:"));
+              if (isNaN(newValue)) { alert("Invalid input"); return; }
+              entries[index].time = newValue;
+              break;
+            default:
+              alert("Invalid field");
+              return;
+          }
+          entries[index].interest = (entries[index].principal * entries[index].rate * entries[index].time) / 100;
+          alert("Updated successfully!");
+          displayEntries();
+          updateChart();
+        } else {
+          alert("Invalid index");
+        }
+      } else if (option === '2') {
+        deletedEntries = [...entries];
+        entries = [];
+        alert("All Entries Deleted!");
+        displayEntries();
+        updateChart();
+      } else if (option === '3') {
+        alert(JSON.stringify(deletedEntries, null, 2));
+      } else {
+        alert("Invalid option");
+      }
+    }
 
     function updateRateLabel() {
       document.getElementById('rate-input').value = document.getElementById('rate').value;
@@ -218,12 +271,6 @@
 
     function deleteEntry(index) {
       entries.splice(index, 1);
-      displayEntries();
-      updateChart();
-    }
-
-    function deleteAllEntries() {
-      entries = [];
       displayEntries();
       updateChart();
     }

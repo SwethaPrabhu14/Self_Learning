@@ -773,23 +773,22 @@
 
 # 34.Length of longest subarray with sum k.
 
-# def longest_subarray_with_sum_k(arr, k):
-#     max_length = 0
-#     sum_dict = {}
-#     current_sum = 0
-#     for i in range(len(arr)):
-#         current_sum += arr[i]
-#         if current_sum == k:
-#             max_length = i + 1
-#         if (current_sum - k) in sum_dict:
-#             max_length = max(max_length, i - sum_dict[current_sum - k])
-#         if current_sum not in sum_dict:
-#             sum_dict[current_sum] = i
-#     return max_length
-# arr = [1, -1, 5, -2, 3]
-# k = 3
-# result = longest_subarray_with_sum_k(arr, k)
-# print("Length of longest subarray with sum", k, "is:", result)
+def sum(arr, k):
+    max_length = 0
+    sum_dict = {}
+    current_sum = 0
+    for i in range(len(arr)):
+        current_sum += arr[i]
+        if current_sum == k:
+            max_length = i + 1
+        if (current_sum - k) in sum_dict:
+            max_length = max(max_length, i - sum_dict[current_sum - k])
+        if current_sum not in sum_dict:
+            sum_dict[current_sum] = i
+    return max_length
+arr = [1, -1, 5, -2, 3]
+k = 3
+print("Length of longest subarray with sum", k, "is:", sum(arr,k))
 
 
 
