@@ -773,47 +773,61 @@
 
 # 34.Length of longest subarray with sum k.
 
-def sum(arr, k):
-    max_length = 0
-    sum_dict = {}
-    current_sum = 0
-    for i in range(len(arr)):
-        current_sum += arr[i]
-        if current_sum == k:
-            max_length = i + 1
-        if (current_sum - k) in sum_dict:
-            max_length = max(max_length, i - sum_dict[current_sum - k])
-        if current_sum not in sum_dict:
-            sum_dict[current_sum] = i
-    return max_length
-arr = [1, -1, 5, -2, 3]
-k = 3
-print("Length of longest subarray with sum", k, "is:", sum(arr,k))
+# def sum(arr, k):
+#     print("arr->",arr,"k->",k)
+#     max_length = 0
+#     sum_dict = {}
+#     current_sum = 0
+#     for i in range(len(arr)):
+#         print("i->", i,"arr[i]",arr[i])
+#         print("Sum_dict[i]->",sum_dict)
+#         current_sum += arr[i]
+#         print("current_sum->",current_sum)
+#         if current_sum == k:
+#             max_length = i + 1
+#             print("max_length->",max_length)
+#         if (current_sum - k) in sum_dict:
+#             max_length = max(max_length, i - sum_dict[current_sum - k])
+#             print("max_length->",max_length)
+#         if current_sum not in sum_dict:
+#             sum_dict[current_sum] = i
+#             print("sum_dict->",sum_dict[current_sum])
+#     return max_length
+# arr = [1, -1, 5, -2, 3]
+# k = 3
+# print("Length of longest subarray with sum", k, "is:", sum(arr,k))
 
 
 
 # 35.Trapping rain water.
 
-# def trapping_rain_water(arr):
-#     left = 0
-#     right = len(arr) - 1
-#     left_max = 0
-#     right_max = 0
-#     water_trapped = 0
-#     while left < right:
-#         if arr[left] < arr[right]:
-#             if arr[left] >= left_max:
-#                 left_max = arr[left]
-#             else:
-#                 water_trapped += left_max - arr[left]
-#             left += 1
-#         else:
-#             if arr[right] >= right_max:
-#                 right_max = arr[right]
-#             else:
-#                 water_trapped += right_max - arr[right]
-#             right -= 1
-#     return water_trapped
-# arr = [3, 0, 0, 2, 0, 4]
-# result = trapping_rain_water(arr)
-# print("Water trapped in arr1 is:", result)
+def trapping_rain_water(arr):
+        print("arr=",arr)
+        n = len(arr)
+        if n <= 2:
+            return 0  
+        left, right = 0, n - 1
+        left_max, right_max = 0, 0
+        water_trapped = 0
+        while left <= right:
+            print("left->",left,"right->",right)
+            if arr[left] <= arr[right]:
+                if arr[left] >= left_max:
+                    left_max = arr[left] 
+                    print("left_max:",left_max)
+                else:
+                    water_trapped += left_max - arr[left]
+                    print("=> Left_water_trapped:",water_trapped)
+                left += 1
+            else:
+                if arr[right] >= right_max:
+                    right_max = arr[right]
+                    print("right_max:",right_max)
+                else:
+                    water_trapped += right_max - arr[right]
+                    print("=> Right_water_trapped:",water_trapped)
+                right -= 1
+        return water_trapped
+arr = [3, 0, 1, 0, 4, 0, 2]
+result = trapping_rain_water(arr)
+print("Water trapped is:", result)
