@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import "./Calculator.css"; 
+import { useNavigate } from "react-router-dom";
 
 const Calculator = () => {
   const [display, setDisplay] = useState("");
+  const navigate = useNavigate();
 
   const appendNumber = (number) => {
     setDisplay((prev) => prev + number);
@@ -99,7 +101,7 @@ const Calculator = () => {
         <button onClick={squareRoot}>√</button>
         <button onClick={square}>x²</button>
 
-        <button onClick={calculateSimpleInterest}>Simple Interest</button>
+        <button variant="primary" onClick={() => navigate("/simple-interest")}>Simple Interest</button>
         <button onClick={calculateCompoundInterest}>Compound Interest</button>
       </div>
     </div>
