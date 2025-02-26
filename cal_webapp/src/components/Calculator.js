@@ -56,18 +56,6 @@ const Calculator = () => {
     }
   };
 
-  // Simple Interest Nav
-  const calculateSimpleInterest = () => {
-    alert("Calculating Simple Interest!");
-    window.location.href = "SI.html";
-  };
-
-  // Compound Interest Nav
-  const calculateCompoundInterest = () => {
-    alert("Calculating Compound Interest!");
-    window.location.href = "CI.html";
-  };
-
   return (
     <div className="calculator">
       <input type="text" value={display} readOnly />
@@ -102,7 +90,7 @@ const Calculator = () => {
         <button onClick={square}>x²</button>
 
         <button variant="primary" onClick={() => navigate("/simple-interest")}>Simple Interest</button>
-        <button onClick={calculateCompoundInterest}>Compound Interest</button>
+        <button variant="primary" onClick={() => navigate("/compound-interest")}>Compound Interest</button>
       </div>
     </div>
   );

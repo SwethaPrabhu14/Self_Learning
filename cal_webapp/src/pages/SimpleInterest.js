@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
-import "./SimpleInterest.css";
 
 const SimpleInterestCalculator = () => {
   const [name, setName] = useState("");
@@ -9,8 +8,8 @@ const SimpleInterestCalculator = () => {
   const [time, setTime] = useState(5);
   const [entries, setEntries] = useState([]);
   const [deletedEntries, setDeletedEntries] = useState([]);
-  const chartRef = useRef(null); 
-  const canvasRef = useRef(null); 
+  const chartRef = useRef(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
     updateChart();
@@ -21,9 +20,7 @@ const SimpleInterestCalculator = () => {
     };
   }, [entries]);
 
-  const calculateInterest = () => {
-    return (principal * rate * time) / 100;
-  };
+  const calculateInterest = () => (principal * rate * time) / 100;
 
   const addEntry = () => {
     if (!name || isNaN(principal) || isNaN(rate) || isNaN(time)) {
@@ -34,9 +31,7 @@ const SimpleInterestCalculator = () => {
     setEntries([...entries, newEntry]);
   };
 
-  const deleteEntry = (index) => {
-    setEntries(entries.filter((_, i) => i !== index));
-  };
+  const deleteEntry = (index) => setEntries(entries.filter((_, i) => i !== index));
 
   const editEntries = () => {
     const option = prompt("Choose an option: 1. Update 2. Delete All 3. Show Deleted Entries");
@@ -72,10 +67,7 @@ const SimpleInterestCalculator = () => {
   };
 
   const updateChart = () => {
-    if (chartRef.current) {
-      chartRef.current.destroy();
-    }
-
+    if (chartRef.current) chartRef.current.destroy();
     if (!canvasRef.current) return;
 
     const ctx = canvasRef.current.getContext("2d");
@@ -98,64 +90,72 @@ const SimpleInterestCalculator = () => {
   };
 
   return (
-    <div style={{ display: "flex", gap: "20px", justifyContent: "center", padding: "20px" }}>
-      <div style={{ flex: "1", backgroundColor: "#f9f9f9", padding: "20px", borderRadius: "8px", border: "1px solid #ddd" }}>
-        <h2 style={{ textAlign: "center" }}>Simple Interest Calculator</h2>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", padding: "10px", backgroundColor: "#eef2f3", minHeight: "vh", gap: "20px" }}>
+      <div style={{ flex: "1", maxWidth: "400px", backgroundColor: "#f9f9f9", padding: "20px", borderRadius: "10px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
+        <h2 style={{ textAlign: "center", color: "#333" }}>Simple Interest Calculator</h2>
 
-        <div>
-          <label>Name: </label>
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+        <div style={{ marginBottom: "10px" }}>
+          <label>Name:</label>
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)}
+            style={{ width: "100%", padding: "2px", border: "2px solid black", borderRadius: "5px", fontSize: "16px" }} />
         </div>
 
-        <div>
-          <label>Principal (₹): </label>
-          <input type="number" value={principal} onChange={(e) => setPrincipal(parseFloat(e.target.value))} />
+        <div style={{ marginBottom: "10px" }}>
+          <label>Principal (₹):</label>
+          <input type="number" value={principal} onChange={(e) => setPrincipal(parseFloat(e.target.value))}
+            style={{ width: "100%", padding: "2px", border: "2px solid black", borderRadius: "5px", fontSize: "16px" }} />
         </div>
 
-        <div>
-          <label>Rate (%): </label>
-          <input type="number" value={rate} min="1" max="20" onChange={(e) => setRate(parseFloat(e.target.value))} />
+        <div style={{ marginBottom: "10px" }}>
+          <label>Rate (%):</label>
+          <input type="number" value={rate} min="1" max="20" onChange={(e) => setRate(parseFloat(e.target.value))}
+            style={{ width: "100%", padding: "2px", border: "2px solid black", borderRadius: "5px", fontSize: "16px" }} />
         </div>
 
-        <div>
-          <label>Time (Yr): </label>
-          <input type="number" value={time} min="1" max="30" onChange={(e) => setTime(parseFloat(e.target.value))} />
+        <div style={{ marginBottom: "10px" }}>
+          <label>Time (Yr):</label>
+          <input type="number" value={time} min="1" max="30" onChange={(e) => setTime(parseFloat(e.target.value))}
+            style={{ width: "100%", padding: "2px", border: "2px solid black", borderRadius: "5px", fontSize: "16px" }} />
         </div>
 
-        <button onClick={addEntry}>Add</button>
-        <button onClick={editEntries}>Edit</button>
-
-        <table border="1" style={{ width: "100%", marginTop: "20px" }}>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Principal (₹)</th>
-              <th>Rate (%)</th>
-              <th>Time (Yr)</th>
-              <th>Interest (₹)</th>
-              <th>Delete</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((entry, index) => (
-              <tr key={index}>
-                <td>{entry.name}</td>
-                <td>₹{entry.principal}</td>
-                <td>{entry.rate}%</td>
-                <td>{entry.time} Yr</td>
-                <td>₹{entry.interest.toFixed(2)}</td>
-                <td>
-                  <button onClick={() => deleteEntry(index)}>❌</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
+          <button onClick={addEntry} style={{ background: "purple", color: "white", padding: "10px", borderRadius: "5px", border: "none", cursor: "pointer" }}>Add</button>
+          <button onClick={editEntries} style={{ background: "red", color: "white", padding: "10px", borderRadius: "5px", border: "none", cursor: "pointer" }}>Edit</button>
+        </div>
       </div>
 
-      <div style={{ flex: "1", backgroundColor: "#f9f9f9", padding: "20px", borderRadius: "8px", border: "1px solid #ddd", textAlign: "center" }}>
-        <h2>Total Interest: ₹{calculateInterest().toFixed(2)}</h2>
-        <canvas ref={canvasRef} id="bar-chart" width="400" height="300"></canvas>
+      <div style={{ flex: "2", display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ backgroundColor: "#f9f9f9", padding: "20px", borderRadius: "10px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", textAlign: "center" }}>
+          <h2>Total Interest: ₹{calculateInterest().toFixed(2)}</h2>
+          <canvas ref={canvasRef} width="400" height="200"></canvas>
+        </div>
+
+        <div style={{ backgroundColor: "#f9f9f9", padding: "20px", borderRadius: "10px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "center" }}>
+            <thead>
+              <tr style={{ background: "grey", color: "white" }}>
+                <th>Name</th>
+                <th>Principal (₹)</th>
+                <th>Rate (%)</th>
+                <th>Time (Yr)</th>
+                <th>Interest (₹)</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entries.map((entry, index) => (
+                <tr key={index} style={{ background: index % 2 === 0 ? "#f2f2f2" : "white" }}>
+                  <td>{entry.name}</td>
+                  <td>₹{entry.principal}</td>
+                  <td>{entry.rate}%</td>
+                  <td>{entry.time} Yr</td>
+                  <td>₹{entry.interest.toFixed(2)}</td>
+                  <td><button onClick={() => deleteEntry(index)}>❌</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

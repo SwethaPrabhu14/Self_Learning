@@ -24,30 +24,22 @@
 
 // export default App;
 
-// import React from "react";
-// import Calculator from "./components/Calculator";
-// function App() {
-//   return (
-//     <div>
-//       <h1 style={{ textAlign: "center" }}>Calculator</h1>
-//       <Calculator />
-//     </div>
-//   );
-// }
-
-// export default App;
-
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Calculator from "./components/Calculator";
 import SimpleInterest from "./pages/SimpleInterest";
+import CompoundInterest from "./pages/CompoundInterest";
 
 function App() {
   return (
     <Router>
+      <div style={{ textAlign: "center", marginTop: "20px" }}>
+        <h1>Calculator</h1>
+      </div>
       <Routes>
         <Route path="/" element={<Calculator />} />
         <Route path="/simple-interest" element={<SimpleInterest />} />
+        <Route path="/compound-interest" element={<CompoundInterest />} />
       </Routes>
     </Router>
   );
