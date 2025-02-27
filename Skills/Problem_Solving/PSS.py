@@ -801,37 +801,37 @@
 
 # 35.Trapping rain water.
 
-def trapping_rain_water(arr):
-        print("arr=",arr)
-        n = len(arr)
-        if n <= 2:
-            return 0  
-        left, right = 0, n - 1
-        left_max, right_max = 0, 0
-        water_trapped = 0
-        while left <= right:
-            print("left->",left,"right->",right)
-            if arr[left] <= arr[right]:
-                if arr[left] >= left_max:
-                    left_max = arr[left] 
-                    print("left_max:",left_max)
-                else:
-                    water_trapped += left_max - arr[left]
-                    print("=> Left_water_trapped:",water_trapped)
-                left += 1
-            else:
-                if arr[right] >= right_max:
-                    right_max = arr[right]
-                    print("right_max:",right_max)
-                else:
-                    water_trapped += right_max - arr[right]
-                    print("=> Right_water_trapped:",water_trapped)
-                right -= 1
-        return water_trapped
-# arr = [3, 0, 1, 0, 4, 0, 2]
-arr = [3,0]
-result = trapping_rain_water(arr)
-print("Water trapped is:", result)
+# def trapping_rain_water(arr):
+#         print("arr=",arr)
+#         n = len(arr)
+#         if n <= 2:
+#             return 0  
+#         left, right = 0, n - 1
+#         left_max, right_max = 0, 0
+#         water_trapped = 0
+#         while left <= right:
+#             print("left->",left,"right->",right)
+#             if arr[left] <= arr[right]:
+#                 if arr[left] >= left_max:
+#                     left_max = arr[left] 
+#                     print("left_max:",left_max)
+#                 else:
+#                     water_trapped += left_max - arr[left]
+#                     print("=> Left_water_trapped:",water_trapped)
+#                 left += 1
+#             else:
+#                 if arr[right] >= right_max:
+#                     right_max = arr[right]
+#                     print("right_max:",right_max)
+#                 else:
+#                     water_trapped += right_max - arr[right]
+#                     print("=> Right_water_trapped:",water_trapped)
+#                 right -= 1
+#         return water_trapped
+# # arr = [3, 0, 1, 0, 4, 0, 2]
+# arr = [3,0]
+# result = trapping_rain_water(arr)
+# print("Water trapped is:", result)
 
 
 
@@ -839,12 +839,16 @@ print("Water trapped is:", result)
 
 # 36.Majority Element:
 
-# def majority_element(nums):
-#     s,count = None,0
-#     for n in nums:
-#         if count==0:
-#             s=n
-#         count+=1
-#     return s
-# nums=[3,2,3]
-# print("Majority Element is:",majority_element(nums))
+def majority_element(nums):
+    print("Nums=",nums)
+    s,count = None,0
+    for n in nums:
+        print("n->",n)
+        if count==0:
+            s=n
+            print("s->",s)
+        count+=1 if n==s else -1
+        print("count",count)
+    return s
+nums=[2,2,1,1,1,2,2]
+print("Majority Element is:",majority_element(nums))
