@@ -829,7 +829,8 @@
 #                 right -= 1
 #         return water_trapped
 # # arr = [3, 0, 1, 0, 4, 0, 2]
-# arr = [3,0]
+# arr = [3,0]Kadane's Algorithm
+
 # result = trapping_rain_water(arr)
 # print("Water trapped is:", result)
 
@@ -837,7 +838,7 @@
 
 # (25.02.2025)
 
-# 36.Majority Element:
+# 36.Majority Element.
 
 def majority_element(nums):
     print("Nums=",nums)
@@ -852,3 +853,22 @@ def majority_element(nums):
     return s
 nums=[2,2,1,1,1,2,2]
 print("Majority Element is:",majority_element(nums))
+
+
+
+# 37.Kadane's Algorithm.
+
+# def maxSubArraySum(arr):
+#         print("Arr:",arr)
+#         sum=arr[0] 
+#         sub=arr[0] 
+#         for i in range(1,len(arr)):
+#             print("i->",i)
+#             sub=max(arr[i],sub+arr[i])
+#             print("Sub->",sub)
+#             sum=max(sum,sub)
+#             print("Sum->",sum)
+#         return sum
+# arr = [2, 3, -8, 7, -1, 2, 3]
+# result = maxSubArraySum(arr)
+# print("Maximum sum of a subarray:",result)
