@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Gym</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero {
+            background: url('images/BGimg.jpeg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 2s;
+            min-height: 400px;
+        }
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .pricing-table {
+            background: #f8f9fa;
+            padding: 50px 0;
+        }
+        .section-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Nav-Bar Section -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Women's Gym</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Head Section -->
+    <section class="hero">
+        <h1>Empower Your Fitness Journey</h1>
+        <p>Join the best women's gym in town and transform your life!</p>
+        <a href="#contact" class="btn btn-primary">Join Now</a>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="container py-5">
+        <h2 class="text-center">About Us</h2>
+        <img src="images/About.jpeg" alt="About Us" class="section-image mb-3">
+        <p class="text-center">We are dedicated to helping women achieve their fitness goals with expert trainers and state-of-the-art equipment.</p>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="container py-5">
+        <h2 class="text-center">Our Services</h2>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="card service-card p-3">
+                    <img src="images/Training.jpeg" alt="Personal Training" class="section-image">
+                    <h4>Personal Training</h4>
+                    <p>Get customized workout plans from expert trainers.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card p-3">
+                    <img src="images/GroupCls.jpeg" alt="Group Classes" class="section-image">
+                    <h4>Group Classes</h4>
+                    <p>Join fun and energetic group fitness sessions.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card p-3">
+                    <img src="images/yoga.jpeg" alt="Yoga & Meditation" class="section-image">
+                    <h4>Yoga & Meditation</h4>
+                    <p>Relax and rejuvenate with our yoga sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-table text-center py-5">
+        <h2>Membership Plans</h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h4>Basic Plan</h4>
+                        <p>$30/month</p>
+                        <p>Access to gym facilities</p>
+                        <button class="btn btn-primary">Sign Up</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h4>Standard Plan</h4>
+                        <p>$50/month</p>
+                        <p>Gym + Group Classes</p>
+                        <button class="btn btn-primary">Sign Up</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h4>Premium Plan</h4>
+                        <p>$70/month</p>
+                        <p>Gym + Classes + Personal Trainer</p>
+                        <button class="btn btn-primary">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="container py-5">
+        <h2 class="text-center">Contact Us</h2>
+        <form>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Women's Gym. All Rights Reserved.</p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
