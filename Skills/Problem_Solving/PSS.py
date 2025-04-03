@@ -872,3 +872,45 @@ print("Majority Element is:",majority_element(nums))
 # arr = [2, 3, -8, 7, -1, 2, 3]
 # result = maxSubArraySum(arr)
 # print("Maximum sum of a subarray:",result)
+
+
+
+# 38.Count Inversions.
+
+# class Solution:
+#     def merge_and_count(self, arr, temp_arr, left, mid, right):
+#         i, j, k = left, mid + 1, left
+#         inv_count = 0
+#         while i <= mid and j <= right:
+#             if arr[i] <= arr[j]:
+#                 temp_arr[k] = arr[i]
+#                 i += 1
+#             else:
+#                 temp_arr[k] = arr[j]
+#                 inv_count += (mid - i + 1)
+#                 j += 1
+#             k += 1
+#         while i <= mid:
+#             temp_arr[k] = arr[i]
+#             i += 1
+#             k += 1
+#         while j <= right:
+#             temp_arr[k] = arr[j]
+#             j += 1
+#             k += 1
+#         for i in range(left, right + 1):
+#             arr[i] = temp_arr[i]
+#         return inv_count
+#     def merge_sort_and_count(self, arr, temp_arr, left, right):
+#         inv_count = 0
+#         if left < right:
+#             mid = (left + right) // 2
+#             inv_count += self.merge_sort_and_count(arr, temp_arr, left, mid)
+#             inv_count += self.merge_sort_and_count(arr, temp_arr, mid + 1, right)
+#             inv_count += self.merge_and_count(arr, temp_arr, left, mid, right)
+#         return inv_count
+#     def inversionCount(self, arr):
+#         return self.merge_sort_and_count(arr, [0] * len(arr), 0, len(arr) - 1)
+# arr=[2, 4, 1, 3, 5]
+# solution = Solution()
+# print("Number of inversions:", solution.inversionCount(arr))
