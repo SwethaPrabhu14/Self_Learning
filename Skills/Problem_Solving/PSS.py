@@ -829,8 +829,7 @@
 #                 right -= 1
 #         return water_trapped
 # # arr = [3, 0, 1, 0, 4, 0, 2]
-# arr = [3,0]Kadane's Algorithm
-
+# arr = [3,0]
 # result = trapping_rain_water(arr)
 # print("Water trapped is:", result)
 
