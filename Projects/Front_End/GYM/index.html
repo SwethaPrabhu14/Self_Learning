@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Femmi Fitness</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Product+Sans&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Product Sans', sans-serif;
+            scroll-behavior: smooth;
+            background: #f0f0f0;
+        }
+        h2 {
+            color: #0625ad;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        p {
+            color: #555;
+        }
+        .navbar {
+            padding: 10px 20px;
+        }
+        .navbar-brand {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0;
+        }
+        .navbar-toggler {
+            border: none;
+            padding: 5px;
+        }
+        .nav-link {
+            font-size: 18px;
+            margin-left: 15px;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #f0ad4e;
+        }
+        .hero {
+            background: url('./images/BGimg2.jpeg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            height: 180vh;
+            padding: 150px 20px;
+            position: relative;
+            background-size: contain;
+            background-size: cover; /* Ensure the image covers the full area */
+            background-position: center center;
+        } 
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .hero h1, .hero p, .hero a {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .section {
+            padding: 60px 0;
+        }
+        .section-bg {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+        .section-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background: #0625ad;
+            border: none;
+            transition: background 0.3s;
+        }
+        .btn-primary:hover {
+            background: #0625ad;
+        }
+        .contact-icons a {
+            font-size: 20px;
+            margin: 0 10px;
+            color: #0625ad;
+            transition: color 0.2s;
+        }
+        .contact-icons a:hover {
+            color: #555;
+        }
+        .gallery {
+        text-align: center;
+        padding: 50px 20px;
+        background: #f4f4f4;
+        }
+        .gallery h2 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #000000;
+            padding-bottom: 20px;
+        }
+        .gallery .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .gallery .content .box {
+            flex: 0 0 calc(50% - 10px);
+            max-width: calc(50% - 10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            height: 800px; 
+        }
+        .gallery .content .box img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            border-radius: 10px;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+        .gallery .content .box img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        #contact {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+        #contact h2 {
+            color: #004aad;
+            font-weight: bold;
+        }
+        #contact p {
+            font-size: 18px;
+            color: #333;
+        }
+        #contact a img {
+            transition: transform 0.3s ease-in-out;
+        }
+        #contact a img:hover {
+            transform: scale(1.2);
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 20px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .gallery .content .box {
+                flex: 0 0 100%;
+                max-width: 100%;
+                height: 300px;
+            }
+            .section-image {
+                height: auto;
+                width: 100%;
+            }
+            #plans .card {
+                margin-bottom: 20px;
+            }
+        }
+        .instagram-btn {
+            border: 2px solid #dc2743;
+            color: #cc2366;
+            transition: all 0.3s ease-in-out;
+        }
+        .instagram-btn:hover {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="font-size: 32px;">Femmi Fitness Studio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Navbar Links -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Empower Your Fitness Journey</h1>
+        <p>Join the Best Women's Gym in our Town and Transform your life!</p>
+        <a href="#contact" class="btn btn-primary btn-lg">Join Now</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container section">
+        <div class="section-bg">
+            <h2 class="text-center">About Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="./images/About.jpeg" alt="About Gym" class="section-image img-fluid" style="height: 85%;">
+                </div>
+                <div class="col-md-6">
+                    <p style="font-size: x-large;"> At Femmi Fitness Studio, we believe every woman is unstoppable
+                        and we’re here to help you prove it. Our gym is more than just a place to
+                        work out; it’s a space where strength meets confidence, and where every 
+                        drop of sweat is a step closer to becoming the best version of yourself.
+                        Whether you’re here to crush your fitness goals, build lasting habits, or 
+                        simply find your tribe, Femmi is your sanctuary. From high-energy workouts 
+                        to personalized training, we’ve designed every corner of our studio with 
+                        women’s wellness in mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container section">
+        <h2 class="text-center">Our Services</h2>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <img src="./images/Training.jpeg" alt="Personal Training" class="section-image">
+                    <h4>Personal Training</h4>
+                    <p>One-to-One Sessions with Expert Trainers.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <img src="./images/GroupCls.jpeg" alt="Group Classes" class="section-image">
+                    <h4>Group Classes</h4>
+                    <p>Fun and Engaging Group Workouts.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <img src="./images/StrengthTraining.jpeg" alt="Strength Training" class="section-image">
+                    <h4>Strength Training</h4>
+                    <p>Build muscle, Boost Endurance, and Get Stronger with expert Guidance.</p>
+                </div>
+            </div>            
+        </div>
+    </section>
+
+    <!-- Workouts section -->
+    <section class="gallery" id="workouts">
+        <h2 style="color: #0625ad;"><b>Workouts Gallery</b></h2>
+        <div class="content">
+            <div class="box wow slideInLeft">
+                <img src="./images/gallery1.jpeg" alt="Workout 1">
+            </div>
+            <div class="box wow slideInRight">
+                <img src="./images/gallery2.jpeg" alt="Workout 2">
+            </div>
+            <div class="box wow slideInLeft">
+                <img src="./images/gallery3.jpeg" alt="Workout 3">
+            </div>
+            <div class="box wow slideInRight">
+                <img src="./images/gallery4.jpeg" alt="Workout 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans" class="pricing-table text-center py-5">
+        <h2>Membership Plans</h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" style="max-width: 1200px; width: 100%; margin: 10px auto;">
+                    <div class="card p-3">
+                        <h4>Basic Plan</h4>
+                        <p>$30/month</p>
+                        <p>Access to Gym facilities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" style="max-width: 1200px; width: 100%; margin: 10px auto;">
+                    <div class="card p-3">
+                        <h4>Standard Plan</h4>
+                        <p>$50/month</p>
+                        <p>Gym+Group Classes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" style="max-width: 1200px; width: 100%; margin: 10px auto;">
+                    <div class="card p-3">
+                        <h4>Premium Plan</h4>
+                        <p>$70/month</p>
+                        <p>Gym+Classes+Personal Trainer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container text-center">
+            <section class="contact py-5 text-center">
+                <div class="container">
+                    <h2 class="fw-bold" style="color: #0625ad;">Contact Us</h2>
+                    <p class="text-muted">Get in touch with us for more details.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <i class="fas fa-map-marker-alt fa-3x text-primary"></i>
+                            <h5 class="mt-3 fw-bold">ADDRESS</h5>
+                            <p>123 Fitness Street, City, Country</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-phone-alt fa-3x text-primary"></i>
+                            <h5 class="mt-3 fw-bold">PHONE</h5>
+                            <p>+123 456 7890</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-envelope fa-3x text-primary"></i>
+                            <h5 class="mt-3 fw-bold">EMAIL</h5>
+                            <p>info@femmifitness.com</p>
+                        </div>
+                    </div>
+                </div>
+            </section>         
+            <div class="d-flex justify-content-center gap-4">
+                <a href="https://instagram.com" target="_blank" class="btn instagram-btn">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://wa.me/1234567890" target="_blank" class="btn btn-outline-success">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://facebook.com" target="_blank" class="btn btn-outline-primary">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Femmi Fitness Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
