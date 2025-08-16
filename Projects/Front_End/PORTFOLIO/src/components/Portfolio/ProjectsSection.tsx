@@ -7,7 +7,7 @@ const ProjectsSection = () => {
       title: "Advanced Deep Learning for Product Verification",
       description:
         "Developed a deep-learning system with Python & OpenCV for product authenticity verification, along with Python-based Student Management and AQI Prediction projects.",
-      image: "/public/DeepLearning.jpeg",
+      image: "DeepLearning.jpeg",
       technologies: [
         "Python",
         "OpenCV",
@@ -20,7 +20,7 @@ const ProjectsSection = () => {
       title: "E-Commerce Learning Website",
       description:
         "Developed multiple front-end projects (Calculator, To-do app, GYM & Cab websites) and built an AI-powered e-commerce site using Cursor AI and DeepSeek API.",
-      image: "/public/E-Commerce.jpeg",
+      image: "E-Commerce.jpeg",
       technologies: [
         "HTML",
         "CSS",
@@ -35,7 +35,7 @@ const ProjectsSection = () => {
         "AI & IoT-Based Intelligent Vehicle Safety & Health Monitoring System",
       description:
         "Designed a vehicle safety and health monitoring system with Arduino, GPS, sensors, React.js & Firebase for real-time alerts on faults, speed violation, fuel leaks and temperature anomalies.",
-      image: "/public/Iot.jpeg",
+      image: "Iot.jpeg",
       technologies: ["Arduino UNO", "Sensors", "GPS", "React.js", "Firebase"],
     },
   ];
