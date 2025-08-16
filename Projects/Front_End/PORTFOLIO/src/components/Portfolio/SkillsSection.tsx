@@ -1,126 +1,73 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useEffect, useState } from "react";
+import { Brain, Bug, Globe, Database, FileText, FileSpreadsheet, Presentation, Github, Terminal } from "lucide-react";
+
+const LOGO = {
+  python: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+  html: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  css: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  javascript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  reactjs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  nodejs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  mysql: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+  git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  github: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+  vscode: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+  linux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+};
+
+const RAW_SKILLS_IN_ORDER = [
+  { key: "python", label: "Python", logo: LOGO.python },
+  { key: "problem-solving", label: "Problem Solving", icon: <Brain className="h-10 w-10" /> },
+  { key: "debugging", label: "Debugging", icon: <Bug className="h-10 w-10" /> },
+  { key: "html", label: "HTML", logo: LOGO.html },
+  { key: "css", label: "CSS", logo: LOGO.css },
+  { key: "javascript", label: "JavaScript", logo: LOGO.javascript },
+  { key: "reactjs", label: "React.js", logo: LOGO.reactjs },
+  { key: "nodejs", label: "Node.js", logo: LOGO.nodejs },
+  { key: "ai-tools", label: "AI Tools", icon: <Brain className="h-10 w-10" /> },
+  { key: "ms-word", label: "MS Word", icon: <FileText className="h-10 w-10" /> },
+  { key: "ms-excel", label: "MS Excel", icon: <FileSpreadsheet className="h-10 w-10" /> },
+  { key: "ms-ppt", label: "MS PowerPoint", icon: <Presentation className="h-10 w-10" /> },
+  { key: "sql", label: "SQL", icon: <Database className="h-10 w-10" /> },
+  { key: "mysql", label: "MySQL", logo: LOGO.mysql },
+  { key: "git-and-github", label: "Git & GitHub", icon: <Github className="h-10 w-10" /> },
+  { key: "web-hosting", label: "Web Hosting", icon: <Globe className="h-10 w-10" /> },
+  { key: "visual-studio-code", label: "Visual Studio Code", logo: LOGO.vscode },
+  { key: "linux-os", label: "Linux OS", logo: LOGO.linux },
+];
 
 const SkillsSection = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const section = document.getElementById('skills');
-    if (section) {
-      observer.observe(section);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      skills: [
-        { name: "React", level: 95 },
-        { name: "TypeScript", level: 90 },
-        { name: "Next.js", level: 85 },
-        { name: "Tailwind CSS", level: 92 },
-        { name: "Vue.js", level: 75 }
-      ]
-    },
-    {
-      title: "Backend Development", 
-      skills: [
-        { name: "Node.js", level: 88 },
-        { name: "Express", level: 85 },
-        { name: "PostgreSQL", level: 80 },
-        { name: "MongoDB", level: 82 },
-        { name: "GraphQL", level: 75 }
-      ]
-    },
-    {
-      title: "Tools & Technologies",
-      skills: [
-        { name: "Git", level: 95 },
-        { name: "Docker", level: 78 },
-        { name: "AWS", level: 72 },
-        { name: "Figma", level: 85 },
-        { name: "Jest", level: 80 }
-      ]
-    }
-  ];
-
-  const technologies = [
-    "React", "TypeScript", "Node.js", "Next.js", "Tailwind CSS", 
-    "PostgreSQL", "MongoDB", "Express", "GraphQL", "Docker", 
-    "AWS", "Git", "Figma", "Jest", "Vue.js", "Python", "Firebase"
-  ];
-
   return (
     <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-accent/30">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             My <span className="hero-text">Skills</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Here are the technologies and tools I work with to bring ideas to life.
-          </p>
         </div>
 
-        {/* Skill Progress Bars */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-          {skillCategories.map((category, categoryIndex) => (
-            <Card key={categoryIndex} className="card-elegant">
-              <CardHeader>
-                <CardTitle className="text-xl font-semibold text-center">
-                  {category.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {category.skills.map((skill, skillIndex) => (
-                  <div key={skillIndex} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="font-medium">{skill.name}</span>
-                      <span className="text-sm text-muted-foreground">{skill.level}%</span>
+        <Card className="card-elegant mb-10">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center font-semibold text-primary max-w-3xl mx-auto">Technologies and Tools I Used</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+              {RAW_SKILLS_IN_ORDER.map((s) => (
+                <div key={s.key} className="flex flex-col items-center gap-3 rounded-xl border p-6 bg-background/50">
+                  {s.logo ? (
+                    <img src={s.logo} alt={s.label} className="h-12 w-12 object-contain" loading="lazy" />
+                  ) : (
+                    <div className="h-12 w-12 flex items-center justify-center text-muted-foreground">
+                      {s.icon ?? <Terminal className="h-10 w-10" />}
                     </div>
-                    <div className="skill-bar h-3">
-                      <div 
-                        className="skill-progress"
-                        style={{
-                          width: isVisible ? `${skill.level}%` : '0%',
-                          transitionDelay: `${categoryIndex * 0.2 + skillIndex * 0.1}s`
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Technology Tags */}
-        <div className="text-center">
-          <h3 className="text-2xl font-semibold mb-6">Technologies I Use</h3>
-          <div className="flex flex-wrap gap-3 justify-center max-w-4xl mx-auto">
-            {technologies.map((tech, index) => (
-              <Badge 
-                key={index} 
-                variant="secondary" 
-                className="px-4 py-2 text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
-              >
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </div>
+                  )}
+                  <span className="text-center font-medium text-sm">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );

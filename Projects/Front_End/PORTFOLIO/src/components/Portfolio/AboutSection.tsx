@@ -1,27 +1,31 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Palette, Smartphone, Users } from "lucide-react";
+import { Code, Brain, Layout, Terminal } from "lucide-react";
 
 const AboutSection = () => {
   const features = [
     {
       icon: <Code className="h-8 w-8 text-primary" />,
-      title: "Clean Code",
-      description: "Writing maintainable, scalable code with best practices and modern patterns."
+      title: "Programming & Problem-Solving",
+      description:
+        "Proficient in Python with strong debugging skills and algorithmic thinking to build efficient solutions."
     },
     {
-      icon: <Palette className="h-8 w-8 text-primary" />,
-      title: "Creative Design", 
-      description: "Crafting beautiful user interfaces that are both functional and visually appealing."
+      icon: <Brain className="h-8 w-8 text-primary" />,
+      title: "AI & Emerging Technologies",
+      description:
+        "Hands-on experience with AI tools like Cursor AI, DeepSeek API, and OpenCV to create innovative solutions."
     },
     {
-      icon: <Smartphone className="h-8 w-8 text-primary" />,
-      title: "Responsive",
-      description: "Building applications that work seamlessly across all devices and screen sizes."
+      icon: <Layout className="h-8 w-8 text-primary" />,
+      title: "Front-End Development",
+      description:
+        "Skilled in HTML, CSS, JavaScript, and React.js for building responsive and user-friendly web applications."
     },
     {
-      icon: <Users className="h-8 w-8 text-primary" />,
-      title: "User Focused",
-      description: "Prioritizing user experience and accessibility in every project I create."
+      icon: <Terminal className="h-8 w-8 text-primary" />,
+      title: "Tools & Platforms",
+      description:
+        "Experienced with Git & GitHub, VS Code, Linux OS, and Microsoft Office for productive development workflows."
     }
   ];
 
@@ -32,9 +36,8 @@ const AboutSection = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
             About <span className="hero-text">Me</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I'm a passionate developer with over 5 years of experience building web applications. 
-            I love turning complex problems into simple, beautiful solutions that users enjoy.
+          <p className="text-lg text-muted-foreground max-w-1xl mx-auto leading-relaxed">
+            As a developer driven by curiosity and precision, I specialize in Python, AI tools, and front-end technologies. I enjoy turning challenges into elegant solutions that combine innovation with usability.
           </p>
         </div>
         
@@ -42,23 +45,11 @@ const AboutSection = () => {
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold mb-4">My Journey</h3>
             <p className="text-muted-foreground leading-relaxed">
-              Started my journey in web development during college, where I discovered my passion 
-              for creating digital experiences. Since then, I've worked with startups and 
-              established companies, helping them bring their ideas to life.
+              From my school days, I have always been passionate about problem-solving and logical thinking, which earned me recognition as a Maths Olympiad Gold Medalist. This early achievement inspired me to pursue Computer Science, where I could combine creativity with technology. At IFET College of Engineering, I began exploring AI, IoT, and Web Development, applying my knowledge to projects that solve real-world problems such as AI-based product verification and intelligent vehicle safety systems.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              I specialize in modern JavaScript frameworks, particularly React and Node.js, 
-              and I'm always excited to learn new technologies and tackle challenging projects.
+              Alongside academics, I have actively participated in coding contests, hackathons, and technical events, winning prizes and gaining hands-on experience. I have also strengthened my foundation through certifications in Python, JavaScript, Cybersecurity, and Data Science. Each milestone — from learning new tools to debugging complex challenges — has shaped me into a resilient, adaptable, and innovation-driven developer ready to make an impact in the tech world.
             </p>
-            <div className="pt-4">
-              <h4 className="font-semibold mb-2">When I'm not coding:</h4>
-              <ul className="text-muted-foreground space-y-1">
-                <li>• Reading tech blogs and staying updated with industry trends</li>
-                <li>• Contributing to open source projects</li>
-                <li>• Playing guitar and exploring new music</li>
-                <li>• Hiking and outdoor photography</li>
-              </ul>
-            </div>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

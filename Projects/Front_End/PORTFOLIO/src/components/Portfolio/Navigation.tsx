@@ -46,7 +46,7 @@ const Navigation = () => {
             onClick={() => scrollToSection('#home')}
             className="text-2xl font-bold hero-text hover:scale-105 transition-transform"
           >
-            @Swetha
+            S W E T H A
           </button>
 
           {/* Desktop Navigation */}
