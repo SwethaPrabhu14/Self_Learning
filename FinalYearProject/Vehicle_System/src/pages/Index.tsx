@@ -23,7 +23,7 @@ const Index = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-primary glow-text">
-            AI & IoT Vehicle Safety Monitor
+            AI- Based Vehicle Safety & Health Monitoring System.
           </h1>
           <p className="text-muted-foreground">Intelligent Safety & Health Monitoring System</p>
         </div>
