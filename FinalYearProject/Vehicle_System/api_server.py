@@ -73,4 +73,5 @@ def get_latest():
     return jsonify(latest_message)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Run without the reloader so it can be started as a detached process
+    app.run(host="0.0.0.0", port=5000, debug=False)
