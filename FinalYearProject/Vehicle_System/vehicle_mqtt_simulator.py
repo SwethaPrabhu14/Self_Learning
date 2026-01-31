@@ -17,7 +17,17 @@ except ImportError:
     pip.main(['install', 'pandas', 'scikit-learn', 'paho-mqtt', 'numpy'])
 
 # Load dataset
+# The CSV in this repo uses mixed/uppercase column names (e.g. "RPM", "Coolant_Temp").
+# Normalize headers to lowercase and map common names so the script works robustly.
 df = pd.read_csv("vehicle_data.csv")  # Change filename as needed
+# Normalize column names to lowercase and strip whitespace
+df.columns = [c.strip().lower() for c in df.columns]
+# Map known header variants to the keys this script expects
+df = df.rename(columns={
+    'battery_voltage': 'battery',
+    'latitude': 'lat',
+    'longitude': 'lon'
+})
 
 # Train IsolationForest on normal RPM & temperature ranges
 X_train = np.array([[2000, 85], [2200, 90], [1800, 80], [2500, 95]])
