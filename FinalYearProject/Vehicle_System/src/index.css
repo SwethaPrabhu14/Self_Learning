@@ -2,11 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Vehicle IoT Dashboard Design System - Automotive Dark Theme */
+/* Vehicle IoT Dashboard Design System - Light & Dark Theme Support */
 
 @layer base {
   :root {
-    /* Automotive Dark Theme */
+    /* Default Dark Theme for Dark Mode */
     --background: 220 15% 8%;
     --foreground: 210 20% 95%;
 
@@ -27,6 +27,82 @@
 
     --muted: 220 15% 12%;
     --muted-foreground: 215 10% 60%;
+
+    --accent: 190 100% 50%;
+    --accent-foreground: 220 15% 8%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 220 15% 15%;
+    --input: 220 15% 12%;
+    --ring: 190 100% 50%;
+  }
+
+  /* Light Theme Support */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3%;
+    
+    /* Cyan accent for automotive feel */
+    --primary: 190 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 190 100% 50%;
+    
+    /* Light secondary tones */
+    --secondary: 210 30% 90%;
+    --secondary-foreground: 0 0% 3%;
+    
+    --muted: 210 30% 88%;
+    --muted-foreground: 215 10% 40%;
+    
+    --accent: 190 100% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 210 30% 88%;
+    --input: 0 0% 100%;
+    --ring: 190 100% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .glow-text {
+    @apply text-primary drop-shadow-[0_0_8px_rgba(0,_200,_255,_0.5)];
+  }
+
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .success {
+    @apply bg-green-500;
+  }
+
+  .warning {
+    @apply bg-yellow-500;
+  }
+
+  .error {
+    @apply bg-red-500;
+  }
+}
 
     --accent: 190 100% 50%;
     --accent-foreground: 220 15% 8%;

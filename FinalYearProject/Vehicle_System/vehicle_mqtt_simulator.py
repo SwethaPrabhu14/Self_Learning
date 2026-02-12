@@ -19,7 +19,7 @@ except ImportError:
 # Load dataset
 # The CSV in this repo uses mixed/uppercase column names (e.g. "RPM", "Coolant_Temp").
 # Normalize headers to lowercase and map common names so the script works robustly.
-df = pd.read_csv("vehicle_data.csv")  # Change filename as needed
+df = pd.read_csv("src/components/Vehicle_Datasets.csv")  # 5000 rows with all vehicle monitoring data
 # Normalize column names to lowercase and strip whitespace
 df.columns = [c.strip().lower() for c in df.columns]
 # Map known header variants to the keys this script expects
@@ -34,7 +34,11 @@ X_train = np.array([[2000, 85], [2200, 90], [1800, 80], [2500, 95]])
 model = IsolationForest(contamination=0.1)
 model.fit(X_train)
 
-client = mqtt.Client(protocol=mqtt.MQTTv311)
+try:
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1)
+except TypeError:
+    # Fallback for older paho-mqtt versions
+    client = mqtt.Client(protocol=mqtt.MQTTv311)
 client.connect("broker.hivemq.com", 1883, 60)
 client.subscribe("vehicle/data")
 
@@ -68,4 +72,4 @@ for _, row in df.iterrows():
     print("Published:", data)
     time.sleep(1)
 
-subprocess.call(["python", "vehicle_mqtt_simulator.py"])
+client.loop_forever()

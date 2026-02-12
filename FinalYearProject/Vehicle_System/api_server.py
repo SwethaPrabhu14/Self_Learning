@@ -13,8 +13,8 @@ app = Flask(__name__)
 # Change directory
 os.chdir(r"C:\Users\prabh\gitrepo\Full-Stack\FinalYearProject\Vehicle_System")
 
-# Load dataset (make sure headers match your CSV)
-df = pd.read_csv(r"C:\Users\prabh\gitrepo\Full-Stack\FinalYearProject\Vehicle_System\src\components\vehicle_dataset_with_battery.csv")
+# Load consolidated dataset (5000 rows with all vehicle monitoring data)
+df = pd.read_csv(r"C:\Users\prabh\gitrepo\Full-Stack\FinalYearProject\Vehicle_System\src\components\Vehicle_Datasets.csv")
 
 # Train IsolationForest on normal RPM & temperature ranges
 X_train = np.array([[2000, 85], [2200, 90], [1800, 80], [2500, 95]])

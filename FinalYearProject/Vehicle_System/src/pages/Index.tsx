@@ -4,37 +4,55 @@ import { VehicleStatus } from '@/components/dashboard/VehicleStatus';
 import { MediaPlayer } from '@/components/dashboard/MediaPlayer';
 import { ClimateControl } from '@/components/dashboard/ClimateControl';
 import { MiniMap } from '@/components/dashboard/MiniMap';
+import { TripStatistics } from '@/components/dashboard/TripStatistics';
+import { PerformanceMetrics } from '@/components/dashboard/PerformanceMetrics';
+import { DrivingBehavior } from '@/components/dashboard/DrivingBehavior';
+import { EnhancedAlerts } from '@/components/dashboard/EnhancedAlerts';
 import { SafetyAlerts } from '@/components/safety/SafetyAlerts';
 import { HealthMonitoring } from '@/components/health/HealthMonitoring';
 import { AIInsights } from '@/components/ai/AIInsights';
 import { useVehicleData } from '@/hooks/useVehicleData';
 import { useSafetyAndHealth } from '@/hooks/useSafetyAndHealth';
+import { useTheme } from '@/context/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Play, Pause, RotateCcw, Shield, Heart, Brain } from 'lucide-react';
+import { Play, Pause, RotateCcw, Shield, Heart, Brain, Moon, Sun, BarChart3, TrendingUp, AlertTriangle, Activity } from 'lucide-react';
 
 const Index = () => {
   const { data, isSimulating, toggleSimulation, resetTrip } = useVehicleData();
   const safetyAndHealth = useSafetyAndHealth(isSimulating, data.speed, data.rpm);
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      {/* Header */}
+    <div className="min-h-screen bg-background text-foreground p-6">
+      {/* Enhanced Header with Theme Toggle */}
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-primary glow-text">
-            AI- Based Vehicle Safety & Health Monitoring System.
+            🚗 AI-Based Vehicle Safety & Health Monitoring
           </h1>
-          <p className="text-muted-foreground">Intelligent Safety & Health Monitoring System</p>
+          <p className="text-muted-foreground">Intelligent Real-time Analysis & Predictions</p>
         </div>
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-3">
+          <Button
+            onClick={toggleTheme}
+            variant="outline"
+            size="sm"
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? (
+              <Moon className="h-4 w-4" />
+            ) : (
+              <Sun className="h-4 w-4" />
+            )}
+          </Button>
           <Button
             onClick={resetTrip}
             variant="outline"
             size="sm"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
-            Reset Trip
+            Reset
           </Button>
           <Button
             onClick={toggleSimulation}
@@ -44,40 +62,57 @@ const Index = () => {
             {isSimulating ? (
               <>
                 <Pause className="h-4 w-4 mr-2" />
-                Stop Simulation
+                Stop
               </>
             ) : (
               <>
                 <Play className="h-4 w-4 mr-2" />
-                Start Simulation
+                Start
               </>
             )}
           </Button>
         </div>
       </div>
 
-      {/* Enhanced Dashboard with Safety & Health Monitoring */}
+      {/* Enhanced Dashboard with All Features */}
       <Tabs defaultValue="dashboard" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="dashboard" className="flex items-center space-x-2">
-            <div>Dashboard</div>
+        <TabsList className="grid w-full grid-cols-3 lg:grid-cols-9 mb-6">
+          <TabsTrigger value="dashboard" className="flex items-center space-x-1">
+            <Activity className="h-4 w-4" />
+            <span className="hidden sm:inline">Dashboard</span>
           </TabsTrigger>
-          <TabsTrigger value="safety" className="flex items-center space-x-2">
+          <TabsTrigger value="trip" className="flex items-center space-x-1">
+            <BarChart3 className="h-4 w-4" />
+            <span className="hidden sm:inline">Trip Stats</span>
+          </TabsTrigger>
+          <TabsTrigger value="performance" className="flex items-center space-x-1">
+            <TrendingUp className="h-4 w-4" />
+            <span className="hidden sm:inline">Performance</span>
+          </TabsTrigger>
+          <TabsTrigger value="behavior" className="flex items-center space-x-1">
+            <Activity className="h-4 w-4" />
+            <span className="hidden sm:inline">Behavior</span>
+          </TabsTrigger>
+          <TabsTrigger value="alerts" className="flex items-center space-x-1">
+            <AlertTriangle className="h-4 w-4" />
+            <span className="hidden sm:inline">Alerts</span>
+          </TabsTrigger>
+          <TabsTrigger value="safety" className="flex items-center space-x-1">
             <Shield className="h-4 w-4" />
-            <div>Safety</div>
+            <span className="hidden sm:inline">Safety</span>
           </TabsTrigger>
-          <TabsTrigger value="health" className="flex items-center space-x-2">
+          <TabsTrigger value="health" className="flex items-center space-x-1">
             <Heart className="h-4 w-4" />
-            <div>Health</div>
+            <span className="hidden sm:inline">Health</span>
           </TabsTrigger>
-          <TabsTrigger value="ai" className="flex items-center space-x-2">
+          <TabsTrigger value="ai" className="flex items-center space-x-1">
             <Brain className="h-4 w-4" />
-            <div>AI Insights</div>
+            <span className="hidden sm:inline">AI</span>
           </TabsTrigger>
         </TabsList>
 
+        {/* Main Dashboard */}
         <TabsContent value="dashboard" className="space-y-6 mt-6">
-          {/* Main Dashboard Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Primary Gauges */}
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -116,6 +151,27 @@ const Index = () => {
           </div>
         </TabsContent>
 
+        {/* Trip Statistics */}
+        <TabsContent value="trip" className="mt-6">
+          <TripStatistics />
+        </TabsContent>
+
+        {/* Performance Metrics */}
+        <TabsContent value="performance" className="mt-6">
+          <PerformanceMetrics />
+        </TabsContent>
+
+        {/* Driving Behavior */}
+        <TabsContent value="behavior" className="mt-6">
+          <DrivingBehavior />
+        </TabsContent>
+
+        {/* Enhanced Alerts */}
+        <TabsContent value="alerts" className="mt-6">
+          <EnhancedAlerts />
+        </TabsContent>
+
+        {/* Safety Alerts */}
         <TabsContent value="safety" className="mt-6">
           <SafetyAlerts
             alerts={safetyAndHealth.safetyAlerts}
@@ -124,10 +180,12 @@ const Index = () => {
           />
         </TabsContent>
 
+        {/* Health Monitoring */}
         <TabsContent value="health" className="mt-6">
           <HealthMonitoring healthData={safetyAndHealth.healthData} />
         </TabsContent>
 
+        {/* AI Insights */}
         <TabsContent value="ai" className="mt-6">
           <AIInsights
             insights={safetyAndHealth.aiInsights}
@@ -138,25 +196,25 @@ const Index = () => {
         </TabsContent>
       </Tabs>
 
-      {/* Enhanced Footer with AI Status */}
-      <div className="mt-8 text-center text-xs text-muted-foreground">
-        <p>AI & IoT Vehicle Safety & Health Monitoring System - Real-time analysis active</p>
-        <div className="flex items-center justify-center space-x-6 mt-2">
+      {/* Enhanced Footer */}
+      <div className="mt-8 p-4 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 border text-center text-sm">
+        <p className="font-medium mb-2">🚀 AI & IoT Vehicle Monitoring System - Real-time Analysis Active</p>
+        <div className="flex items-center justify-center space-x-6 flex-wrap gap-2">
           <div className="flex items-center space-x-1">
-            <div className={`status-indicator ${isSimulating ? 'bg-success' : 'bg-muted'}`} />
-            <span>Simulation {isSimulating ? 'Active' : 'Stopped'}</span>
+            <div className={`w-2 h-2 rounded-full ${isSimulating ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />
+            <span className="text-xs">Simulation {isSimulating ? 'Active' : 'Inactive'}</span>
           </div>
           <div className="flex items-center space-x-1">
-            <div className="status-indicator bg-primary" />
-            <span>IoT Sensors Online</span>
+            <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+            <span className="text-xs">IoT Sensors Online</span>
           </div>
           <div className="flex items-center space-x-1">
-            <div className="status-indicator bg-success" />
-            <span>AI Analysis Active</span>
+            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-xs">AI Analysis Active</span>
           </div>
           <div className="flex items-center space-x-1">
-            <div className="status-indicator bg-warning" />
-            <span>Safety Monitor</span>
+            <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+            <span className="text-xs">Safety Monitor</span>
           </div>
         </div>
       </div>
