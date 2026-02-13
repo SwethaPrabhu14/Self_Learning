@@ -29,9 +29,9 @@ const Index = () => {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-primary glow-text">
-            🚗 AI-Based Vehicle Safety & Health Monitoring
+            AI-Driven IoT Vehicle Safety and Health Monitoring System
           </h1>
-          <p className="text-muted-foreground">Intelligent Real-time Analysis & Predictions</p>
+          <p className="text-muted-foreground">Vehicle Monitoring System - Website</p>
         </div>
         <div className="flex items-center space-x-3">
           <Button
@@ -83,7 +83,7 @@ const Index = () => {
           </TabsTrigger>
           <TabsTrigger value="trip" className="flex items-center space-x-1">
             <BarChart3 className="h-4 w-4" />
-            <span className="hidden sm:inline">Trip Stats</span>
+            <span className="hidden sm:inline">Trip Starts</span>
           </TabsTrigger>
           <TabsTrigger value="performance" className="flex items-center space-x-1">
             <TrendingUp className="h-4 w-4" />
@@ -107,7 +107,7 @@ const Index = () => {
           </TabsTrigger>
           <TabsTrigger value="ai" className="flex items-center space-x-1">
             <Brain className="h-4 w-4" />
-            <span className="hidden sm:inline">AI</span>
+            <span className="hidden sm:inline">AI Insights</span>
           </TabsTrigger>
         </TabsList>
 
@@ -198,7 +198,7 @@ const Index = () => {
 
       {/* Enhanced Footer */}
       <div className="mt-8 p-4 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 border text-center text-sm">
-        <p className="font-medium mb-2">🚀 AI & IoT Vehicle Monitoring System - Real-time Analysis Active</p>
+        <p className="font-medium mb-2">🚀 Vehicle Monitoring System - Real-time Analysis Active</p>
         <div className="flex items-center justify-center space-x-6 flex-wrap gap-2">
           <div className="flex items-center space-x-1">
             <div className={`w-2 h-2 rounded-full ${isSimulating ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />

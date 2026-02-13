@@ -53,6 +53,9 @@ for _, row in df.iterrows():
     coolant_temp = row["coolant_temp"]
     data = {
         "device_id": row.get("device_id", "veh_001"),
+        "time": str(row.get("time", "")),
+        "alert": row.get("alert", 0),
+        "alert_code": row.get("alert_code", 0),
         "speed": row["speed"],
         "rpm": rpm,
         "coolant_temp": coolant_temp,

@@ -7,6 +7,9 @@ import json
 from sklearn.ensemble import IsolationForest
 import numpy as np
 import os
+import smtplib
+from email.message import EmailMessage
+from dotenv import load_dotenv
 
 app = Flask(__name__)
 
@@ -24,15 +27,70 @@ model.fit(X_train)
 # Store latest MQTT message
 latest_message = {}
 
+# Load email config from environment (.env)
+load_dotenv()
+EMAIL_ENABLED = os.getenv("EMAIL_ENABLED", "false").lower() in ("1", "true", "yes")
+SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASS = os.getenv("SMTP_PASS", "")
+ALERT_RECIPIENT = os.getenv("ALERT_RECIPIENT", "prabhuswetha331@gmail.com")
+
+def send_alert_email(subject: str, body: str) -> bool:
+    if not EMAIL_ENABLED:
+        print("Email disabled (EMAIL_ENABLED not true)")
+        return False
+    if not SMTP_USER or not SMTP_PASS:
+        print("SMTP credentials not set; cannot send email")
+        return False
+    try:
+        msg = EmailMessage()
+        msg["From"] = SMTP_USER
+        msg["To"] = ALERT_RECIPIENT
+        msg["Subject"] = subject
+        msg.set_content(body)
+
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SMTP_USER, SMTP_PASS)
+            server.send_message(msg)
+        print("Alert email sent to", ALERT_RECIPIENT)
+        return True
+    except Exception as e:
+        print("Failed to send alert email:", e)
+        return False
+
 def on_message(client, userdata, message):
     global latest_message
-    latest_message = json.loads(message.payload.decode("utf-8"))
+    try:
+        payload = json.loads(message.payload.decode("utf-8"))
+    except Exception:
+        payload = {"raw": message.payload.decode("utf-8")}
+    latest_message = payload
+
+    # Check for anomaly or alert fields and send email if configured
+    try:
+        anomaly_flag = str(payload.get("anomaly", "no")).lower() == "yes"
+        alert_val = payload.get("alert") or payload.get("alert_code")
+        alert_present = False
+        if alert_val is not None:
+            try:
+                alert_present = int(alert_val) > 0
+            except Exception:
+                alert_present = True
+
+        if anomaly_flag or alert_present:
+            subj = "Vehicle Alert: {}".format("Anomaly" if anomaly_flag else "Alert")
+            body = f"Received alert message:\n\n{json.dumps(payload, indent=2)}"
+            send_alert_email(subj, body)
+    except Exception as e:
+        print("Error processing alert conditions:", e)
 
 def mqtt_publish_thread():
     client = mqtt.Client()
     client.connect("broker.hivemq.com", 1883, 60)
     client.on_message = on_message
-    client.subscribe("vehicle/alerts")  # separate topic for alerts
+    client.subscribe("vehicle/data")  # subscribe to vehicle data topic
     client.loop_start()
 
     for _, row in df.iterrows():
