@@ -269,10 +269,3 @@ TYPES OF DQL COMMANDS:
                   ->SELECT COUNT(column_name) FROM table_name WHERE condition;
              EXAMPLE:
                   ->SELECT COUNT(*) FROM Products;
-
-
-
-
-
-
-
