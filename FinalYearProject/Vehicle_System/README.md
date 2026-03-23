@@ -425,7 +425,8 @@ STEP 3 : npm run dev
 
 BACK END SERVICES :
 
-STEP 1 : python vehicle_mqtt_stimulator.py
+STEP 1 : cd Vehicle_System
+STEP 2 : python api_server.py
 
 ================================================================================
 10. KEY FEATURES & CAPABILITIES
