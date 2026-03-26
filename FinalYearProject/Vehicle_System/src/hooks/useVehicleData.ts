@@ -68,7 +68,16 @@ export const useVehicleData = () => {
   };
 
   const resetTrip = () => {
-    setData(prev => ({ ...prev, tripDistance: 0 }));
+    setIsSimulating(false);
+    setData({
+      speed: 0,
+      rpm: 800,
+      fuelLevel: 75,
+      batteryLevel: 89,
+      temperature: 68,
+      odometer: 42386,
+      tripDistance: 0,
+    });
   };
 
   return {

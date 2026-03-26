@@ -102,7 +102,7 @@ export const DrivingBehavior: React.FC = () => {
         <CardContent>
           <div className="space-y-3">
             {eventLog.map((event, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 rounded-lg border hover:bg-muted transition">
+              <div key={idx} className="flex items-center justify-between p-3 rounded-lg border hover:bg-white transition">
                 <div className="flex items-center space-x-3">
                   <span className="text-xl">{event.icon}</span>
                   <div>
@@ -131,15 +131,15 @@ export const DrivingBehavior: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+          <div className="p-3 bg-white dark:bg-blue-900/20 rounded-lg border-l-4 border-white">
             <p className="font-medium text-sm">Smooth Acceleration</p>
             <p className="text-xs text-muted-foreground mt-1">Gradual speed changes improve fuel efficiency by 10-15%</p>
           </div>
-          <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border-l-4 border-green-500">
+          <div className="p-3 bg-white dark:bg-green-900/20 rounded-lg border-l-4 border-white">
             <p className="font-medium text-sm">Maintain Safe Distance</p>
             <p className="text-xs text-muted-foreground mt-1">Your following distance is excellent, reducing accident risk</p>
           </div>
-          <div className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg border-l-4 border-orange-500">
+          <div className="p-3 bg-white dark:bg-orange-900/20 rounded-lg border-l-4 border-white">
             <p className="font-medium text-sm">Reduce Cornering Speed</p>
             <p className="text-xs text-muted-foreground mt-1">Sharp turns detected. Lower speed by 10-15% on curves</p>
           </div>

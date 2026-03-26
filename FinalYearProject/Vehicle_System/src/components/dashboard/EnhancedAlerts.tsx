@@ -84,13 +84,13 @@ export const EnhancedAlerts: React.FC = () => {
   const getAlertBg = (type: Alert['type']) => {
     switch (type) {
       case 'critical':
-        return 'bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500';
+        return 'bg-white dark:bg-red-900/10 border-l-4 border-white';
       case 'warning':
-        return 'bg-yellow-50 dark:bg-yellow-900/10 border-l-4 border-yellow-500';
+        return 'bg-white dark:bg-yellow-900/10 border-l-4 border-white';
       case 'info':
-        return 'bg-blue-50 dark:bg-blue-900/10 border-l-4 border-blue-500';
+        return 'bg-white dark:bg-blue-900/10 border-l-4 border-white';
       case 'success':
-        return 'bg-green-50 dark:bg-green-900/10 border-l-4 border-green-500';
+        return 'bg-white dark:bg-green-900/10 border-l-4 border-white';
     }
   };
 
@@ -181,19 +181,19 @@ export const EnhancedAlerts: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Total Alerts (24h)</span>
               <span className="font-medium">24</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Critical Events</span>
               <span className="font-medium text-red-600">3</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Warnings</span>
               <span className="font-medium text-yellow-600">8</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Resolution Time (avg)</span>
               <span className="font-medium">12 min</span>
             </div>

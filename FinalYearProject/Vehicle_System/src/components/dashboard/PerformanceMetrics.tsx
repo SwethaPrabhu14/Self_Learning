@@ -91,22 +91,22 @@ export const PerformanceMetrics: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="flex items-start space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <span className="text-blue-500 font-bold">✓</span>
+          <div className="flex items-start space-x-3 p-3 bg-white dark:bg-blue-900/20 rounded-lg border-l-4 border-white">
+            <span className="text-white font-bold">✓</span>
             <div>
               <p className="font-medium">Maintain Steady Speed</p>
               <p className="text-sm text-muted-foreground">Your acceleration patterns are aggressive. Smooth acceleration improves efficiency by 15%.</p>
             </div>
           </div>
-          <div className="flex items-start space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-            <span className="text-green-500 font-bold">✓</span>
+          <div className="flex items-start space-x-3 p-3 bg-white dark:bg-green-900/20 rounded-lg border-l-4 border-white">
+            <span className="text-white font-bold">✓</span>
             <div>
               <p className="font-medium">Excellent Braking</p>
               <p className="text-sm text-muted-foreground">Your regenerative braking is working well, maintaining battery health.</p>
             </div>
           </div>
-          <div className="flex items-start space-x-3 p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
-            <span className="text-orange-500 font-bold">!</span>
+          <div className="flex items-start space-x-3 p-3 bg-white dark:bg-orange-900/20 rounded-lg border-l-4 border-white">
+            <span className="text-white font-bold">!</span>
             <div>
               <p className="font-medium">Tire Pressure Check</p>
               <p className="text-sm text-muted-foreground">Next maintenance scheduled in 250 km. Consider tire pressure adjustment.</p>
@@ -121,23 +121,23 @@ export const PerformanceMetrics: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Engine Oil Level</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Coolant System</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Transmission Fluid</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Brake System</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-muted rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
               <span className="text-sm">Suspension</span>
               <span className="text-sm font-medium text-yellow-500">⚠ Check Soon</span>
             </div>

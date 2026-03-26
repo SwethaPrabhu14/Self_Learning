@@ -58,7 +58,7 @@ export const HealthMonitoring = ({ healthData }: HealthMonitoringProps) => {
           </Badge>
         </div>
         
-        <div className="w-full bg-muted rounded-full h-3">
+        <div className="w-full bg-white rounded-full h-3">
           <div 
             className={`h-full rounded-full transition-all duration-700 ${
               overallHealth >= 85 ? 'bg-success' : 
@@ -105,7 +105,7 @@ export const HealthMonitoring = ({ healthData }: HealthMonitoringProps) => {
         </div>
         
         <div className="space-y-3">
-          <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-white/50 rounded-lg">
             <div>
               <div className="text-sm font-medium">Next Service</div>
               <div className="text-xs text-muted-foreground">Regular maintenance</div>

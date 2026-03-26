@@ -65,7 +65,7 @@ export const SafetyAlerts = ({ alerts, driverScore, collisionRisk }: SafetyAlert
               <div className="text-sm text-muted-foreground">Driver Score</div>
             </div>
           </div>
-          <div className="mt-2 w-full bg-muted rounded-full h-2">
+          <div className="mt-2 w-full bg-white rounded-full h-2">
             <div 
               className={`h-full rounded-full transition-all duration-500 ${
                 driverScore >= 90 ? 'bg-success' : driverScore >= 70 ? 'bg-warning' : 'bg-destructive'

@@ -33,9 +33,13 @@ const fuelData = [
   { time: '1:30', fuel: 78, battery: 86 },
 ];
 
-export const TripStatistics: React.FC = () => {
+interface TripStatisticsProps {
+  tripDistance: number;
+}
+
+export const TripStatistics: React.FC<TripStatisticsProps> = ({ tripDistance }) => {
   const tripStats: TripStats = {
-    distance: 42.5,
+    distance: tripDistance,
     duration: 1.75,
     avgSpeed: 58.2,
     maxSpeed: 120.5,
@@ -46,7 +50,7 @@ export const TripStatistics: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900">
+        <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center">
               <Clock className="h-4 w-4 mr-2" />
@@ -59,7 +63,7 @@ export const TripStatistics: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900">
+        <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center">
               <TrendingUp className="h-4 w-4 mr-2" />
@@ -72,7 +76,7 @@ export const TripStatistics: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950 dark:to-purple-900">
+        <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center">
               <Gauge className="h-4 w-4 mr-2" />

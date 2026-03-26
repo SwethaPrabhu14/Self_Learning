@@ -86,6 +86,10 @@
     --ring: 200 95% 50%;
   }
 
+  .light {
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(0 0% 98%));
+  }
+
   * {
     @apply border-border;
   }
@@ -157,6 +161,6 @@
   }
 
   .glow-text {
-    text-shadow: 0 0 10px currentColor;
+    text-shadow: 0 0 5px currentColor;
   }
 }

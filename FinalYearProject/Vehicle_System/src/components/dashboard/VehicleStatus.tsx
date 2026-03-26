@@ -41,7 +41,7 @@ export const VehicleStatus = ({
             <div className="text-sm text-muted-foreground">Fuel</div>
           </div>
         </div>
-        <div className="mt-2 w-full bg-muted rounded-full h-2">
+        <div className="mt-2 w-full bg-white rounded-full h-2">
           <div 
             className={`h-full rounded-full transition-all duration-500 ${
               fuelLevel > 50 ? 'bg-success' : fuelLevel > 25 ? 'bg-warning' : 'bg-destructive'
@@ -62,7 +62,7 @@ export const VehicleStatus = ({
             <div className="text-sm text-muted-foreground">Battery</div>
           </div>
         </div>
-        <div className="mt-2 w-full bg-muted rounded-full h-2">
+        <div className="mt-2 w-full bg-white rounded-full h-2">
           <div 
             className="h-full bg-primary rounded-full transition-all duration-500"
             style={{ width: `${batteryLevel}%` }}

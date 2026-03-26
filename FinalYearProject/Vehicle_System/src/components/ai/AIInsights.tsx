@@ -77,7 +77,7 @@ export const AIInsights = ({
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">Confidence</span>
                 <div className="flex items-center space-x-2">
-                  <div className="w-16 bg-muted rounded-full h-1.5">
+                  <div className="w-16 bg-white rounded-full h-1.5">
                     <div 
                       className="h-full bg-primary rounded-full transition-all duration-500"
                       style={{ width: `${insight.confidence}%` }}
@@ -100,7 +100,7 @@ export const AIInsights = ({
                 {drivingEfficiency}%
               </div>
               <div className="text-xs text-muted-foreground">Driving Efficiency</div>
-              <div className="w-full bg-muted rounded-full h-2 mt-2">
+              <div className="w-full bg-white rounded-full h-2 mt-2">
                 <div 
                   className={`h-full rounded-full transition-all duration-500 ${
                     drivingEfficiency >= 80 ? 'bg-success' : 
@@ -119,7 +119,7 @@ export const AIInsights = ({
                 {fuelEfficiency}
               </div>
               <div className="text-xs text-muted-foreground">MPG Average</div>
-              <div className="w-full bg-muted rounded-full h-2 mt-2">
+              <div className="w-full bg-white rounded-full h-2 mt-2">
                 <div 
                   className={`h-full rounded-full transition-all duration-500 ${
                     fuelEfficiency >= 30 ? 'bg-success' : 

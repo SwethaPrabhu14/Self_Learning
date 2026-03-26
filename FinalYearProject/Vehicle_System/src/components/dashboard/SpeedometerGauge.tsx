@@ -32,7 +32,7 @@ export const SpeedometerGauge = ({ speed, maxSpeed = 180 }: SpeedometerProps) =>
               className="absolute w-full h-full"
               style={{ transform: `rotate(${angle}deg)` }}
             >
-              <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-0.5 h-6 bg-muted" />
+              <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-0.5 h-6 bg-white" />
               <div 
                 className="absolute top-14 left-1/2 transform -translate-x-1/2 text-xs text-muted-foreground font-mono"
                 style={{ transform: `rotate(${-angle}deg)` }}

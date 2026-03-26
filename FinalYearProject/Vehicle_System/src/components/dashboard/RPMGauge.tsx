@@ -41,7 +41,7 @@ export const RPMGauge = ({ rpm, maxRPM = 8000 }: RPMGaugeProps) => {
               style={{ transform: `rotate(${angle}deg)` }}
             >
               <div className={`absolute top-6 left-1/2 transform -translate-x-1/2 w-0.5 h-6 ${
-                isRedline ? 'bg-destructive' : 'bg-muted'
+                isRedline ? 'bg-destructive' : 'bg-white'
               }`} />
               <div 
                 className={`absolute top-14 left-1/2 transform -translate-x-1/2 text-xs font-mono ${

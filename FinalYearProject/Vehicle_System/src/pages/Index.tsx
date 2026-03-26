@@ -153,7 +153,7 @@ const Index = () => {
 
         {/* Trip Statistics */}
         <TabsContent value="trip" className="mt-6">
-          <TripStatistics />
+          <TripStatistics tripDistance={data.tripDistance} />
         </TabsContent>
 
         {/* Performance Metrics */}
