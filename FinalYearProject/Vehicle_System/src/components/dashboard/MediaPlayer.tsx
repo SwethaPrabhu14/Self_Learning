@@ -9,8 +9,9 @@ interface Song {
   title: string;
   artist: string;
   album: string;
-  filename: string;
+  filename?: string;
   duration: number;
+  url?: string;
 }
 
 export const MediaPlayer = () => {
@@ -21,6 +22,7 @@ export const MediaPlayer = () => {
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [audioError, setAudioError] = useState<string>("");
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -71,7 +73,12 @@ export const MediaPlayer = () => {
   useEffect(() => {
     if (songs.length > 0 && audioRef.current) {
       const song = songs[currentSongIndex];
-      const audioPath = `/songs/${song.filename}`;
+      const audioPath = song.url
+        ? song.url
+        : song.filename && /^https?:\/\//i.test(song.filename)
+          ? song.filename
+          : `/songs/${song.filename ?? ""}`;
+      setAudioError("");
       audioRef.current.src = audioPath;
       setCurrentTime(0);
       setProgress([0]);
@@ -90,6 +97,11 @@ export const MediaPlayer = () => {
 
       const handleError = (e: any) => {
         console.error('Audio loading error:', e);
+        if (/^https?:\/\//i.test(audioPath)) {
+          setAudioError(`Unable to play internet audio: ${audioPath}`);
+        } else {
+          setAudioError(`Unable to play: ${audioPath}. Please ensure the file exists in 'public/songs/'.`);
+        }
       };
 
       audioRef.current.addEventListener('loadedmetadata', handleLoadedMetadata);
@@ -208,6 +220,11 @@ export const MediaPlayer = () => {
 
   return (
     <Card className="dashboard-widget">
+      {audioError && (
+        <div className="mb-3 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
+          {audioError}
+        </div>
+      )}
       <div className="flex items-center space-x-4">
         {/* Album Art Placeholder */}
         <div className="w-16 h-16 bg-gradient-primary rounded-lg flex items-center justify-center">

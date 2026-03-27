@@ -1,39 +1,124 @@
-import { SpeedometerGauge } from '@/components/dashboard/SpeedometerGauge';
-import { RPMGauge } from '@/components/dashboard/RPMGauge';
-import { VehicleStatus } from '@/components/dashboard/VehicleStatus';
-import { MediaPlayer } from '@/components/dashboard/MediaPlayer';
-import { ClimateControl } from '@/components/dashboard/ClimateControl';
-import { MiniMap } from '@/components/dashboard/MiniMap';
-import { TripStatistics } from '@/components/dashboard/TripStatistics';
-import { PerformanceMetrics } from '@/components/dashboard/PerformanceMetrics';
-import { DrivingBehavior } from '@/components/dashboard/DrivingBehavior';
-import { EnhancedAlerts } from '@/components/dashboard/EnhancedAlerts';
-import { SafetyAlerts } from '@/components/safety/SafetyAlerts';
-import { HealthMonitoring } from '@/components/health/HealthMonitoring';
-import { AIInsights } from '@/components/ai/AIInsights';
-import { useVehicleData } from '@/hooks/useVehicleData';
-import { useSafetyAndHealth } from '@/hooks/useSafetyAndHealth';
-import { useTheme } from '@/context/ThemeContext';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Play, Pause, RotateCcw, Shield, Heart, Brain, Moon, Sun, BarChart3, TrendingUp, AlertTriangle, Activity } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { SpeedometerGauge } from "@/components/dashboard/SpeedometerGauge";
+import { RPMGauge } from "@/components/dashboard/RPMGauge";
+import { VehicleStatus } from "@/components/dashboard/VehicleStatus";
+import { MediaPlayer } from "@/components/dashboard/MediaPlayer";
+import { ClimateControl } from "@/components/dashboard/ClimateControl";
+import { MiniMap } from "@/components/dashboard/MiniMap";
+import { TripStatistics } from "@/components/dashboard/TripStatistics";
+import { PerformanceMetrics } from "@/components/dashboard/PerformanceMetrics";
+import { DrivingBehavior } from "@/components/dashboard/DrivingBehavior";
+import { EnhancedAlerts } from "@/components/dashboard/EnhancedAlerts";
+import { SafetyAlerts } from "@/components/safety/SafetyAlerts";
+import { HealthMonitoring } from "@/components/health/HealthMonitoring";
+import { AIInsights } from "@/components/ai/AIInsights";
+import { useVehicleData } from "@/hooks/useVehicleData";
+import { useSafetyAndHealth } from "@/hooks/useSafetyAndHealth";
+import { useTheme } from "@/context/ThemeContext";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  Shield,
+  Heart,
+  Brain,
+  Moon,
+  Sun,
+  BarChart3,
+  TrendingUp,
+  AlertTriangle,
+  Activity,
+  User,
+} from "lucide-react";
+import {
+  UserProfileDialog,
+  USER_PROFILE_STORAGE_KEY,
+  ACTIVE_EMAIL_STORAGE_KEY,
+  type UserProfile,
+} from "@/components/auth/UserProfileDialog";
+import { cn } from "@/lib/utils";
 
 const Index = () => {
   const { data, isSimulating, toggleSimulation, resetTrip } = useVehicleData();
   const safetyAndHealth = useSafetyAndHealth(isSimulating, data.speed, data.rpm);
   const { theme, toggleTheme } = useTheme();
+  const [dateTime, setDateTime] = useState<string>("");
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [userName, setUserName] = useState<string | null>(null);
+
+  useEffect(() => {
+    const formatDateTime = () => {
+      const now = new Date();
+      const parts = now.toLocaleString("en-IN", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "2-digit",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      });
+
+      // Parts will look like: "Friday, 27 March 2026 at 3:49 PM" or similar.
+      // We normalize to: "FRIDAY, 27 March 2026, 3:49 PM".
+      const [dayPart, rest] = parts.split(",", 2);
+      const upperDay = dayPart?.toUpperCase() ?? "";
+      const afterDay = rest ? rest.trim().replace(" at ", ", ") : "";
+      return `${upperDay}, ${afterDay}`;
+    };
+
+    setDateTime(formatDateTime());
+    const interval = setInterval(() => {
+      setDateTime(formatDateTime());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    try {
+      const activeEmail = window.localStorage.getItem(ACTIVE_EMAIL_STORAGE_KEY);
+      if (!activeEmail) {
+        setUserName(null);
+        return;
+      }
+
+      const stored = window.localStorage.getItem(USER_PROFILE_STORAGE_KEY);
+      if (!stored) return;
+
+      const parsed = JSON.parse(stored) as UserProfile;
+      if (parsed?.name) setUserName(parsed.name);
+    } catch {
+      // ignore parse errors
+    }
+  }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-6">
+    <div
+      className={cn(
+        "min-h-screen p-6 transition-colors",
+        theme === "light"
+          ? "bg-gradient-to-b from-sky-50 via-slate-50 to-slate-100 text-slate-900"
+          : "bg-background text-foreground"
+      )}
+    >
       {/* Enhanced Header with Theme Toggle */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-primary glow-text">
             AI-Driven IoT Framework for Vehicle Safety and Health Monitoring System.
           </h1>
           <p className="text-muted-foreground">Powered By Swetha Prabakaran</p>
         </div>
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-col items-end gap-3">
+          <span className="text-xs sm:text-sm text-muted-foreground">
+            {dateTime}
+          </span>
+          <div className="flex items-center flex-wrap justify-end gap-3">
           <Button
             onClick={toggleTheme}
             variant="outline"
@@ -71,6 +156,18 @@ const Index = () => {
               </>
             )}
           </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setProfileOpen(true)}
+              title="Open user profile"
+            >
+              <User className="h-4 w-4 mr-2" />
+              <span className="hidden sm:inline">
+                {userName ? userName : "Profile"}
+              </span>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -218,6 +315,11 @@ const Index = () => {
           </div>
         </div>
       </div>
+      <UserProfileDialog
+        open={profileOpen}
+        onOpenChange={setProfileOpen}
+        onProfileUpdated={setUserName}
+      />
     </div>
   );
 };
