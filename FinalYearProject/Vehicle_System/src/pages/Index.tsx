@@ -109,7 +109,7 @@ const Index = () => {
       {/* Enhanced Header with Theme Toggle */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-primary glow-text">
+          <h1 className="text-2xl font-bold text-primary glow-text">
             AI-Driven IoT Framework for Vehicle Safety and Health Monitoring System.
           </h1>
           <p className="text-muted-foreground">Powered By Swetha Prabakaran</p>
