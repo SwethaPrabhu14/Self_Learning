@@ -1,7 +1,32 @@
 import { Navigation, MapPin, Compass } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
 
 export const MiniMap = () => {
+  const [location, setLocation] = useState({ lat: 28.7041, lng: 77.1025 });
+  const [locationError, setLocationError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setLocation({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          });
+          setLocationError(null);
+        },
+        (error) => {
+          console.warn('Geolocation error:', error);
+          setLocationError('Location access denied');
+          // Keep default location
+        }
+      );
+    } else {
+      setLocationError('Geolocation not supported');
+    }
+  }, []);
+
   return (
     <Card className="dashboard-widget h-64">
       <div className="h-full relative overflow-hidden rounded-lg bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900">
@@ -36,14 +61,20 @@ export const MiniMap = () => {
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white/90 to-transparent dark:from-card/90 dark:to-transparent p-4">
           <div className="flex items-center space-x-2 mb-2">
             <Navigation className="h-4 w-4 text-primary" />
-            <span className="text-sm font-semibold text-slate-800 dark:text-foreground">Next Turn</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-foreground">
+              {locationError ? 'Location Unavailable' : 'Current Location'}
+            </span>
           </div>
           <div className="text-xs text-slate-600 dark:text-muted-foreground">
-            In 0.3 miles, turn right onto Highway 101
+            {locationError ? locationError : `Lat: ${location.lat.toFixed(4)}, Lng: ${location.lng.toFixed(4)}`}
           </div>
           <div className="flex items-center justify-between mt-2 text-xs">
-            <span className="text-slate-600 dark:text-muted-foreground">ETA: 12:45 PM</span>
-            <span className="text-slate-600 dark:text-muted-foreground">15.2 mi remaining</span>
+            <span className="text-slate-600 dark:text-muted-foreground">
+              {locationError ? 'GPS Offline' : 'GPS Active'}
+            </span>
+            <span className="text-slate-600 dark:text-muted-foreground">
+              {locationError ? '--' : 'Real-time'}
+            </span>
           </div>
         </div>
       </div>

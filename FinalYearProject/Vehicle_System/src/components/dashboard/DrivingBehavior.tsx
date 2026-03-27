@@ -102,7 +102,7 @@ export const DrivingBehavior: React.FC = () => {
         <CardContent>
           <div className="space-y-3">
             {eventLog.map((event, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 rounded-lg border hover:bg-white transition">
+              <div key={idx} className="flex items-center justify-between p-3 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-800 transition">
                 <div className="flex items-center space-x-3">
                   <span className="text-xl">{event.icon}</span>
                   <div>

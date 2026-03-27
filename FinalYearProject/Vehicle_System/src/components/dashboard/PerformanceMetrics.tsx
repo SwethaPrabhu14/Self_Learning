@@ -121,23 +121,23 @@ export const PerformanceMetrics: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Engine Oil Level</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Coolant System</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Transmission Fluid</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Brake System</span>
               <span className="text-sm font-medium text-green-500">✓ Normal</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Suspension</span>
               <span className="text-sm font-medium text-yellow-500">⚠ Check Soon</span>
             </div>

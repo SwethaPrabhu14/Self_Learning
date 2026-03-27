@@ -105,7 +105,7 @@ export const HealthMonitoring = ({ healthData }: HealthMonitoringProps) => {
         </div>
         
         <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-white/50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-gray-100/50 dark:bg-gray-800/50 rounded-lg">
             <div>
               <div className="text-sm font-medium">Next Service</div>
               <div className="text-xs text-muted-foreground">Regular maintenance</div>

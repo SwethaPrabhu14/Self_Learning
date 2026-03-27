@@ -1,0 +1,20 @@
+{
+  "songs": [
+    {
+      "id": 1,
+      "title": "Oorum Blood",
+      "artist": "Anirudh Ravichander", 
+      "album": "Love",
+      "filename": "test.mp3",
+      "duration": 240
+    },
+    {
+      "id": 2,
+      "title": "Your New Song",
+      "artist": "Artist Name",
+      "album": "Album Name", 
+      "filename": "your_song.mp3",
+      "duration": 180
+    }
+  ]
+}

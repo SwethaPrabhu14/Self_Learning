@@ -181,19 +181,19 @@ export const EnhancedAlerts: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Total Alerts (24h)</span>
               <span className="font-medium">24</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Critical Events</span>
               <span className="font-medium text-red-600">3</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Warnings</span>
               <span className="font-medium text-yellow-600">8</span>
             </div>
-            <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+            <div className="flex items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
               <span className="text-sm">Resolution Time (avg)</span>
               <span className="font-medium">12 min</span>
             </div>
