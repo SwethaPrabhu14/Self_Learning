@@ -1,0 +1,115 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Download, Eye, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+const Resume = () => {
+  const navigate = useNavigate();
+
+  const handleDownload = () => {
+    const link = document.createElement('a');
+    link.href = '/Swetha_Resume.pdf';
+    link.download = 'Swetha_Prabakaran_Resume.pdf';
+    link.click();
+  };
+
+  const handleView = () => {
+    window.open('/Swetha_Resume.pdf', '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 items-center">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/')}
+            className="flex items-center gap-2"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Portfolio
+          </Button>
+        </div>
+      </nav>
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold mb-4">My Resume</h1>
+            <p className="text-lg text-muted-foreground">
+              Download or View my resume below.
+            </p>
+          </div>
+
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <span className="text-lg font-semibold">Swetha Prabakaran - Resume</span>
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={handleView} variant="outline" size="sm">
+                    <Eye className="h-4 w-4 mr-2" />
+                    View
+                  </Button>
+                  <Button onClick={handleDownload} size="sm">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download
+                  </Button>
+                </div>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="aspect-[3/4] w-full">
+                <iframe
+                  src="/Swetha_Resume.pdf"
+                  className="w-full h-full border rounded-lg"
+                  title="Resume Preview"
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Resume Highlights</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Technical Skills</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Python Development</li>
+                    <li>• Frontend Development (HTML, CSS, JS)</li>
+                    <li>• AI & Machine Learning</li>
+                    <li>• DataBase Management System(MySQL, MongoDB)</li>
+                    <li>• Microsoft office(Excel, Word, PPT, Power BI)</li>
+                    <li>• Version Control (Git & GitHub)</li>
+                    <li>• Linux & Windows OS</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Experience</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Software Developer</li>
+                    <li>• Python Developer</li>
+                    <li>• Frontend Developer</li>
+                    <li>• AI Project Intern</li>
+                    <li>• Machine Learning Intern</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="pt-4 border-t">
+                <p className="text-sm text-muted-foreground">
+                  For the latest version of my resume, please download using the button above.
+                  Last updated: {new Date().toLocaleDateString()}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Resume;

@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Brain, Bug, Globe, Database, FileText, FileSpreadsheet, Presentation, Github, Terminal } from "lucide-react";
+import { Brain, Bug, Globe, Database, FileText, FileSpreadsheet, Presentation, Github, Terminal, Cpu } from "lucide-react";
 
 const LOGO = {
   python: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
@@ -10,31 +10,37 @@ const LOGO = {
   reactjs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
   nodejs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   mysql: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+  mongodb: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  powerbi: "https://img.icons8.com/color/48/power-bi.png",
   git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
   github: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
   vscode: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   linux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+  windows: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg",
 };
 
 const RAW_SKILLS_IN_ORDER = [
   { key: "python", label: "Python", logo: LOGO.python },
   { key: "problem-solving", label: "Problem Solving", icon: <Brain className="h-10 w-10" /> },
   { key: "debugging", label: "Debugging", icon: <Bug className="h-10 w-10" /> },
+  { key: "ai-tools", label: "AI Tools", icon: <Brain className="h-10 w-10" /> },
+  { key: "ai-ml-ds", label: "AI - Machine Learning & Deep learning", icon: <Cpu className="h-10 w-10" /> },
   { key: "html", label: "HTML", logo: LOGO.html },
   { key: "css", label: "CSS", logo: LOGO.css },
   { key: "javascript", label: "JavaScript", logo: LOGO.javascript },
   { key: "reactjs", label: "React.js", logo: LOGO.reactjs },
   { key: "nodejs", label: "Node.js", logo: LOGO.nodejs },
-  { key: "ai-tools", label: "AI Tools", icon: <Brain className="h-10 w-10" /> },
-  { key: "ms-word", label: "MS Word", icon: <FileText className="h-10 w-10" /> },
-  { key: "ms-excel", label: "MS Excel", icon: <FileSpreadsheet className="h-10 w-10" /> },
-  { key: "ms-ppt", label: "MS PowerPoint", icon: <Presentation className="h-10 w-10" /> },
-  { key: "sql", label: "SQL", icon: <Database className="h-10 w-10" /> },
-  { key: "mysql", label: "MySQL", logo: LOGO.mysql },
-  { key: "git-and-github", label: "Git & GitHub", icon: <Github className="h-10 w-10" /> },
   { key: "web-hosting", label: "Web Hosting", icon: <Globe className="h-10 w-10" /> },
+  { key: "sql-mysql", label: "SQL(MySQL)", logo: LOGO.mysql },
+  { key: "nosql-mongodb", label: "NoSQL (Mongo DB)", logo: LOGO.mongodb },
+  { key: "ms-excel", label: "MS Excel", icon: <FileSpreadsheet className="h-10 w-10" /> },
+  { key: "ms-word", label: "MS Word", icon: <FileText className="h-10 w-10" /> },
+  { key: "ms-ppt", label: "MS PowerPoint", icon: <Presentation className="h-10 w-10" /> },
+  { key: "ms-powerbi", label: "MS PowerBI", logo: LOGO.powerbi },
+  { key: "git-and-github", label: "Git and Github", icon: <Github className="h-10 w-10" /> },
+  { key: "linux", label: "Linux", logo: LOGO.linux },
+  { key: "windows", label: "Windows", logo: LOGO.windows },
   { key: "visual-studio-code", label: "Visual Studio Code", logo: LOGO.vscode },
-  { key: "linux-os", label: "Linux OS", logo: LOGO.linux },
 ];
 
 const SkillsSection = () => {
@@ -52,17 +58,24 @@ const SkillsSection = () => {
             <CardTitle className="text-2xl text-center font-semibold text-primary max-w-3xl mx-auto">Technologies and Tools I Used</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-              {RAW_SKILLS_IN_ORDER.map((s) => (
-                <div key={s.key} className="flex flex-col items-center gap-3 rounded-xl border p-6 bg-background/50">
-                  {s.logo ? (
-                    <img src={s.logo} alt={s.label} className="h-12 w-12 object-contain" loading="lazy" />
-                  ) : (
-                    <div className="h-12 w-12 flex items-center justify-center text-muted-foreground">
-                      {s.icon ?? <Terminal className="h-10 w-10" />}
-                    </div>
-                  )}
-                  <span className="text-center font-medium text-sm">{s.label}</span>
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-3 sm:gap-6">
+              {RAW_SKILLS_IN_ORDER.map((s, index) => (
+                <div 
+                  key={s.key} 
+                  className="flex flex-col items-center gap-2 sm:gap-3 rounded-xl border p-4 sm:p-6 bg-background/50 hover:bg-background/80 transition-all duration-300 hover:scale-105 group animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="relative">
+                    {s.logo ? (
+                      <img src={s.logo} alt={s.label} className="h-8 w-8 sm:h-12 sm:w-12 object-contain group-hover:scale-110 transition-transform duration-300" loading="lazy" />
+                    ) : (
+                      <div className="h-8 w-8 sm:h-12 sm:w-12 flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors duration-300">
+                        {s.icon ?? <Terminal className="h-6 w-6 sm:h-10 sm:w-10" />}
+                      </div>
+                    )}
+                    <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  </div>
+                  <span className="text-center font-medium text-xs sm:text-sm group-hover:text-primary transition-colors duration-300">{s.label}</span>
                 </div>
               ))}
             </div>

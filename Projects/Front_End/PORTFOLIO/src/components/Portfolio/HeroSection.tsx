@@ -3,6 +3,7 @@ import { ChevronDown, Github, Linkedin, Instagram, MessageCircle } from "lucide-
 import type { SVGProps } from "react";
 import heroImage from "@/assets/hero-bg.jpg";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useNavigate } from "react-router-dom";
 
 const WhatsappIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -17,6 +18,8 @@ const WhatsappIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+
   const scrollToAbout = () => {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -38,18 +41,18 @@ const HeroSection = () => {
           {/* Right: Text Content */}
           <div className="text-center lg:text-left lg:order-2 animate-fade-in">
             <h1 className="mb-6">
-              <span className="block text-2xl sm:text-3xl font-semibold hero-text mb-2">Hi, I'm</span>
-              <span className="block text-4xl sm:text-4xl lg:text-4xl font-bold hero-text">Swetha Prabakaran</span>
+              <span className="block text-2xl sm:text-3xl font-semibold hero-text mb-2 animate-slide-in-left">Hi, I'm</span>
+              <span className="block text-4xl sm:text-4xl lg:text-4xl font-bold hero-text animate-fade-in" style={{ animationDelay: '0.2s' }}>Swetha Prabakaran</span>
             </h1>
             
-            <p className="text-lg sm:text-xl lg:text-2xl text-white mb-8 animate-slide-in-left">
+            <p className="text-lg sm:text-xl lg:text-2xl text-white mb-8 animate-slide-in-left" style={{ animationDelay: '0.4s' }}>
               Python Developer with Frontend Expertise
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-12">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
               <Button 
                 size="lg" 
-                className="px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 bg-primary hover:bg-primary/90 ring-2 ring-primary/50 hover:ring-primary"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Get In Touch
@@ -58,36 +61,43 @@ const HeroSection = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 py-6 text-lg rounded-xl border-2 hover:bg-accent transition-all duration-300"
+                className="px-8 py-6 text-lg rounded-xl border-2 hover:bg-accent transition-all duration-300 hover:scale-105"
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 View My Work
               </Button>
-            </div>
+              <Button 
+                variant="secondary" 
+                size="lg" 
+                className="px-8 py-6 text-lg rounded-xl hover:bg-secondary/80 transition-all duration-300 hover:scale-105"
+                onClick={() => navigate('/resume')}
+              >
+                View Resume
+              </Button>            </div>
             
             {/* Social Links */}
-            <div className="flex gap-6 justify-center mb-16">
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-colors" aria-label="WhatsApp">
+            <div className="flex gap-6 justify-center mb-16 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="WhatsApp">
                 <a href="https://wa.me/9123578642" target="_blank" rel="noreferrer">
                   <WhatsappIcon className="h-6 w-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-colors" aria-label="Instagram">
-                <a href="https://instagram.com/i_m_sweyy_" target="_blank" rel="noreferrer">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="Instagram">
+                <a href="https://www.instagram.com/sweyyy.16_" target="_blank" rel="noreferrer">
                   <Instagram className="h-6 w-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-colors" aria-label="Message">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="Message">
                 <a href="sms:9123578642" target="_blank" rel="noreferrer">
                   <MessageCircle className="h-6 w-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-colors" aria-label="LinkedIn">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="LinkedIn">
                 <a href="https://www.linkedin.com/in/swethaprabhu14" target="_blank" rel="noreferrer">
                   <Linkedin className="h-6 w-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-colors" aria-label="GitHub">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="GitHub">
                 <a href="https://github.com/SwethaPrabhu14" target="_blank" rel="noreferrer">
                   <Github className="h-6 w-6" />
                 </a>
@@ -100,7 +110,7 @@ const HeroSection = () => {
             <div className="relative">
               <div className="p-1 rounded-full bg-gradient-to-tr from-primary to-purple-400 shadow-[0_20px_40px_-12px_rgba(99,102,241,0.35)]">
                 <Avatar className="h-48 w-48 sm:h-56 sm:w-56 ring-2 ring-primary/30">
-                  <AvatarImage className="object-cover object-center" src="/profile.jpeg" alt="Swetha Prabakaran" />
+                  <AvatarImage className="object-cover object-center" src="/Profile.jpeg" alt="Swetha Prabakaran" />
                   <AvatarFallback className="text-3xl">SP</AvatarFallback>
                 </Avatar>
               </div>

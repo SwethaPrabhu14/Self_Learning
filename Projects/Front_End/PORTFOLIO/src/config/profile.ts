@@ -1,12 +1,12 @@
 export const profile = {
   name: "Swetha",
-  role: "Full Stack Developer & UI/UX Designer",
-  email: "swetha@example.com",
-  phone: "",
+  role: "Python Developer, Frontend Developer, Artifical Intelligence Developer, Machine learning developer & Software Developer",
+  email: "prabhuswetha331@gmail.com",
+  phone: "+919123578642",
   location: "India",
   social: {
-    github: "https://github.com/your-username",
-    linkedin: "https://www.linkedin.com/in/your-handle/",
+    github: "https://github.com/SwethaPrabhu14",
+    linkedin: "https://www.linkedin.com/in/swethaprabhu14",
   },
   currentYear: new Date().getFullYear(),
 };

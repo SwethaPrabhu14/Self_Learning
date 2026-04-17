@@ -24,11 +24,11 @@ const Navigation = () => {
     { name: 'Contact', href: '#contact' }
   ];
 
-  const scrollToSection = (href: string) => {
-    if (href === '#home') {
+  const handleNavClick = (item: typeof navItems[0]) => {
+    if (item.href === '#home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
     }
     setIsOpen(false);
   };
@@ -43,7 +43,7 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <button 
-            onClick={() => scrollToSection('#home')}
+            onClick={() => handleNavClick({ name: 'Home', href: '#home' })}
             className="text-2xl font-bold hero-text hover:scale-105 transition-transform"
           >
             S W E T H A
@@ -55,7 +55,7 @@ const Navigation = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavClick(item)}
                   className="text-foreground hover:text-primary transition-colors relative group"
                 >
                   {item.name}
@@ -86,7 +86,7 @@ const Navigation = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavClick(item)}
                   className="block w-full text-left text-foreground hover:text-primary transition-colors py-2"
                 >
                   {item.name}

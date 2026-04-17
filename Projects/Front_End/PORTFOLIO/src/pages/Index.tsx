@@ -39,7 +39,7 @@ const Index = () => {
           <div className="text-center">
             <h3 className="text-lg font-semibold">Swetha Prabakaran</h3>
             <p className="text-sm text-primary-foreground/80">
-              Python Developer | Frontend Enthusiast
+              Python Enthusiast | Frontend Developer | Building Real-World Smart Solutions.
             </p>
           </div>
 
