@@ -110,8 +110,8 @@ const HeroSection = () => {
             <div className="relative">
               <div className="p-1 rounded-full bg-gradient-to-tr from-primary to-purple-400 shadow-[0_20px_40px_-12px_rgba(99,102,241,0.35)]">
                 <Avatar className="h-48 w-48 sm:h-56 sm:w-56 ring-2 ring-primary/30">
-                  <AvatarImage className="object-cover object-center" src="/Profile.jpeg" alt="Swetha Prabakaran" />
-                  <AvatarFallback className="text-3xl">SP</AvatarFallback>
+                  <AvatarImage className="object-cover object-center" src="/profile.jpeg" alt="Swetha Prabakaran" />
+                  <AvatarFallback className="text-3xl">Swetha Prabhu</AvatarFallback>
                 </Avatar>
               </div>
             </div>
