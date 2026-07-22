@@ -1,81 +1,124 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Brain, Bug, Globe, Database, FileText, FileSpreadsheet, Presentation, Github, Terminal, Cpu } from "lucide-react";
+import {
+  BarChart3,
+  Brain,
+  Code2,
+  Cpu,
+  Database,
+  FileSpreadsheet,
+  FileText,
+  GitBranch,
+  MessageCircle,
+  Monitor,
+  Palette,
+  Presentation,
+  Sparkles,
+  TerminalSquare,
+  TimerReset,
+  Users,
+  WandSparkles,
+} from "lucide-react";
 
-const LOGO = {
-  python: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  html: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-  css: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-  javascript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  reactjs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  nodejs: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  mysql: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  mongodb: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  powerbi: "https://img.icons8.com/color/48/power-bi.png",
-  git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  github: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-  vscode: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
-  linux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-  windows: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg",
-};
-
-const RAW_SKILLS_IN_ORDER = [
-  { key: "python", label: "Python", logo: LOGO.python },
-  { key: "problem-solving", label: "Problem Solving", icon: <Brain className="h-10 w-10" /> },
-  { key: "debugging", label: "Debugging", icon: <Bug className="h-10 w-10" /> },
-  { key: "ai-tools", label: "AI Tools", icon: <Brain className="h-10 w-10" /> },
-  { key: "ai-ml-ds", label: "AI - Machine Learning & Deep learning", icon: <Cpu className="h-10 w-10" /> },
-  { key: "html", label: "HTML", logo: LOGO.html },
-  { key: "css", label: "CSS", logo: LOGO.css },
-  { key: "javascript", label: "JavaScript", logo: LOGO.javascript },
-  { key: "reactjs", label: "React.js", logo: LOGO.reactjs },
-  { key: "nodejs", label: "Node.js", logo: LOGO.nodejs },
-  { key: "web-hosting", label: "Web Hosting", icon: <Globe className="h-10 w-10" /> },
-  { key: "sql-mysql", label: "SQL(MySQL)", logo: LOGO.mysql },
-  { key: "nosql-mongodb", label: "NoSQL (Mongo DB)", logo: LOGO.mongodb },
-  { key: "ms-excel", label: "MS Excel", icon: <FileSpreadsheet className="h-10 w-10" /> },
-  { key: "ms-word", label: "MS Word", icon: <FileText className="h-10 w-10" /> },
-  { key: "ms-ppt", label: "MS PowerPoint", icon: <Presentation className="h-10 w-10" /> },
-  { key: "ms-powerbi", label: "MS PowerBI", logo: LOGO.powerbi },
-  { key: "git-and-github", label: "Git and Github", icon: <Github className="h-10 w-10" /> },
-  { key: "linux", label: "Linux", logo: LOGO.linux },
-  { key: "windows", label: "Windows", logo: LOGO.windows },
-  { key: "visual-studio-code", label: "Visual Studio Code", logo: LOGO.vscode },
+const SKILL_GROUPS = [
+  {
+    title: "Programming Languages",
+    items: [
+      { label: "Python", icon: <Code2 className="h-4 w-4" /> },
+      { label: "SQL", icon: <Database className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "Frontend Development",
+    items: [
+      { label: "HTML", icon: <Code2 className="h-4 w-4" /> },
+      { label: "CSS", icon: <Palette className="h-4 w-4" /> },
+      { label: "React.js", icon: <Cpu className="h-4 w-4" /> },
+      { label: "Generative AI Tools", icon: <Sparkles className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "MS Office & Data Visualization",
+    items: [
+      { label: "MS Word", icon: <FileText className="h-4 w-4" /> },
+      { label: "MS Excel", icon: <FileSpreadsheet className="h-4 w-4" /> },
+      { label: "MS PowerPoint", icon: <Presentation className="h-4 w-4" /> },
+      { label: "Power BI", icon: <BarChart3 className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "Database Management System",
+    items: [
+      { label: "MySQL", icon: <Database className="h-4 w-4" /> },
+      { label: "MongoDB", icon: <Database className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "Operating System",
+    items: [
+      { label: "Linux", icon: <Monitor className="h-4 w-4" /> },
+      { label: "Windows", icon: <Monitor className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "Tools & Technologies Used",
+    items: [
+      { label: "Git", icon: <GitBranch className="h-4 w-4" /> },
+      { label: "GitHub", icon: <GitBranch className="h-4 w-4" /> },
+      { label: "Visual Studio Code", icon: <TerminalSquare className="h-4 w-4" /> },
+    ],
+  },
+  {
+    title: "Soft Skills",
+    items: [
+      { label: "Communication", icon: <MessageCircle className="h-4 w-4" /> },
+      { label: "Teamwork", icon: <Users className="h-4 w-4" /> },
+      { label: "Problem Solving", icon: <Brain className="h-4 w-4" /> },
+      { label: "Time Management", icon: <TimerReset className="h-4 w-4" /> },
+      { label: "Adaptability", icon: <WandSparkles className="h-4 w-4" /> },
+      { label: "Quick Learning", icon: <Sparkles className="h-4 w-4" /> },
+    ],
+  },
 ];
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-accent/30">
+    <section id="skills" className="py-12 px-4 sm:px-6 lg:px-8 bg-accent/30">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
             My <span className="hero-text">Skills</span>
           </h2>
         </div>
 
-        <Card className="card-elegant mb-10">
-          <CardHeader>
-            <CardTitle className="text-2xl text-center font-semibold text-primary max-w-3xl mx-auto">Technologies and Tools I Used</CardTitle>
+        <Card className="card-elegant mb-8 overflow-hidden border-border/70">
+          <CardHeader className="border-b border-border/60 bg-gradient-to-r from-primary/10 via-background to-background px-3 py-4 sm:px-5">
+            <CardTitle className="text-lg text-center font-semibold text-primary max-w-3xl mx-auto sm:text-xl">
+              Technical Skills & Tools
+            </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-3 sm:gap-6">
-              {RAW_SKILLS_IN_ORDER.map((s, index) => (
-                <div 
-                  key={s.key} 
-                  className="flex flex-col items-center gap-2 sm:gap-3 rounded-xl border p-4 sm:p-6 bg-background/50 hover:bg-background/80 transition-all duration-300 hover:scale-105 group animate-fade-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+          <CardContent className="px-3 py-3 sm:px-5 sm:py-4">
+            <div className="space-y-2.5">
+              {SKILL_GROUPS.map((group) => (
+                <div
+                  key={group.title}
+                  className="group grid gap-2.5 rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:grid-cols-[180px_1fr] md:p-3"
                 >
-                  <div className="relative">
-                    {s.logo ? (
-                      <img src={s.logo} alt={s.label} className="h-8 w-8 sm:h-12 sm:w-12 object-contain group-hover:scale-110 transition-transform duration-300" loading="lazy" />
-                    ) : (
-                      <div className="h-8 w-8 sm:h-12 sm:w-12 flex items-center justify-center text-muted-foreground group-hover:text-primary transition-colors duration-300">
-                        {s.icon ?? <Terminal className="h-6 w-6 sm:h-10 sm:w-10" />}
-                      </div>
-                    )}
-                    <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="flex items-center rounded-xl bg-primary/10 px-2.5 py-2 text-xs font-semibold text-primary transition-all duration-300 group-hover:bg-primary/20 sm:text-sm">
+                    {group.title}
                   </div>
-                  <span className="text-center font-medium text-xs sm:text-sm group-hover:text-primary transition-colors duration-300">{s.label}</span>
+                  <div className="grid gap-1.5 sm:grid-cols-2">
+                    {group.items.map((item) => (
+                      <div
+                        key={item.label}
+                        className="flex items-center gap-2 rounded-xl border border-border/60 bg-background/80 px-2.5 py-2 text-xs font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:text-sm"
+                      >
+                        <span className="rounded-full bg-primary/10 p-1.5 text-primary transition-all duration-300 group-hover:bg-primary/20">
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

@@ -6,25 +6,25 @@ const ProjectsSection = () => {
     {
       title: "Advanced Deep Learning for Authentic Product Verification",
       description:
-        "Designed and Developed a Deep Learning-Based System to Verify Product Authenticity by Analyzing Visual features from Product Images, Helping detect Counterfeit Products and Improve Verification Accuracy.",
+        "Designed and Developed a Deep learning-based System to Verify Product authenticity by Analyzing visual features from Product images, helping detect Counterfeit Products and improve Verification Accuracy.",
       image: "DeepLearning.jpeg",
       technologies: [
         "Python",
-        "OpenCV",
-        "Deep Learning Algorithms",
+        "Deep Learning Algorithms (CNN)",
+        "REST API",
+        " Postman",
       ],
     },
     {
       title: "E-Commerce Learning Website",
       description:
-        "Developed Multiple Responsive Web Applications including an E-Commerce Learning Patform during a Hackathon, Client-based Web Projects, and Personal Projects such as a Calculator, Gym Website, Cab Booking Website, Food Stall Website, Portfolio, and To-Do Application. Enhancing Practical Experience in Modern Web development.",
+        "Developed Multiple Responsive Web applications including an E-Commerce learning Platform during a 24hrs-Hackathon, Client-based Web projects and Personal Projects such as a Gym and Cab Booking Website, Calculator, Portfolio, and To-Do Application enhancing Practical experience in Modern Web development.",
       image: "E-Commerce.jpeg",
       technologies: [
         "HTML",
         "CSS",
         "JavaScript",
         "React.js",
-        "Cursor AI",
         "DeepSeek API",
       ],
     },
@@ -32,9 +32,9 @@ const ProjectsSection = () => {
       title:
         "AI-Driven IoT Framework for Vehicle Safety and Health Monitoring System",
       description:
-        "Developed an AI-Driven IoT System to Monitor Vehicle Health and Safety in Real-Time. The System Collects Sensor Data to Detect Issues Such as Fuel leakage, Overheating, Speed anomalies, and Electrical faults. While Providing Predictive Alerts and Live Monitoring through a Cloud-Based Dashboard.",
+        "Developed an AI-driven IoT System to monitor Vehicle Health and Safety in Real-Time. The System Collects Sensor data to detect issues such as Fuel Leakage, Overheating, Speed anomalies, and Electrical faults, While Providing Predictive alerts and Live monitoring through a Dashboard. ",
       image: "Iot.jpeg",
-      technologies: ["AI Algorithms", "IoT Sensors", "Arduino", "React.js", "Cloud Dashboard"],
+      technologies: ["Python", "Machine Learning Algorithms", "IoT Simulation", "React.js", "Interactive Dashboard"],
     },
   ];
 
@@ -60,46 +60,48 @@ const ProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-accent/10 to-background"
+      className="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-accent/10 to-background"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* -------- Projects Section -------- */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 text-center sm:mb-10">
+          <h2 className="mb-2 text-2xl font-bold sm:text-3xl lg:text-4xl">
             My <span className="hero-text">Project</span> Works
           </h2>
+          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+           Showcase of Projects reflecting my Experience in Development, Artificial Intelligence, and Problem-Solving.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {projects.map((project, idx) => (
             <Card
               key={idx}
-              className="card-elegant overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 rounded-xl hover:scale-105 animate-fade-in"
+              className="group overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-fade-in"
               style={{ animationDelay: `${idx * 0.2}s` }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-t-xl bg-slate-950/5">
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-950/5">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
               </div>
-              <CardHeader className="p-3">
-                <CardTitle className="text-lg font-semibold text-center">
+              <CardHeader className="px-3 pb-2 pt-3">
+                <CardTitle className="text-sm font-semibold text-center text-foreground sm:text-base">
                   {project.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-3">
-                <p className="text-muted-foreground mb-3 text-xs leading-relaxed text-justify">
+              <CardContent className="px-3 pb-3 pt-0">
+                <p className="mb-2 text-xs leading-relaxed text-muted-foreground text-justify">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-1 justify-center">
+                <div className="flex flex-wrap justify-center gap-1">
                   {project.technologies.map((tech, i) => (
                     <Badge
                       key={i}
                       variant="outline"
-                      className="text-[10px] px-2 py-0.5 hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+                      className="rounded-full border-primary/20 px-2 py-0.5 text-[10px] transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
                     >
                       {tech}
                     </Badge>
@@ -110,28 +112,30 @@ const ProjectsSection = () => {
           ))}
         </div>
 
-        {/* -------- Certificates Section -------- */}
-        <div className="text-center mb-8">
-          <h3 className="text-4xl font-bold mb-1">Certificates & Recognitions</h3>
+        <div className="mb-6 text-center sm:mb-8">
+          <h3 className="mb-2 text-xl font-bold sm:text-2xl">Certificates & Recognitions</h3>
+          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+            Milestones and Achievements that reflect my Growth and Dedication.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
           {certificates.map((cert, i) => (
             <Card
               key={i}
-              className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 rounded-xl hover:scale-105 animate-fade-in"
+              className="group overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-fade-in"
               style={{ animationDelay: `${i * 0.1}s` }}
             >
-              <div className="relative w-full aspect-[4/3] group overflow-hidden rounded-t-xl bg-slate-950/5">
+              <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-950/5">
                 <img
                   src={cert.image}
                   alt={cert.title}
-                  className="w-full h-full object-contain rounded-t-xl transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
               </div>
-              <CardContent className="p-3 text-center">
-                <p className="font-medium text-xs sm:text-sm leading-tight">
+              <CardContent className="px-3 py-2.5 text-center">
+                <p className="text-[11px] font-medium leading-tight text-foreground sm:text-xs">
                   {cert.title}
                 </p>
               </CardContent>
@@ -144,7 +148,7 @@ const ProjectsSection = () => {
             href="/Certificates/My_Certification.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-4 px-4 py-2 bg-primary text-white rounded-lg shadow hover:bg-primary/90 transition"
+            className="inline-flex items-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition duration-300 hover:bg-primary/90"
           >
             View All Certificates (PDF)
           </a>

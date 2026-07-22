@@ -78,13 +78,13 @@ const Resume = () => {
                 <div>
                   <h4 className="font-semibold mb-2">Technical Skills</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Python Development</li>
-                    <li>• Frontend Development (HTML, CSS, JS)</li>
-                    <li>• AI & Machine Learning</li>
-                    <li>• DataBase Management System(MySQL, MongoDB)</li>
-                    <li>• Microsoft office(Excel, Word, PPT, Power BI)</li>
-                    <li>• Version Control (Git & GitHub)</li>
-                    <li>• Linux & Windows OS</li>
+                    <li>• Programming Languages : Python, SQL</li>
+                    <li>• Frontend Development : HTML, CSS, React.js, Gen AI Tools</li>
+                    <li>• MS-Office & Data Visualization : MS Word, MS Excel, MS PowerPoint & Power BI</li>
+                    <li>• Database Management System : MySQL, MongoDB</li>
+                    <li>• Operating Systems : Linux, Windows</li>
+                    <li>• Tools & Technologies Used : Git and GitHub, Visual Studio Code</li>
+                    <li>• Soft Skills : Communication, Teamwork, Problem-Solving, Time Management, Adaptability, Quick Learning</li>
                   </ul>
                 </div>
                 <div>
