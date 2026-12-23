@@ -9,7 +9,7 @@ const Resume = () => {
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = '/Swetha_New.pdf';
-    link.download = 'Swetha_Prabakaran_Resume.pdf';
+    link.download = 'Swetha_New.pdf';
     link.click();
   };
 
