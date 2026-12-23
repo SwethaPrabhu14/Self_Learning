@@ -4,6 +4,7 @@ import AboutSection from "@/components/Portfolio/AboutSection";
 import SkillsSection from "@/components/Portfolio/SkillsSection";
 import ProjectsSection from "@/components/Portfolio/ProjectsSection";
 import ContactSection from "@/components/Portfolio/ContactSection";
+import Achievements from "@/components/Portfolio/AchievementsSection";
 import { Github, Linkedin, Instagram, MessageCircle } from "lucide-react";
 import type { SVGProps } from "react";
 
@@ -28,6 +29,7 @@ const Index = () => {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
+        <Achievements />
         <ContactSection />
       </main>
       
@@ -44,11 +46,12 @@ const Index = () => {
           </div>
 
           {/* Navigation Links */}
-          <div className="flex gap-6 text-sm">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             <a href="#home" className="hover:underline">Home</a>
             <a href="#about" className="hover:underline">About</a>
             <a href="#skills" className="hover:underline">Skills</a>
             <a href="#projects" className="hover:underline">Projects</a>
+            <a href="#achievements" className="hover:underline">Achievements</a>
             <a href="#contact" className="hover:underline">Contact</a>
           </div>
 
@@ -57,7 +60,7 @@ const Index = () => {
             <a href="https://wa.me/919123578642" target="_blank" rel="noreferrer" className="hover:text-accent">
               <WhatsappIcon className="h-6 w-6" />
             </a>
-            <a href="https://instagram.com/i_m_sweyy_" target="_blank" rel="noreferrer" className="hover:text-accent">
+            <a href="https://www.instagram.com/iam.swethaa" target="_blank" rel="noreferrer" className="hover:text-accent">
               <Instagram className="h-6 w-6" />
             </a>
             <a href="sms:9123578642" target="_blank" rel="noreferrer" className="hover:text-accent">

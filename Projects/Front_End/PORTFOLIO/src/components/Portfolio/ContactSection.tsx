@@ -49,8 +49,8 @@ const ContactSection = () => {
     {
       icon: <Instagram className="h-6 w-6" />,
       label: "Instagram",
-      href: "https://www.instagram.com/sweyyy.16_",
-      username: "@i_m_sweyy_"
+      href: "https://www.instagram.com/iam.swethaa",
+      username: "@iam.swethaa"
     },
     {
       icon: <MessageCircle className="h-6 w-6" />,
@@ -73,22 +73,22 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-accent/20 to-background relative">
+    <section id="contact" className="py-12 px-4 sm:px-6 lg:px-8 lg:py-14 bg-gradient-to-b from-background via-accent/20 to-background relative">
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
             Get In <span className="hero-text">Touch</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto">
             Have an Idea or Project in mind? Let’s Collaborate and Build Something Amazing.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left: Contact Info & Social */}
-          <div className="space-y-8 animate-fade-in">
-            <Card className="p-6 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl hover:scale-105">
-              <CardContent className="space-y-6">
+          <div className="space-y-5 animate-fade-in">
+            <Card className="p-5 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl">
+              <CardContent className="space-y-4">
                 {contactInfo.map((info, index) => (
                   <a key={index} href={info.href} target="_blank" rel="noreferrer" className="flex items-center gap-4 group animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
                     <div className="p-3 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-all duration-300 group-hover:scale-110">
@@ -105,8 +105,8 @@ const ContactSection = () => {
               </CardContent>
             </Card>
 
-            <Card className="p-6 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl hover:scale-105">
-              <CardContent className="grid grid-cols-2 sm:grid-cols-5 gap-6">
+            <Card className="p-5 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl">
+              <CardContent className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
@@ -127,11 +127,11 @@ const ContactSection = () => {
           </div>
 
           {/* Right: Contact Form */}
-          <Card className="p-8 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl hover:scale-105 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+          <Card className="p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl animate-fade-in" style={{ animationDelay: '0.5s' }}>
             <form 
               action="https://formsubmit.co/prabhuswetha331@gmail.com" 
               method="POST" 
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Protect from spam */}
               <input type="hidden" name="_captcha" value="false" />
@@ -139,15 +139,15 @@ const ContactSection = () => {
 
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-medium">Name</label>
-                <Input id="name" name="name" placeholder="Your name" required className="transition-all duration-300 focus:scale-105" />
+                <Input id="name" name="name" placeholder="Your name" required className="transition-all duration-300 focus:ring-2 focus:ring-primary/20" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium">Email</label>
-                <Input id="email" name="email" type="email" placeholder="your.email@example.com" required className="transition-all duration-300 focus:scale-105" />
+                <Input id="email" name="email" type="email" placeholder="your.email@example.com" required className="transition-all duration-300 focus:ring-2 focus:ring-primary/20" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium">Message</label>
-                <Textarea id="message" name="message" placeholder="Tell me about your project..." required rows={5} className="resize-none transition-all duration-300 focus:scale-105" />
+                <Textarea id="message" name="message" placeholder="Tell me about your project..." required rows={4} className="resize-none transition-all duration-300 focus:ring-2 focus:ring-primary/20" />
               </div>
               <Button type="submit" className="w-full py-6 text-lg font-semibold rounded-xl hover:scale-105 transition-all duration-300">
                 Send Message

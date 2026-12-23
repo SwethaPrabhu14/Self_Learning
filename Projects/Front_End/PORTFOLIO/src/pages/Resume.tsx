@@ -8,13 +8,13 @@ const Resume = () => {
 
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = '/Swetha_Resume.pdf';
+    link.href = '/Swetha_New.pdf';
     link.download = 'Swetha_Prabakaran_Resume.pdf';
     link.click();
   };
 
   const handleView = () => {
-    window.open('/Swetha_Resume.pdf', '_blank');
+    window.open('/Swetha_New.pdf', '_blank');
   };
 
   return (
@@ -61,7 +61,7 @@ const Resume = () => {
             <CardContent>
               <div className="aspect-[3/4] w-full">
                 <iframe
-                  src="/Swetha_Resume.pdf"
+                  src="/Swetha_New.pdf"
                   className="w-full h-full border rounded-lg"
                   title="Resume Preview"
                 />
@@ -79,28 +79,29 @@ const Resume = () => {
                   <h4 className="font-semibold mb-2">Technical Skills</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
                     <li>• Programming Languages : Python, SQL</li>
-                    <li>• Frontend Development : HTML, CSS, React.js, Gen AI Tools</li>
-                    <li>• MS-Office & Data Visualization : MS Word, MS Excel, MS PowerPoint & Power BI</li>
+                    <li>• AI & Machine Learning : AI Concepts, Generative AI Tools, Machine Learning Algorithms</li>
+                    <li>• Front-end development : HTML5, CSS3, JavaScript, React.js</li>
+                    <li>• MS Office and Data Visualization : MS Word, MS Excel, MS PowerPoint and MS Power BI</li>
                     <li>• Database Management System : MySQL, MongoDB</li>
-                    <li>• Operating Systems : Linux, Windows</li>
+                    <li>• Operating System : Linux, Windows</li>
                     <li>• Tools & Technologies Used : Git and GitHub, Visual Studio Code</li>
-                    <li>• Soft Skills : Communication, Teamwork, Problem-Solving, Time Management, Adaptability, Quick Learning</li>
+                    <li>• SOFT SKILLS : Problem-Solving and Analytical Thinking, Effective Communication, Teamwork and Collaboration, Quick Learning and Adaptability, Time Management, Leadership and Decision-Making</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-2">Experience</h4>
+                  <h4 className="font-semibold mb-2">Career Interests</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Software Developer</li>
-                    <li>• Python Developer</li>
-                    <li>• Frontend Developer</li>
-                    <li>• AI Project Intern</li>
-                    <li>• Machine Learning Intern</li>
+                    <li>• Software Development</li>
+                    <li>• Python Development</li>
+                    <li>• Frontend Development</li>
+                    <li>• Artificial Intelligence</li>
+                    <li>• Machine Learning</li>
                   </ul>
                 </div>
               </div>
               <div className="pt-4 border-t">
                 <p className="text-sm text-muted-foreground">
-                  For the latest version of my resume, please download using the button above.
+                  For the latest version of my resume, Please download using the button above.
                   Last updated: {new Date().toLocaleDateString()}
                 </p>
               </div>

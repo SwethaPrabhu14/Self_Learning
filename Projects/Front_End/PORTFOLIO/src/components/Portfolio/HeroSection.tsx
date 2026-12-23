@@ -25,7 +25,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="min-h-screen relative flex items-center justify-center overflow-hidden">
+    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-12 pt-20 sm:pb-16 sm:pt-24">
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
@@ -36,8 +36,8 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-background" />
       
       {/* Content */}
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Right: Text Content */}
           <div className="text-center lg:text-left lg:order-2 animate-fade-in">
             <h1 className="mb-6">
@@ -45,14 +45,14 @@ const HeroSection = () => {
               <span className="block text-4xl sm:text-4xl lg:text-4xl font-bold hero-text animate-fade-in" style={{ animationDelay: '0.2s' }}>Swetha Prabakaran</span>
             </h1>
             
-            <p className="text-lg sm:text-xl lg:text-2xl text-white mb-8 animate-slide-in-left" style={{ animationDelay: '0.4s' }}>
+            <p className="mb-6 text-lg text-foreground sm:text-xl lg:mb-8 lg:text-2xl animate-slide-in-left" style={{ animationDelay: '0.4s' }}>
               Python Developer with Frontend Expertise
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:mb-10 lg:justify-start animate-fade-in" style={{ animationDelay: '0.6s' }}>
               <Button 
                 size="lg" 
-                className="px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 bg-primary hover:bg-primary/90 ring-2 ring-primary/50 hover:ring-primary"
+                className="w-full px-6 py-5 text-base font-semibold rounded-xl shadow-lg sm:w-auto lg:px-8 lg:py-6 lg:text-lg"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Get In Touch
@@ -61,7 +61,7 @@ const HeroSection = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="px-8 py-6 text-lg rounded-xl border-2 hover:bg-accent transition-all duration-300 hover:scale-105"
+                className="w-full px-6 py-5 text-base rounded-xl border-2 sm:w-auto lg:px-8 lg:py-6 lg:text-lg"
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 View My Work
@@ -69,21 +69,21 @@ const HeroSection = () => {
               <Button 
                 variant="secondary" 
                 size="lg" 
-                className="px-8 py-6 text-lg rounded-xl hover:bg-secondary/80 transition-all duration-300 hover:scale-105"
+                className="w-full px-6 py-5 text-base rounded-xl sm:w-auto lg:px-8 lg:py-6 lg:text-lg"
                 onClick={() => navigate('/resume')}
               >
                 View Resume
               </Button>            </div>
             
             {/* Social Links */}
-            <div className="flex gap-6 justify-center mb-16 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+            <div className="mb-6 flex justify-center gap-3 sm:gap-5 lg:mb-10 lg:gap-6 animate-fade-in" style={{ animationDelay: '0.8s' }}>
               <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="WhatsApp">
                 <a href="https://wa.me/9123578642" target="_blank" rel="noreferrer">
                   <WhatsappIcon className="h-6 w-6" />
                 </a>
               </Button>
               <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent transition-all duration-300 hover:scale-110 hover:rotate-12" aria-label="Instagram">
-                <a href="https://www.instagram.com/sweyyy.16_" target="_blank" rel="noreferrer">
+                <a href="https://www.instagram.com/iam.swethaa" target="_blank" rel="noreferrer">
                   <Instagram className="h-6 w-6" />
                 </a>
               </Button>
@@ -109,7 +109,7 @@ const HeroSection = () => {
           <div className="flex justify-center lg:justify-start lg:order-1">
             <div className="relative">
               <div className="p-1 rounded-full bg-gradient-to-tr from-primary to-purple-400 shadow-[0_20px_40px_-12px_rgba(99,102,241,0.35)]">
-                <Avatar className="h-48 w-48 sm:h-56 sm:w-56 ring-2 ring-primary/30">
+                <Avatar className="h-40 w-40 sm:h-48 sm:w-48 lg:h-56 lg:w-56 ring-2 ring-primary/30">
                   <AvatarImage className="object-cover object-center" src="/profile.jpeg" alt="Swetha Prabakaran" />
                   <AvatarFallback className="text-3xl">Swetha Prabhu</AvatarFallback>
                 </Avatar>

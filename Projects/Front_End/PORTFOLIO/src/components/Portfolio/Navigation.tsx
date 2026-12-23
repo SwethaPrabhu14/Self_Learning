@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -21,6 +20,7 @@ const Navigation = () => {
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Achievements', href: '#achievements' },
     { name: 'Contact', href: '#contact' }
   ];
 
@@ -50,13 +50,13 @@ const Navigation = () => {
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <div className="flex space-x-8">
+          <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">
+            <div className="flex space-x-4 xl:space-x-8">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => handleNavClick(item)}
-                  className="text-foreground hover:text-primary transition-colors relative group"
+                  className="whitespace-nowrap text-sm text-foreground hover:text-primary transition-colors relative group xl:text-base"
                 >
                   {item.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
@@ -67,7 +67,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <ThemeToggle />
             <Button
               variant="ghost"
@@ -81,13 +81,13 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border shadow-lg">
-            <div className="px-4 py-4 space-y-4">
+          <div className="lg:hidden absolute top-16 left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background/95 backdrop-blur-sm border-b border-border shadow-lg">
+            <div className="px-4 py-3 space-y-1">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => handleNavClick(item)}
-                  className="block w-full text-left text-foreground hover:text-primary transition-colors py-2"
+                  className="block w-full rounded-lg text-left text-foreground hover:bg-accent hover:text-primary transition-colors px-3 py-2.5"
                 >
                   {item.name}
                 </button>

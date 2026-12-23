@@ -1,60 +1,74 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Brain, Globe, Cpu } from "lucide-react";
 
 const ProjectsSection = () => {
   const projects = [
     {
-      title: "Advanced Deep Learning for Authentic Product Verification",
+      category: "AI & IoT",
+      icon: <Cpu className="h-5 w-5" />,
+      title: "AI-Driven IoT Framework for Vehicle Safety and Health Monitoring System",
       description:
-        "Designed and Developed a Deep learning-based System to Verify Product authenticity by Analyzing visual features from Product images, helping detect Counterfeit Products and improve Verification Accuracy.",
-      image: "DeepLearning.jpeg",
+        "Developed an AI-driven IoT Framework for Real-Time Vehicle Safety and Health monitoring System. It analyzes Sensor data to detect Fuel leakage, Overheating, Speed anomalies, and Electrical faults, with Predictive alerts and an Interactive Dashboard.",
       technologies: [
         "Python",
-        "Deep Learning Algorithms (CNN)",
-        "REST API",
-        " Postman",
+        "AI/ML Algorithms",
+        "IoT Simulation",
+        "React.js",
+        "Interactive Dashboard",
       ],
     },
     {
+      category: "Web Development",
+      icon: <Globe className="h-5 w-5" />,
       title: "E-Commerce Learning Website",
       description:
-        "Developed Multiple Responsive Web applications including an E-Commerce learning Platform during a 24hrs-Hackathon, Client-based Web projects and Personal Projects such as a Gym and Cab Booking Website, Calculator, Portfolio, and To-Do Application enhancing Practical experience in Modern Web development.",
-      image: "E-Commerce.jpeg",
+        "Developed a Responsive E-Commerce Learning Platform during a 24-hour National-Level Hackathon, along with Personal and Client-based Projects such as GYM and Cab booking websites, a Calculator, Portfolio, and To-do application.",
       technologies: [
-        "HTML",
-        "CSS",
+        "HTML5",
+        "CSS3",
         "JavaScript",
         "React.js",
         "DeepSeek API",
       ],
     },
     {
-      title:
-        "AI-Driven IoT Framework for Vehicle Safety and Health Monitoring System",
+      category: "Deep Learning",
+      icon: <Brain className="h-5 w-5" />,
+      title: "Advanced Deep Learning for Authentic Product Verification",
       description:
-        "Developed an AI-driven IoT System to monitor Vehicle Health and Safety in Real-Time. The System Collects Sensor data to detect issues such as Fuel Leakage, Overheating, Speed anomalies, and Electrical faults, While Providing Predictive alerts and Live monitoring through a Dashboard. ",
-      image: "Iot.jpeg",
-      technologies: ["Python", "Machine Learning Algorithms", "IoT Simulation", "React.js", "Interactive Dashboard"],
+        "Developed a Deep Learning-based Product Verification System using CNN Algorithms to analyze Product Images, Identify Counterfeit Products, and Support Accurate and Reliable Product Authentication.",
+      technologies: [
+        "Python",
+        "Deep Learning (CNN)",
+        "REST API",
+        "Postman",
+      ],
     },
   ];
 
-  const certificates = [
-    { title: "HackerRank - Python Gold Badge", image: "/Certificates/GoldBadge.jpeg" },
-    { title: "Cisco Certificate in Introduction to Data Science", image: "/Certificates/DataScience.jpeg" },
-    { title: "Cisco Certificate in Introduction to Cybersecurity", image: "/Certificates/Cybersecurity.jpeg" },
-    { title: "Certificate of Python in HackerRank", image: "/Certificates/Python(Basic).jpeg" },
-    { title: "Certificate of Problem Solving in Python in HackerRank", image: "/Certificates/ProblemSolving.jpeg" },
-    { title: "Certificate of HTML, CSS in Guvi", image: "/Certificates/HTML&CSS.jpeg" },
-    { title: "Certificate of JavaScript in Guvi", image: "/Certificates/Javascript.jpeg" },
-    { title: "Gold Medalist - SOF International Mathematics Olympiad (Dec 2014)", image: "/Certificates/MathsOlympiad.jpeg" },
-    { title: "2nd Prize - Mysticode Code Debugging at SRM Valliammai Engineering College", image: "/Certificates/Mysticode.jpeg" },
-    { title: "Certificate of Participation - Coding Contest, SRM Institute of Technology", image: "/Certificates/CodingContest.jpeg" },
-    { title: "Certificate of Participation - Paper Presentation at CIT", image: "/Certificates/PaperPresentation.jpeg" },
-    { title: "Certificate of Participation - Hack the Vault Hackathon at Nandha College", image: "/Certificates/Hackathon.jpeg" },
-    { title: "Certificate of Participation - Hackzilla Hackathon at KPR College", image: "/Certificates/Hackathon2.jpeg" },
-    { title: "Certificate of Participation - Drone Technology at PEC College", image: "/Certificates/Drone.jpeg" },
-    { title: "Arduino Programming Training - PEC College", image: "/Certificates/Arudino.jpeg" },
-    { title: "Certificate of Participation - Web Development & Hosting Internship at Techcellent Solutions", image: "/Certificates/Internship.jpeg" },
+  const experiences = [
+    {
+      title: "Web Development and Hosting",
+      organization: "Techcellent Solutions, Puducherry",
+      duration: "1 Month | 28 Dec 2024 - 23 Jan 2025",
+      description:
+        "Completed one-month In-plant Training in Web development and Hosting. Gained Practical exposure to Web development Concepts, Website hosting Processes, and Modern web technologies.",
+    },
+    {
+      title: "Build & Fly Your Own Drone",
+      organization: "AIC-PEC Foundation & IFET College of Engineering",
+      duration: "2 Days | 03 July 2024 - 06 July 2024",
+      description:
+        "Explored Drone Design and Development Concepts, Including UAV Components, Hardware integration, Flight control mechanisms, and Fundamental drone technology.",
+    },
+    {
+      title: "Build & Develop Your Own Arduino",
+      organization: "Atal Incubation Centre-PEC Foundation",
+      duration: "2 Days | 16 May 2025 - 17 May 2025",
+      description:
+        "Gained Hands-on Experience in Arduino-based Embedded Systems, Microcontroller Programming, Electronic Circuit design, and Sensor interfacing.",
+    },
   ];
 
   return (
@@ -63,40 +77,45 @@ const ProjectsSection = () => {
       className="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-accent/10 to-background"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 text-center sm:mb-10">
+        <div className="mb-9 text-center sm:mb-12">
           <h2 className="mb-2 text-2xl font-bold sm:text-3xl lg:text-4xl">
-            My <span className="hero-text">Project</span> Works
+            My <span className="hero-text">Featured</span> Projects
           </h2>
-          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-           Showcase of Projects reflecting my Experience in Development, Artificial Intelligence, and Problem-Solving.
+          <p className="mx-auto max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+            Selected Projects Demonstrating my Experience in Software Development, Artificial Intelligence, IoT, and Responsive web applications.
           </p>
         </div>
 
-        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mb-12 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
           {projects.map((project, idx) => (
             <Card
               key={idx}
-              className="group overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-fade-in"
+              className="group flex min-h-[20rem] flex-col overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-background/95 to-accent/25 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl animate-fade-in"
               style={{ animationDelay: `${idx * 0.2}s` }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-slate-950/5">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-              </div>
-              <CardHeader className="px-3 pb-2 pt-3">
-                <CardTitle className="text-sm font-semibold text-center text-foreground sm:text-base">
+              <CardHeader className="px-6 pb-4 pt-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/15">
+                    {project.icon}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                      {project.category}
+                    </span>
+                    <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-muted-foreground">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                </div>
+                <CardTitle className="text-lg font-semibold leading-7 text-foreground sm:text-xl">
                   {project.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="px-3 pb-3 pt-0">
-                <p className="mb-2 text-xs leading-relaxed text-muted-foreground text-justify">
+              <CardContent className="flex flex-1 flex-col px-6 pb-6 pt-0">
+                <p className="mb-5 flex-1 text-sm leading-7 text-muted-foreground sm:text-[15px]">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap justify-center gap-1">
+                <div className="flex flex-wrap gap-1.5">
                   {project.technologies.map((tech, i) => (
                     <Badge
                       key={i}
@@ -112,46 +131,41 @@ const ProjectsSection = () => {
           ))}
         </div>
 
-        <div className="mb-6 text-center sm:mb-8">
-          <h3 className="mb-2 text-xl font-bold sm:text-2xl">Certificates & Recognitions</h3>
-          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-            Milestones and Achievements that reflect my Growth and Dedication.
+        <div className="mb-8 text-center sm:mb-10">
+          <h3 className="mb-3 text-xl font-bold sm:text-2xl">
+            Internship/ In-Plant Training/ Workshop Experience
+          </h3>
+          <p className="mx-auto max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+            Practical Learning Experiences that Strengthened my Technical and Hands-on Skills.
           </p>
         </div>
 
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-          {certificates.map((cert, i) => (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          {experiences.map((experience, index) => (
             <Card
-              key={i}
-              className="group overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg animate-fade-in"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              key={experience.title}
+              className="group rounded-2xl border border-border/60 bg-gradient-to-br from-background/90 to-accent/20 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-950/5">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-right text-[11px] font-medium text-muted-foreground">
+                  {experience.duration}
+                </span>
               </div>
-              <CardContent className="px-3 py-2.5 text-center">
-                <p className="text-[11px] font-medium leading-tight text-foreground sm:text-xs">
-                  {cert.title}
-                </p>
-              </CardContent>
+              <h4 className="mb-2 text-lg font-semibold leading-7 text-foreground">
+                {experience.title}
+              </h4>
+              <p className="mb-4 text-sm font-medium leading-6 text-primary">
+                {experience.organization}
+              </p>
+              <p className="text-sm leading-7 text-muted-foreground">
+                {experience.description}
+              </p>
             </Card>
           ))}
-        </div>
-
-        <div className="text-center">
-          <a
-            href="/Certificates/My_Certification.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition duration-300 hover:bg-primary/90"
-          >
-            View All Certificates (PDF)
-          </a>
         </div>
       </div>
     </section>

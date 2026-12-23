@@ -107,10 +107,13 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
     @apply bg-background text-foreground scroll-smooth;
+    min-width: 320px;
+    overflow-x: hidden;
   }
 
   html {
